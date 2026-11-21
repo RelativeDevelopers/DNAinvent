@@ -243,7 +243,7 @@ python -m bodyviewer --select FMA7088     # con el corazón elegido (ID de la FM
 | **Q** / **E** · **flechas** · **Mayús** | girar alrededor · girar · más rápido |
 | **Arrastrar** · **Rueda** · **clic derecho y arrastrar** | girar · acercar · mover |
 | **Clic en una pieza** · **Esc** | elegirla · soltarla (Esc otra vez: salir) |
-| **Clic en una capa** · **T** | encenderla o apagarla · todas encendidas |
+| **Clic en una capa** · **Seleccionar todas** o **T** | encenderla o apagarla · todas las capas o ninguna |
 | **Enter** · **I** | centrar lo elegido · verlo solo |
 | **M** · **B** · **R** | colores por sistema o de un solo color · fondo claro u oscuro · vista inicial |
 | **L** · **H** · **F** | idioma · ayuda · pantalla completa |

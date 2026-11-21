@@ -1454,7 +1454,7 @@
       "help": [
         "W/S: acercarte y alejarte · A/D: a los lados · Espacio/C: subir y bajar · Q/E y flechas: girar · Mayús: rápido",
         "Arrastrar: girar · Clic derecho y arrastrar: mover · Rueda: acercar · Clic en una pieza: elegirla",
-        "Enter: centrar · I: solo lo elegido · M: colores · B: fondo claro · T: todas las capas · R: vista inicial · L: idioma · F: pantalla completa · H: ayuda · Esc: salir"
+        "Enter: centrar · I: solo lo elegido · M: colores · B: fondo claro · T: todas las capas o ninguna · R: vista inicial · L: idioma · F: pantalla completa · H: ayuda · Esc: salir"
       ],
       "none": "Pulsa sobre una pieza para saber qué es",
       "cells": "Células: {list}",
@@ -1469,6 +1469,8 @@
       "colors_plain": "Un solo color",
       "language": "Español",
       "all_layers": "Todas las capas encendidas",
+      "select_all": "Seleccionar todas",
+      "no_layers": "Todas las capas apagadas: elige las que quieras ver",
       "reset": "Vista inicial",
       "nothing_selected": "Primero elige una pieza",
       "loaded": "Cuerpo humano: {pieces} piezas y {triangles} triángulos.",

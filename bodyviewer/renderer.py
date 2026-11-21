@@ -125,6 +125,15 @@ class Renderer:
         self.isolate = False
         self.update_state()
 
+    def toggle_all(self) -> bool:
+        """«Seleccionar todas»: si ya están todas, las apaga todas; si no, las enciende. Devuelve si quedan encendidas."""
+        if self.visible_systems >= set(self.scene.systems):
+            self.visible_systems = set()
+            self.update_state()
+            return False
+        self.show_all()
+        return True
+
     # ---------------------------------------------------------------- dibujo
     def _matrices(self, camera, w, h):
         view = camera.view()

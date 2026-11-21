@@ -15,6 +15,7 @@ FRAG = """#version 330
 uniform sampler2D tex; in vec2 v_uv; out vec4 f;
 void main(){ f = texture(tex, v_uv); }"""
 
+ALL = "*"   # la fila «Seleccionar todas»
 WHITE, DIM, GOLD, PANEL = (235, 238, 242, 255), (150, 156, 166, 255), (255, 210, 70, 255), (12, 14, 18, 190)
 
 
@@ -69,8 +70,17 @@ class HUD:
         self.layer_rows = []
         x, y = pad, pad
         width = int(250 * k)
-        d.rounded_rectangle((x - 6, y - 6, x + width, y + lh * (len(layers) + 1) + 6), int(8 * k), fill=PANEL)
+        d.rounded_rectangle((x - 6, y - 6, x + width, y + lh * (len(layers) + 2) + 6), int(8 * k), fill=PANEL)
         d.text((x, y), tr("anatomy.viewer.layers"), font=small, fill=DIM)
+        y += lh
+        # «Seleccionar todas»: marcada si están todas, a medias si hay alguna
+        box = int(13 * k)
+        count = sum(layer["on"] for layer in layers)
+        d.rectangle((x, y + 4, x + box, y + 4 + box), fill=WHITE if count == len(layers) else None, outline=WHITE, width=2)
+        if 0 < count < len(layers):
+            d.rectangle((x + 3, y + 4 + box // 2 - 1, x + box - 3, y + 4 + box // 2 + 1), fill=WHITE)
+        d.text((x + box + 10, y), tr("anatomy.viewer.select_all"), font=font, fill=WHITE)
+        self.layer_rows.append((ALL, (x - 6, y, x + width, y + lh)))
         y += lh
         for layer in layers:
             on = layer["on"]

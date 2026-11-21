@@ -12,7 +12,7 @@ from dnainvent.anatomy import cards
 from ui import settings
 
 from .camera import OrbitCamera
-from .hud import HUD
+from .hud import ALL, HUD
 from .info import selection_info
 from .renderer import Renderer
 
@@ -137,6 +137,10 @@ class App(pyglet.window.Window):
         w, h = self.get_framebuffer_size()
         fx, fy = int(x * sx), int(y * sy)
         system = self.hud.layer_at(fx, h - fy)
+        if system == ALL:
+            self.flash(self.tr("anatomy.viewer.all_layers" if self.renderer.toggle_all() else "anatomy.viewer.no_layers"))
+            self.dirty = True
+            return
         if system:
             self.renderer.toggle_system(system)
             self.dirty = True
@@ -182,8 +186,7 @@ class App(pyglet.window.Window):
             r.light = not r.light
             self.flash(tr("anatomy.viewer.light_on" if r.light else "anatomy.viewer.light_off"))
         elif symbol == key.T:
-            r.show_all()
-            self.flash(tr("anatomy.viewer.all_layers"))
+            self.flash(tr("anatomy.viewer.all_layers" if r.toggle_all() else "anatomy.viewer.no_layers"))
         elif symbol == key.R:
             self.camera.reset()
             self.flash(tr("anatomy.viewer.reset"))
