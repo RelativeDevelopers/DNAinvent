@@ -569,36 +569,44 @@
       "distance": "Distància a l'objecte: {d}",
       "speed": "Velocitat: {v}/s  ×{mult}",
       "time": "Temps: {t}",
-      "mode_didactic": "Mode: DIDÀCTIC  [Tab]",
-      "mode_realistic": "Mode: REALISTA  [Tab]",
+      "mode_didactic": "Mode: DIDÀCTIC  [M]",
+      "mode_realistic": "Mode: REALISTA  [M]",
       "help": [
-        "Clic: capturar el ratolí · Esc: deixar-lo · WASD: moure't · Espai/Ctrl: pujar/baixar · Q/E: girar · Maj: turbo · Roda: velocitat",
-        "Enter: baixar un nivell · Maj+Enter: viatge complet · Retrocés: pujar · Tab: mode · L: idioma · H: ajuda · F11: pantalla completa"
+        "W/S: avançar · A/D: als costats · Espai/C: pujar/baixar · Q/E: girar · Fletxes: mirar · Maj: més ràpid",
+        "Arrossegar: girar la vista · Botó dret o Maj+arrossegar: moure · Roda: apropar-te · Doble clic: entrar",
+        "Retorn: baixar (Maj+Retorn: fins al final) · Retrocés: pujar · R: vista inicial · O: subnivell · I: orbital",
+        "M: mode · B: fons clar · L: saber-ne més · H: ajuda · F: pantalla completa · Esc: sortir"
       ],
       "entering": "Entrant: {name}",
       "leaving": "Tornant a: {name}",
-      "click": "Fes clic per controlar la nau",
       "now_didactic": "Mode DIDÀCTIC",
       "now_realistic": "Mode REALISTA",
-      "language": "Idioma: català",
       "pair": "parell {pair} de {length}",
       "span": "tram {first}–{last} de {length}",
       "residue": "aminoàcid {pair} de {length}",
-      "help_compare": "C: pantalla partida / superposades · V: canviar el costat que manegues",
+      "help_compare": "U: unir o separar les dues proteïnes · V: veure l'altra (canviar el costat que manegues)",
       "layout_split": "Pantalla partida",
       "layout_overlay": "Superposades",
       "only_at_protein": "Torna a la vista de la proteïna per canviar-ho (Retrocés)",
       "side": "Manegues: {side}",
-      "mode_atomic": "Mode: ATÒMIC (AtomicWorld)  [Tab]",
-      "mode_plastic": "Mode: PLÀSTIC 3D  [Tab]",
+      "mode_atomic": "Mode: ATÒMIC (AtomicWorld)  [M]",
+      "mode_plastic": "Mode: PLÀSTIC 3D  [M]",
       "now_atomic": "Mode ATÒMIC: els àtoms com a AtomicWorld",
       "now_plastic": "Mode PLÀSTIC 3D: partícules de joguina",
       "help_atomic": "Mode atòmic, dins d'un àtom · O: un subnivell cada vegada · I: un orbital p cada vegada",
-      "only_atomic": "O / I: només en mode atòmic i dins d'un àtom (Tab)",
+      "only_atomic": "O / I: només en mode atòmic i dins d'un àtom (M)",
       "only_p": "I: tria abans un subnivell p amb O",
       "showing_subshell": "Subnivell {name} (O: següent)",
       "showing_all": "Tots els electrons",
-      "showing_orbital": "Orbital {name} (I: següent)"
+      "showing_orbital": "Orbital {name} (I: següent)",
+      "start": "Arrossega per mirar · W per avançar · H: ajuda",
+      "not_here": "Aquesta tecla no fa res en aquest visor",
+      "reset_done": "Vista inicial",
+      "light_on": "Fons clar",
+      "light_off": "Fons fosc",
+      "more_on": "Saber-ne més: activat",
+      "more_off": "Saber-ne més: amagat",
+      "only_comparing": "U / V: només en comparar dues proteïnes"
     },
     "autopilot": {
       "dive": "PILOT AUTOMÀTIC → {target}",
@@ -710,7 +718,7 @@
       "plastic": {
         "explanation": [
           "Mode plàstic: cada bola verda (e⁻) és un electró. Giren com en el model de Bohr (1913).",
-          "En realitat no tenen mida ni trajectòria: són núvols de probabilitat (Tab: altres modes).",
+          "En realitat no tenen mida ni trajectòria: són núvols de probabilitat (M: altres modes).",
           "Al centre, el nucli amb els protons (+) i neutrons (0), a escala real: minúscul."
         ]
       }
@@ -1452,9 +1460,10 @@
       "title": "DNAinvent · Cos humà",
       "layers": "Capes (clic per encendre o apagar)",
       "help": [
-        "W/S: apropar-te i allunyar-te · A/D: als costats · Espai/C: pujar i baixar · Q/E i fletxes: girar · Maj: ràpid",
-        "Arrossegar: girar · Clic dret i arrossegar: moure · Roda: apropar · Clic en una peça: triar-la",
-        "Enter: centrar · I: només el triat · M: colors · B: fons clar · T: totes les capes o cap · R: vista inicial · L: idioma · F: pantalla completa · H: ajuda · Esc: sortir"
+        "W/S: apropar-te i allunyar-te · A/D: als costats · Espai/C: pujar i baixar · Q/E: girar al voltant · Fletxes: mirar · Maj: més ràpid",
+        "Arrossegar: girar · Botó dret o Maj+arrossegar: moure · Roda: apropar · Clic: triar una peça · Doble clic: centrar-la",
+        "Retorn: centrar · Retrocés: pujar a la part que la conté · X: només el triat · T: totes les capes o cap",
+        "M: colors · B: fons clar · R: vista inicial · L: fitxa · H: ajuda · F: pantalla completa · Esc: deixar anar / sortir"
       ],
       "none": "Fes clic sobre una peça per saber què és",
       "cells": "Cèl·lules: {list}",
@@ -1467,7 +1476,6 @@
       "isolate_off": "Tot el cos",
       "colors_systems": "Colors per sistema",
       "colors_plain": "Un sol color",
-      "language": "Català",
       "all_layers": "Totes les capes enceses",
       "select_all": "Seleccionar-les totes",
       "no_layers": "Totes les capes apagades: tria les que vulguis veure",
@@ -1476,7 +1484,12 @@
       "loaded": "Cos humà: {pieces} peces i {triangles} triangles.",
       "footer": "Cos de referència · divulgació, no diagnòstic · BodyParts3D © DBCLS (CC BY 4.0)",
       "light_on": "Fons clar",
-      "light_off": "Fons fosc"
+      "light_off": "Fons fosc",
+      "not_here": "Aquesta tecla no fa res en aquest visor",
+      "parent": "Puges a: {name}",
+      "no_parent": "Aquesta peça no forma part d'una altra de més gran",
+      "more_on": "Fitxa: visible",
+      "more_off": "Fitxa: amagada"
     }
   }
 }

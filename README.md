@@ -54,7 +54,7 @@ Un viaje en primera persona dentro de tu secuencia, con cuatro niveles de zoom:
 | 3 · Núcleo | femtómetros | protones y neutrones |
 | 4 · Nucleón | 0,1 fm | los quarks, los gluones y el "mar" de partículas |
 
-Puedes moverte libremente o dejar que el **piloto automático** te lleve de un nivel al siguiente (o hasta un quark del tirón). Hay cuatro modos (tecla **Tab**):
+Puedes moverte libremente o dejar que el **piloto automático** te lleve de un nivel al siguiente (o hasta un quark del tirón). Hay cuatro modos (tecla **M**):
 
 | Modo | Qué ves |
 |---|---|
@@ -214,22 +214,22 @@ El microscopio muestra hasta **60 pares de bases** (o 150 aminoácidos) a la vez
 
 ### Controles del microscopio
 
-| Tecla | Acción |
+Los cuatro visores 3D de Relative Developers (Microscopio 3D, Proteína 3D, Cuerpo humano y el Átomo en 3D de
+AtomicWorld) usan las mismas teclas, en la consola y en la web: [el estándar común](https://github.com/RelativeDevelopers/AtomicWorld/blob/main/docs/CONTROLES.md).
+
+| Tecla / ratón | Acción |
 |---|---|
-| **Clic** / **Esc** | capturar / soltar el ratón (Esc otra vez: salir) |
-| **W A S D** | moverse |
-| **Espacio** / **Ctrl** | subir / bajar |
-| **Q** / **E** | girar |
-| **Shift** · **Rueda** | turbo ×5 · ajustar velocidad |
-| **Enter** | 🚀 piloto automático: bajar un nivel hacia lo que apuntas |
-| **Mayús + Enter** | 🚀 viaje completo hasta un quark |
-| **Retroceso** | subir un nivel |
-| **Tab** · **Mayús + Tab** | modo: didáctico → realista → atómico → plástico 3D (y al revés) |
+| **W** / **S** · **Rueda** | avanzar / retroceder · acercarte a saltos |
+| **A** / **D** · **Espacio** / **C** | a los lados · subir / bajar |
+| **Q** / **E** · **flechas** · **Mayús** | girar sobre ti · mirar · más rápido (mientras la mantienes) |
+| **Arrastrar** · **botón derecho** (o **Mayús** + arrastrar) | girar la vista · moverla (lo que arrastras sigue al ratón) |
+| **Enter** · **doble clic** / **Mayús + Enter** | 🚀 piloto automático: bajar al siguiente nivel / hasta el final |
+| **Retroceso** · **R** | subir al nivel anterior · vista inicial |
+| **M** · **Mayús + M** | modo de vista (y al revés) |
+| **B** · **L** | fondo claro u oscuro (se recuerda) · «Saber más» de lo que tienes delante |
+| **H** · **F** (o **F11**) · **Esc** | ayuda · pantalla completa · parar el piloto automático o salir |
 | **O** · **I** | (modo atómico, dentro de un átomo) un subnivel cada vez · un orbital p cada vez |
-| **L** | cambiar idioma |
-| **H** · **F11** | ayuda · pantalla completa |
-| **C** | (comparando proteínas) pantalla partida ↔ superpuestas |
-| **V** | (pantalla partida) cambiar el lado que controlas |
+| **U** · **V** | (comparando proteínas) unir o separar · ver la otra (cambiar el lado que controlas) |
 
 ### El cuerpo humano directamente
 ```bash
@@ -237,16 +237,18 @@ python -m bodyviewer                      # el cuerpo entero
 python -m bodyviewer --select FMA7088     # con el corazón elegido (ID de la FMA)
 ```
 
+Las mismas teclas que el microscopio; lo que cambia es que aquí giras **alrededor** de lo que miras.
+
 | Ratón / tecla | Acción |
 |---|---|
-| **W** / **S** · **A** / **D** · **Espacio** / **C** | acercarte y alejarte · a los lados · subir y bajar (como en el microscopio) |
-| **Q** / **E** · **flechas** · **Mayús** | girar alrededor · girar · más rápido |
-| **Arrastrar** · **Rueda** · **clic derecho y arrastrar** | girar · acercar · mover |
-| **Clic en una pieza** · **Esc** | elegirla · soltarla (Esc otra vez: salir) |
-| **Clic en una capa** · **Seleccionar todas** o **T** | encenderla o apagarla · todas las capas o ninguna |
-| **Enter** · **I** | centrar lo elegido · verlo solo |
+| **W** / **S** · **Rueda** · **A** / **D** · **Espacio** / **C** | acercarte y alejarte · a los lados · subir y bajar |
+| **Q** / **E** · **flechas** · **Mayús** | girar alrededor · mirar · más rápido |
+| **Arrastrar** · **botón derecho** (o **Mayús** + arrastrar) | girar · mover (lo que arrastras sigue al ratón) |
+| **Clic en una pieza** · **doble clic** · **Esc** | elegirla · centrarla · soltarla (Esc otra vez: salir) |
+| **Enter** · **Retroceso** | centrar lo elegido · subir a la parte que lo contiene (de la válvula al corazón) |
+| **X** · **T** (o **clic en una capa**) | ver solo lo elegido · todas las capas o ninguna (o una sola) |
 | **M** · **B** · **R** | colores por sistema o de un solo color · fondo claro u oscuro · vista inicial |
-| **L** · **H** · **F** | idioma · ayuda · pantalla completa |
+| **L** · **H** · **F** | mostrar u ocultar la ficha · ayuda · pantalla completa |
 
 Al pulsar una pieza, la consola (**A] Cuerpo humano → 4**) enseña su ficha completa.
 

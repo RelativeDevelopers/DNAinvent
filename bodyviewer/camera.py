@@ -56,8 +56,10 @@ class OrbitCamera:
         return self.target + offset * self.distance
 
     def orbit(self, dx: float, dy: float):
+        """dx, dy en píxeles de pantalla (dy > 0 = hacia abajo). Lo que arrastras sigue al ratón:
+        hacia abajo, la cámara sube y ves la pieza desde arriba (como los otros visores 3D)."""
         self.yaw -= dx * 0.008
-        self.pitch = float(np.clip(self.pitch - dy * 0.008, self.MIN_PITCH, self.MAX_PITCH))
+        self.pitch = float(np.clip(self.pitch + dy * 0.008, self.MIN_PITCH, self.MAX_PITCH))
 
     def zoom(self, steps: float):
         self.distance = float(np.clip(self.distance * (0.88 ** steps), 30.0, self.home_radius * 8))

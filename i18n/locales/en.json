@@ -569,36 +569,44 @@
       "distance": "Distance to object: {d}",
       "speed": "Speed: {v}/s  ×{mult}",
       "time": "Time: {t}",
-      "mode_didactic": "Mode: DIDACTIC  [Tab]",
-      "mode_realistic": "Mode: REALISTIC  [Tab]",
+      "mode_didactic": "Mode: DIDACTIC  [M]",
+      "mode_realistic": "Mode: REALISTIC  [M]",
       "help": [
-        "Click: capture mouse · Esc: release · WASD: move · Space/Ctrl: up/down · Q/E: roll · Shift: boost · Wheel: speed",
-        "Enter: go down a level · Shift+Enter: full journey · Backspace: go up · Tab: mode · L: language · H: help · F11: full screen"
+        "W/S: forward/back · A/D: sideways · Space/C: up/down · Q/E: roll · Arrows: look · Shift: faster",
+        "Drag: turn the view · Right button or Shift+drag: move · Wheel: get closer · Double-click: go in",
+        "Enter: go down (Shift+Enter: all the way) · Backspace: go up · R: start view · O: subshell · I: orbital",
+        "M: mode · B: light background · L: learn more · H: help · F: full screen · Esc: quit"
       ],
       "entering": "Entering: {name}",
       "leaving": "Back to: {name}",
-      "click": "Click to fly the ship",
       "now_didactic": "DIDACTIC mode",
       "now_realistic": "REALISTIC mode",
-      "language": "Language: English",
       "pair": "pair {pair} of {length}",
       "span": "stretch {first}–{last} of {length}",
       "residue": "amino acid {pair} of {length}",
-      "help_compare": "C: split screen / superimposed · V: switch the side you control",
+      "help_compare": "U: join or separate the two proteins · V: view the other one (switch the side you control)",
       "layout_split": "Split screen",
       "layout_overlay": "Superimposed",
       "only_at_protein": "Go back to the protein view to change this (Backspace)",
       "side": "You control: {side}",
-      "mode_atomic": "Mode: ATOMIC (AtomicWorld)  [Tab]",
-      "mode_plastic": "Mode: 3D PLASTIC  [Tab]",
+      "mode_atomic": "Mode: ATOMIC (AtomicWorld)  [M]",
+      "mode_plastic": "Mode: 3D PLASTIC  [M]",
       "now_atomic": "ATOMIC mode: atoms as in AtomicWorld",
       "now_plastic": "3D PLASTIC mode: toy particles",
       "help_atomic": "Atomic mode, inside an atom · O: one subshell at a time · I: one p orbital at a time",
-      "only_atomic": "O / I: only in atomic mode, inside an atom (Tab)",
+      "only_atomic": "O / I: only in atomic mode, inside an atom (M)",
       "only_p": "I: pick a p subshell with O first",
       "showing_subshell": "Subshell {name} (O: next)",
       "showing_all": "All the electrons",
-      "showing_orbital": "Orbital {name} (I: next)"
+      "showing_orbital": "Orbital {name} (I: next)",
+      "start": "Drag to look · W to move forward · H: help",
+      "not_here": "That key does nothing in this viewer",
+      "reset_done": "Start view",
+      "light_on": "Light background",
+      "light_off": "Dark background",
+      "more_on": "Learn more: on",
+      "more_off": "Learn more: hidden",
+      "only_comparing": "U / V: only when comparing two proteins"
     },
     "autopilot": {
       "dive": "AUTOPILOT → {target}",
@@ -710,7 +718,7 @@
       "plastic": {
         "explanation": [
           "Plastic mode: each green ball (e⁻) is an electron. They orbit as in Bohr's model (1913).",
-          "In reality they have no size and no path: they are probability clouds (Tab: other modes).",
+          "In reality they have no size and no path: they are probability clouds (M: other modes).",
           "In the centre, the nucleus with its protons (+) and neutrons (0), to scale: tiny."
         ]
       }
@@ -1452,9 +1460,10 @@
       "title": "DNAinvent · Human body",
       "layers": "Layers (click to switch on or off)",
       "help": [
-        "W/S: move closer and further · A/D: sideways · Space/C: up and down · Q/E and arrows: turn · Shift: fast",
-        "Drag: rotate · Right-click and drag: move · Wheel: zoom · Click on a piece: pick it",
-        "Enter: centre · I: only what you picked · M: colours · B: light background · T: all layers or none · R: start view · L: language · F: full screen · H: help · Esc: quit"
+        "W/S: move closer and further · A/D: sideways · Space/C: up and down · Q/E: turn around · Arrows: look · Shift: faster",
+        "Drag: rotate · Right button or Shift+drag: move · Wheel: zoom · Click: pick a piece · Double-click: centre it",
+        "Enter: centre · Backspace: up to the part that contains it · X: only what you picked · T: all layers or none",
+        "M: colours · B: light background · R: start view · L: card · H: help · F: full screen · Esc: let go / quit"
       ],
       "none": "Click on a piece to find out what it is",
       "cells": "Cells: {list}",
@@ -1467,7 +1476,6 @@
       "isolate_off": "Whole body",
       "colors_systems": "Colours by system",
       "colors_plain": "A single colour",
-      "language": "English",
       "all_layers": "All layers on",
       "select_all": "Select all",
       "no_layers": "All layers off: pick the ones you want to see",
@@ -1476,7 +1484,12 @@
       "loaded": "Human body: {pieces} pieces and {triangles} triangles.",
       "footer": "Reference body · educational, not diagnostic · BodyParts3D © DBCLS (CC BY 4.0)",
       "light_on": "Light background",
-      "light_off": "Dark background"
+      "light_off": "Dark background",
+      "not_here": "That key does nothing in this viewer",
+      "parent": "Up to: {name}",
+      "no_parent": "This piece is not part of a bigger one",
+      "more_on": "Card: shown",
+      "more_off": "Card: hidden"
     }
   }
 }

@@ -1,4 +1,9 @@
-"""La ventana del visor de «Cuerpo humano» (pyglet + moderngl)."""
+"""La ventana del visor de «Cuerpo humano» (pyglet + moderngl).
+
+Los controles siguen el estándar común de los visores 3D de Relative Developers
+(atomicworld/web_assets/controls.json y docs/CONTROLES.md en AtomicWorld): las mismas teclas que
+la web, que el Microscopio 3D y que Átomo en 3D.
+"""
 
 import json
 import time
@@ -7,6 +12,7 @@ import moderngl
 import pyglet
 from pyglet.window import key, mouse
 
+from atomicworld import controls
 from dnainvent import anatomy
 from dnainvent.anatomy import cards
 from ui import settings
@@ -34,14 +40,19 @@ class App(pyglet.window.Window):
         self.camera = OrbitCamera(scene.radius)
         self.hud = HUD(self.ctx, tr)
         self.concept = None                  # FMA de lo elegido
+        self.card = None                     # su ficha (para Retroceso: de qué forma parte)
         self.info = None
+        self.show_info = True                # L: la ficha, visible u oculta
         self.message, self.message_until = "", 0.0
         self.press = None
         self.dirty = True
         # (sin print: la consola que lo ha abierto está esperando una opción en la misma ventana)
         self.keys = key.KeyStateHandler()
         self.push_handlers(self.keys)
-        if select:                           # desde la consola: se ve sola; con I, en su sitio
+        self.keymap = controls.KeyMap("body")
+        self.renderer.light = bool(settings.load().get("light"))   # el mismo ajuste que el Microscopio 3D
+        self._last_click = (0.0, 0, 0)       # para el doble clic
+        if select:                           # desde la consola: se ve sola; con X, en su sitio
             self.renderer.isolate = True
             self.choose(select, frame=True)
         pyglet.clock.schedule_interval(self.tick, 1 / 30)
@@ -51,7 +62,7 @@ class App(pyglet.window.Window):
         self.concept = fma
         if fma is None:
             self.renderer.select([])
-            self.info = None
+            self.info = self.card = None
         else:
             ids = cards.concept_pieces(self.conn, fma) or ([piece] if piece else [])
             numbers = [self.scene.by_id[i] for i in ids if i in self.scene.by_id]
@@ -67,6 +78,7 @@ class App(pyglet.window.Window):
 
     def refresh_info(self):
         card = cards.concept_card(self.conn, self.concept, self.tr.language, self.series) if self.concept else None
+        self.card = card
         self.info = selection_info(card, self.tr)
 
     def flash(self, text: str, seconds: float = 2.0):
@@ -81,15 +93,14 @@ class App(pyglet.window.Window):
         self.move(dt)
 
     def move(self, dt):
-        """Las teclas del Microscopio 3D, mientras se mantienen: W/S acercarse y alejarse, A/D a
-        los lados, Espacio/C subir y bajar, Q/E y las flechas girar; Mayús, el triple de rápido."""
-        k = self.keys
-        axis = lambda plus, minus: (1 if k[plus] else 0) - (1 if k[minus] else 0)  # noqa: E731
-        speed = dt * (3 if k[key.LSHIFT] or k[key.RSHIFT] else 1)
+        """Las teclas mantenidas del estándar: W/S acercarse y alejarse, A/D a los lados,
+        Espacio/C subir y bajar, Q/E girar alrededor, flechas mirar; Mayús, el triple de rápido."""
+        k, km = self.keys, self.keymap
+        speed = dt * (3 if km.held(k, "turbo") else 1)
         px = 420 * speed
-        zoom, side, up = axis(key.W, key.S), axis(key.D, key.A), axis(key.SPACE, key.C)
-        turn = axis(key.E, key.Q) + axis(key.RIGHT, key.LEFT)
-        tilt = axis(key.UP, key.DOWN)
+        zoom, side, up = km.axis(k, "forward", "back"), km.axis(k, "right", "left"), km.axis(k, "up", "down")
+        turn = km.axis(k, "roll_right", "roll_left") + km.axis(k, "look_right", "look_left")
+        tilt = km.axis(k, "look_up", "look_down")
         if zoom:
             self.camera.zoom(zoom * 6 * speed)
         if side or up:
@@ -102,7 +113,8 @@ class App(pyglet.window.Window):
         self.renderer.render(self.camera, w, h)
         if self.dirty:
             layers = [{"system": s, "on": s in self.renderer.visible_systems} for s in self.scene.systems]
-            self.hud.upload(self.hud.compose(w, h, layers, self.info, self.message))
+            info = self.info if self.show_info else False
+            self.hud.upload(self.hud.compose(w, h, layers, info, self.message))
             self.dirty = False
         self.hud.draw()
 
@@ -121,7 +133,7 @@ class App(pyglet.window.Window):
 
     def on_mouse_drag(self, x, y, dx, dy, buttons, modifiers):
         if buttons & mouse.LEFT and not (modifiers & key.MOD_SHIFT):
-            self.camera.orbit(dx, -dy)
+            self.camera.orbit(dx, -dy)               # pyglet: dy > 0 = hacia arriba
         else:
             sx, sy = self._scale()
             self.camera.pan(dx * sx, dy * sy, self.get_framebuffer_size()[1])
@@ -145,31 +157,50 @@ class App(pyglet.window.Window):
             self.renderer.toggle_system(system)
             self.dirty = True
             return
+        now = time.time()
+        t0, lx, ly = self._last_click
+        double = now - t0 < 0.35 and abs(x - lx) + abs(y - ly) < 20
+        self._last_click = (0.0, 0, 0) if double else (now, x, y)
         number = self.renderer.pick(self.camera, w, h, fx, fy)
         if number is None:
             self.choose(None)
         else:
             piece = self.scene.pieces[number]
-            self.choose(piece["fma"], piece=piece["id"])
+            if self.concept != piece["fma"]:
+                self.choose(piece["fma"], piece=piece["id"])
+            if double:                           # doble clic: centrarla
+                self.do_action("go")
 
     def on_mouse_scroll(self, x, y, scroll_x, scroll_y):
         self.camera.zoom(scroll_y)
 
-    # ---------------------------------------------------------------- teclas
+    # ---------------------------------------------------------------- teclas (estándar común)
     def on_key_press(self, symbol, modifiers):
-        tr, r = self.tr, self.renderer
+        action = self.keymap.action(symbol, modifiers)
+        if action:
+            self.do_action(action)
         if symbol == key.ESCAPE:
-            if self.concept:
-                self.choose(None)
-            else:
-                self.close()
-            return pyglet.event.EVENT_HANDLED
-        if symbol in (key.ENTER, key.RETURN):
+            return pyglet.event.EVENT_HANDLED   # Esc lo gestiona do_action, no pyglet
+
+    def do_action(self, action: str):
+        tr, r = self.tr, self.renderer
+        if not self.keymap.available(action):
+            self.flash(tr("anatomy.viewer.not_here"))
+        elif action in ("go", "go_full"):
             if r.selected:
                 self.camera.frame(*self.scene.bounds(r.selected))
             else:
                 self.flash(tr("anatomy.viewer.nothing_selected"))
-        elif symbol == key.I:
+        elif action == "go_back":                # subir a la parte que contiene la elegida
+            parent = (self.card or {}).get("part_of") or []
+            if not self.card:
+                self.flash(tr("anatomy.viewer.nothing_selected"))
+            elif not parent:
+                self.flash(tr("anatomy.viewer.no_parent"))
+            else:
+                self.choose(parent[0]["fma"], frame=True)
+                self.flash(tr("anatomy.viewer.parent", name=parent[0].get("label") or parent[0].get("name")))
+        elif action == "isolate":
             if r.selected:
                 r.isolate = not r.isolate
                 r.update_state()
@@ -178,27 +209,31 @@ class App(pyglet.window.Window):
                 self.flash(tr("anatomy.viewer.isolate_on" if r.isolate else "anatomy.viewer.isolate_off"))
             else:
                 self.flash(tr("anatomy.viewer.nothing_selected"))
-        elif symbol == key.M:
+        elif action in ("mode", "mode_back"):
             r.plain = not r.plain
             r.update_state()
             self.flash(tr("anatomy.viewer.colors_plain" if r.plain else "anatomy.viewer.colors_systems"))
-        elif symbol == key.B:
+        elif action == "light":
             r.light = not r.light
+            settings.save({"light": r.light})
             self.flash(tr("anatomy.viewer.light_on" if r.light else "anatomy.viewer.light_off"))
-        elif symbol == key.T:
+        elif action == "all_layers":
             self.flash(tr("anatomy.viewer.all_layers" if r.toggle_all() else "anatomy.viewer.no_layers"))
-        elif symbol == key.R:
+        elif action == "reset":
             self.camera.reset()
             self.flash(tr("anatomy.viewer.reset"))
-        elif symbol == key.L:
-            settings.save({"language": tr.next_language()})
-            self.set_caption(tr("anatomy.viewer.title"))
-            self.refresh_info()
-            self.flash(tr("anatomy.viewer.language"))
-        elif symbol == key.H:
+        elif action == "more":
+            self.show_info = not self.show_info
+            self.flash(tr("anatomy.viewer.more_on" if self.show_info else "anatomy.viewer.more_off"))
+        elif action == "help":
             self.hud.show_help = not self.hud.show_help
-        elif symbol in (key.F, key.F11):
+        elif action == "fullscreen":
             self.set_fullscreen(not self.fullscreen)
+        elif action == "escape":
+            if self.concept:
+                self.choose(None)
+            else:
+                self.close()
         self.dirty = True
 
 

@@ -569,36 +569,44 @@
       "distance": "Distancia al objeto: {d}",
       "speed": "Velocidad: {v}/s  ×{mult}",
       "time": "Tiempo: {t}",
-      "mode_didactic": "Modo: DIDÁCTICO  [Tab]",
-      "mode_realistic": "Modo: REALISTA  [Tab]",
+      "mode_didactic": "Modo: DIDÁCTICO  [M]",
+      "mode_realistic": "Modo: REALISTA  [M]",
       "help": [
-        "Clic: capturar ratón · Esc: soltar · WASD: mover · Espacio/Ctrl: subir/bajar · Q/E: girar · Shift: turbo · Rueda: velocidad",
-        "Enter: bajar un nivel · Mayús+Enter: viaje completo · Retroceso: subir · Tab: modo · L: idioma · H: ayuda · F11: pantalla completa"
+        "W/S: avanzar · A/D: a los lados · Espacio/C: subir/bajar · Q/E: girar · Flechas: mirar · Mayús: más rápido",
+        "Arrastrar: girar la vista · Botón derecho o Mayús+arrastrar: mover · Rueda: acercarte · Doble clic: entrar",
+        "Enter: bajar (Mayús+Enter: hasta el final) · Retroceso: subir · R: vista inicial · O: subnivel · I: orbital",
+        "M: modo · B: fondo claro · L: saber más · H: ayuda · F: pantalla completa · Esc: salir"
       ],
       "entering": "Entrando: {name}",
       "leaving": "Saliendo a: {name}",
-      "click": "Haz clic para controlar la nave",
       "now_didactic": "Modo DIDÁCTICO",
       "now_realistic": "Modo REALISTA",
-      "language": "Idioma: español",
       "pair": "par {pair} de {length}",
       "span": "tramo {first}–{last} de {length}",
       "residue": "aminoácido {pair} de {length}",
-      "help_compare": "C: pantalla partida / superpuestas · V: cambiar el lado que manejas",
+      "help_compare": "U: unir o separar las dos proteínas · V: ver la otra (cambiar el lado que manejas)",
       "layout_split": "Pantalla partida",
       "layout_overlay": "Superpuestas",
       "only_at_protein": "Vuelve a la vista de la proteína para cambiarlo (Retroceso)",
       "side": "Manejas: {side}",
-      "mode_atomic": "Modo: ATÓMICO (AtomicWorld)  [Tab]",
-      "mode_plastic": "Modo: PLÁSTICO 3D  [Tab]",
+      "mode_atomic": "Modo: ATÓMICO (AtomicWorld)  [M]",
+      "mode_plastic": "Modo: PLÁSTICO 3D  [M]",
       "now_atomic": "Modo ATÓMICO: los átomos como en AtomicWorld",
       "now_plastic": "Modo PLÁSTICO 3D: partículas de juguete",
       "help_atomic": "Modo atómico, dentro de un átomo · O: un subnivel cada vez · I: un orbital p cada vez",
-      "only_atomic": "O / I: solo en modo atómico y dentro de un átomo (Tab)",
+      "only_atomic": "O / I: solo en modo atómico y dentro de un átomo (M)",
       "only_p": "I: elige antes un subnivel p con O",
       "showing_subshell": "Subnivel {name} (O: siguiente)",
       "showing_all": "Todos los electrones",
-      "showing_orbital": "Orbital {name} (I: siguiente)"
+      "showing_orbital": "Orbital {name} (I: siguiente)",
+      "start": "Arrastra para mirar · W para avanzar · H: ayuda",
+      "not_here": "Esa tecla no hace nada en este visor",
+      "reset_done": "Vista inicial",
+      "light_on": "Fondo claro",
+      "light_off": "Fondo oscuro",
+      "more_on": "Saber más: activado",
+      "more_off": "Saber más: oculto",
+      "only_comparing": "U / V: solo al comparar dos proteínas"
     },
     "autopilot": {
       "dive": "PILOTO AUTOMÁTICO → {target}",
@@ -710,7 +718,7 @@
       "plastic": {
         "explanation": [
           "Modo plástico: cada bola verde (e⁻) es un electrón. Giran como en el modelo de Bohr (1913).",
-          "En realidad no tienen tamaño ni trayectoria: son nubes de probabilidad (Tab: otros modos).",
+          "En realidad no tienen tamaño ni trayectoria: son nubes de probabilidad (M: otros modos).",
           "En el centro, el núcleo con sus protones (+) y neutrones (0), a escala real: diminuto."
         ]
       }
@@ -1452,9 +1460,10 @@
       "title": "DNAinvent · Cuerpo humano",
       "layers": "Capas (clic para encender o apagar)",
       "help": [
-        "W/S: acercarte y alejarte · A/D: a los lados · Espacio/C: subir y bajar · Q/E y flechas: girar · Mayús: rápido",
-        "Arrastrar: girar · Clic derecho y arrastrar: mover · Rueda: acercar · Clic en una pieza: elegirla",
-        "Enter: centrar · I: solo lo elegido · M: colores · B: fondo claro · T: todas las capas o ninguna · R: vista inicial · L: idioma · F: pantalla completa · H: ayuda · Esc: salir"
+        "W/S: acercarte y alejarte · A/D: a los lados · Espacio/C: subir y bajar · Q/E: girar alrededor · Flechas: mirar · Mayús: más rápido",
+        "Arrastrar: girar · Botón derecho o Mayús+arrastrar: mover · Rueda: acercar · Clic: elegir una pieza · Doble clic: centrarla",
+        "Enter: centrar · Retroceso: subir a la parte que la contiene · X: solo lo elegido · T: todas las capas o ninguna",
+        "M: colores · B: fondo claro · R: vista inicial · L: ficha · H: ayuda · F: pantalla completa · Esc: soltar / salir"
       ],
       "none": "Pulsa sobre una pieza para saber qué es",
       "cells": "Células: {list}",
@@ -1467,7 +1476,6 @@
       "isolate_off": "Todo el cuerpo",
       "colors_systems": "Colores por sistema",
       "colors_plain": "Un solo color",
-      "language": "Español",
       "all_layers": "Todas las capas encendidas",
       "select_all": "Seleccionar todas",
       "no_layers": "Todas las capas apagadas: elige las que quieras ver",
@@ -1476,7 +1484,12 @@
       "loaded": "Cuerpo humano: {pieces} piezas y {triangles} triángulos.",
       "footer": "Cuerpo de referencia · divulgación, no diagnóstico · BodyParts3D © DBCLS (CC BY 4.0)",
       "light_on": "Fondo claro",
-      "light_off": "Fondo oscuro"
+      "light_off": "Fondo oscuro",
+      "not_here": "Esa tecla no hace nada en este visor",
+      "parent": "Subes a: {name}",
+      "no_parent": "Esta pieza no forma parte de otra más grande",
+      "more_on": "Ficha: visible",
+      "more_off": "Ficha: oculta"
     }
   }
 }

@@ -194,6 +194,33 @@ class Engine:
     def surface_distance(self) -> float:
         return self.level.surface_distance(self.ship.pos)
 
+    # ------------------------------------------------------------ vista inicial y gestos
+    def reset_view(self):
+        """R: vuelve a la vista del principio (la molécula entera, desde fuera), sin reconstruir nada."""
+        for view in self.views.values():
+            view.stack = view.stack[:1]
+            view.transition = None
+        self.autopilot.cancel()
+        self.ship = Ship(self.home.copy(), look_at=np.zeros(3))
+
+    def nudge(self, v: np.ndarray):
+        """Un salto de la nave (rueda, dos dedos…), nunca más de lo que permite la distancia."""
+        d, n = self.surface_distance(), float(np.linalg.norm(v))
+        if n > 0.6 * d:
+            v = v * (0.6 * d / n)
+        self.ship.pos = self.ship.pos + v
+        self.autopilot.cancel()
+
+    def zoom_by(self, f: float):
+        """f > 1: acercarse (lo que tienes delante se ve f veces más grande)."""
+        self.nudge(self.ship.forward * self.surface_distance() * (1 - 1 / f))
+
+    def pan_by(self, dx: float, dy: float, height_px: float):
+        """Mover la nave en el plano de la pantalla: lo que tienes delante sigue al ratón.
+        dx, dy en píxeles de pantalla (dy > 0 = hacia abajo)."""
+        m = 2 * self.surface_distance() * np.tan(np.radians(FOV_Y) / 2) / max(height_px, 1)
+        self.nudge(self.ship.right * (-dx * m) + self.ship.up * (dy * m))
+
     # ------------------------------------------------------------ lógica
     def update(self, dt, move, boost):
         self.time += dt

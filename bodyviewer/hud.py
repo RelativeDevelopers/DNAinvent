@@ -95,7 +95,9 @@ class HUD:
         right_w = int(min(560 * k, w * 0.42))
         rx = w - right_w - pad
         lines = []
-        if info is None:
+        if info is False:                    # L: ficha oculta
+            pass
+        elif info is None:
             lines.append((font, DIM, tr("anatomy.viewer.none")))
         else:
             lines += [(big, WHITE, part) for part in wrap(d, info["title"], big, right_w - pad)]
@@ -105,7 +107,8 @@ class HUD:
                 for part in wrap(d, text, font, right_w - pad):
                     lines.append((font, GOLD if color == "gold" else DIM if color == "dim" else WHITE, part))
         height = sum(int(f.size * 1.35) for f, _, _ in lines) + 2 * pad
-        d.rounded_rectangle((rx - pad, pad - 6, w - pad + 6, pad - 6 + height), int(8 * k), fill=PANEL)
+        if lines:
+            d.rounded_rectangle((rx - pad, pad - 6, w - pad + 6, pad - 6 + height), int(8 * k), fill=PANEL)
         y = pad
         for f, color, text in lines:
             d.text((rx, y), text, font=f, fill=color)
