@@ -26,19 +26,23 @@ CLICK_PIXELS = 4             # si el ratón se mueve menos que esto, es un clic 
 
 
 class App(pyglet.window.Window):
-    def __init__(self, scene, conn, tr, series=frozenset(), select: str | None = None):
-        self.tr, self.scene, self.conn, self.series = tr, scene, conn, series
+    def __init__(self, scene, conn, tr, series=frozenset(), select: str | None = None,
+                 body: str = "bodyparts3d"):
+        self.tr, self.scene, self.conn, self.series, self.body = tr, scene, conn, series, body
+        title = tr("anatomy.viewer.title") + ("" if body == "bodyparts3d" else f" · {tr(f'anatomy.bodies.{body}.name')}")
         config = pyglet.gl.Config(double_buffer=True, major_version=3, minor_version=3,
                                   forward_compatible=True, sample_buffers=1, samples=4, depth_size=24)
         try:
-            super().__init__(1600, 900, tr("anatomy.viewer.title"), resizable=True, config=config)
+            super().__init__(1600, 900, title, resizable=True, config=config)
         except pyglet.window.NoSuchConfigException:
-            super().__init__(1600, 900, tr("anatomy.viewer.title"), resizable=True,
+            super().__init__(1600, 900, title, resizable=True,
                              config=pyglet.gl.Config(double_buffer=True, depth_size=24))
         self.ctx = moderngl.create_context()
         self.renderer = Renderer(self.ctx, scene)
+        if body != "bodyparts3d":            # en el HRA, también la grasa y el epiplón («Otras partes»)
+            self.renderer.visible_systems.discard("other")
         self.camera = OrbitCamera(scene.radius)
-        self.hud = HUD(self.ctx, tr)
+        self.hud = HUD(self.ctx, tr, footer="anatomy.viewer.footer" if body == "bodyparts3d" else "anatomy.viewer.footer_hra")
         self.concept = None                  # FMA de lo elegido
         self.card = None                     # su ficha (para Retroceso: de qué forma parte)
         self.info = None
@@ -73,7 +77,7 @@ class App(pyglet.window.Window):
             if frame and numbers:
                 self.camera.frame(*self.scene.bounds(numbers))
             self.refresh_info()
-            save_selection(fma, piece)
+            save_selection(fma, piece, self.body)
         self.dirty = True
 
     def refresh_info(self):
@@ -237,10 +241,11 @@ class App(pyglet.window.Window):
         self.dirty = True
 
 
-def save_selection(fma: str, piece: str | None):
-    """Para que la consola enseñe la ficha de lo último elegido (Cuerpo humano → 4)."""
+def save_selection(fma: str, piece: str | None, body: str = "bodyparts3d"):
+    """Para que la consola enseñe la ficha de lo último elegido (Cuerpo humano → 4), del cuerpo
+    en el que se eligió."""
     try:
-        anatomy.selection_file().write_text(json.dumps({"fma": fma, "piece": piece, "time": time.time()}),
-                                            encoding="utf-8")
+        anatomy.selection_file().write_text(json.dumps({"fma": fma, "piece": piece, "body": body,
+                                                        "time": time.time()}), encoding="utf-8")
     except OSError:
         pass

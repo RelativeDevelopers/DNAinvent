@@ -33,9 +33,9 @@ def wrap(d, text: str, font, width: int) -> list[str]:
 
 
 class HUD:
-    def __init__(self, ctx, tr):
+    def __init__(self, ctx, tr, footer: str = "anatomy.viewer.footer"):
         import moderngl
-        self.ctx, self.tr = ctx, tr
+        self.ctx, self.tr, self.footer = ctx, tr, footer
         self.prog = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
         quad = np.array([-1, -1, 1, -1, -1, 1, 1, 1], dtype="f4")
         self.vao = ctx.vertex_array(self.prog, [(ctx.buffer(quad.tobytes()), "2f", "in_pos")])
@@ -116,7 +116,7 @@ class HUD:
 
         # ---- ayuda, aviso y mensajes (sobre un panel, para que se lean con fondo oscuro o claro)
         bottom = h - pad
-        rows = [(small, DIM, tr("anatomy.viewer.footer"))]
+        rows = [(small, DIM, tr(self.footer))]
         if self.show_help:
             rows = [(font, WHITE, line) for line in tr.lines("anatomy.viewer.help")] + rows
         heights = [int(f.size * (1.6 if f is small else 1.4)) for f, _, _ in rows]

@@ -61,8 +61,9 @@ class Scene:
         return self.lo[numbers].min(axis=0), self.hi[numbers].max(axis=0)
 
 
-def load_scene(meshes_dir) -> Scene:
-    """Lee meshes/<sistema>.dnab en el orden de las capas (systems.SYSTEMS)."""
+def load_scene(meshes_dir, frame_without=()) -> Scene:
+    """Lee meshes/<sistema>.dnab en el orden de las capas (systems.SYSTEMS). frame_without: capas
+    que no cuentan para encuadrar la vista inicial (en el HRA, la piel con los brazos)."""
     meshes_dir = Path(meshes_dir)
     packs = [(key, meshes_dir / f"{key}.dnab") for key, _ in SYSTEMS]
     packs = [(key, read_pack(path)) for key, path in packs if path.is_file()]
@@ -92,8 +93,11 @@ def load_scene(meshes_dir) -> Scene:
         raw.append((key, np.concatenate(positions), np.concatenate(normals), np.concatenate(numbers),
                     np.concatenate(indices)))
     lo, hi = np.array(lo, np.float32), np.array(hi, np.float32)
-    center = (lo.min(axis=0) + hi.max(axis=0)) / 2
-    radius = float(np.linalg.norm(hi.max(axis=0) - lo.min(axis=0)) / 2)
+    framed = np.array([p["system"] not in frame_without for p in pieces]) if frame_without else np.ones(len(pieces), bool)
+    if not framed.any():
+        framed[:] = True
+    center = (lo[framed].min(axis=0) + hi[framed].max(axis=0)) / 2
+    radius = float(np.linalg.norm(hi[framed].max(axis=0) - lo[framed].min(axis=0)) / 2)
     meshes = [SystemMesh(key, (p - center).astype(np.float32), n.astype(np.float32), num, idx)
               for key, p, n, num, idx in raw]
     return Scene(meshes, pieces, center, radius, lo - center, hi - center, by_id)

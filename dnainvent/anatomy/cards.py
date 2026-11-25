@@ -206,7 +206,8 @@ def concept_card(conn, fma: str, language: str, series=frozenset()) -> dict | No
             genes.setdefault(g["symbol"], g)
     card["genes"] = list(genes.values())
     card["series_genes"] = [g["symbol"] for g in card["genes"] if g["series"]]
-    card["links"] = links(card)
+    card["body"] = meta(conn).get("body", "bodyparts3d")
+    card["links"] = links(card, card["body"])
     return card
 
 
@@ -227,8 +228,13 @@ def size_cm(pieces) -> float | None:
     return round(extent(pieces) / 10, 1)
 
 
-def links(card: dict) -> list[tuple[str, str]]:
-    out = [("BodyParts3D", BODYPARTS3D_URL)]
+HRA_3D_URL = "https://humanatlas.io/3d-reference-library"
+
+
+def links(card: dict, body: str | None = None) -> list[tuple[str, str]]:
+    """Las fuentes de la ficha: la del cuerpo (BodyParts3D o la biblioteca 3D del HRA) y las de
+    las células."""
+    out = [("Human Reference Atlas 3D", HRA_3D_URL)] if (body or "").startswith("hra") else [("BodyParts3D", BODYPARTS3D_URL)]
     cells = card["cells"]
     if cells.get("uberon_url"):
         out.append((f"Uberon {cells['key']}", cells["uberon_url"]))

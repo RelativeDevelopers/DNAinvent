@@ -3,6 +3,7 @@
     python -m bodyviewer                      el cuerpo entero
     python -m bodyviewer --select FMA7088     con el corazón elegido y centrado
     python -m bodyviewer --lang ca
+    python -m bodyviewer --body hra-female    la mujer del Human Reference Atlas (o hra-male)
 
 Necesita numpy, moderngl, pyglet y pillow, y que «Cuerpo humano» esté preparado
 (tools/build_anatomy; ver README).
@@ -19,6 +20,8 @@ def parse_args(argv=None):
                                      description="DNAinvent — cuerpo humano en 3D / human body in 3D")
     parser.add_argument("--select", help="parte del cuerpo elegida al abrir (ID de la FMA, p. ej. FMA7088)")
     parser.add_argument("--lang", choices=sorted(available_languages()), help="es, en o ca")
+    parser.add_argument("--body", choices=("bodyparts3d", "hra-male", "hra-female"),
+                        help="el cuerpo: bodyparts3d (hombre completo, por defecto), hra-male o hra-female")
     return parser.parse_args(argv)
 
 
@@ -37,14 +40,17 @@ def main(argv=None):
     tr = Translator(args.lang or (saved if saved in available_languages() else DEFAULT_LANGUAGE))
     from dnainvent import anatomy
     try:
-        conn = anatomy.open_anatomy()
+    body = anatomy.body_of(args.body or settings.load().get("body"))
+    try:
+        conn = anatomy.open_anatomy(body=body)
     except anatomy.AnatomyMissing as exc:
         sys.exit(tr("anatomy.missing", path=exc))
     from bodyviewer.scene import load_scene
-    scene = load_scene(anatomy.meshes_dir())
+    # los cuerpos del HRA tienen los brazos solo en la piel (empieza apagada): se encuadra lo de dentro
+    scene = load_scene(anatomy.meshes_dir(body), frame_without=() if body == anatomy.DEFAULT_BODY else ("skin", "other"))
     import pyglet
     from bodyviewer.app import App
-    App(scene, conn, tr, series_genes(), args.select)
+    App(scene, conn, tr, series_genes(), args.select, body)
     pyglet.app.run()
 
 

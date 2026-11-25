@@ -12,6 +12,7 @@ from colorama import Fore, Style, init
 
 from dnainvent import DNAinventError, alignment, anatomy, bits, crispr, sequences, tools
 from dnainvent.anatomy import cards as body_cards
+from dnainvent.anatomy.systems import SYSTEMS
 from dnainvent.constants import AMINO_ACID_CODES
 from dnainvent.database import cards, default_path, open_database, protein3d, queries, texts
 from dnainvent.database.catalog import CatalogTooOld, catalog_path, open_catalog
@@ -1559,20 +1560,48 @@ BODY_RESULTS = 25          # resultados de una búsqueda
 BODY_LIST = 40             # piezas de un sistema que se enumeran
 BODY_CELLS = 8             # tipos de célula en la ficha (el resto, con [5])
 BODY_GENES = 8             # genes por célula
-_anatomy = None
+_anatomy: dict = {}        # cuerpo -> conexión (se abre la primera vez que hace falta)
 
 
-def anatomy_conn():
-    """«Cuerpo humano», abierto la primera vez que hace falta (None si no está preparado)."""
-    global _anatomy
-    if _anatomy is None:
+def current_body() -> str:
+    """El cuerpo elegido (opción A → 5), que se recuerda en settings.json; si no, el de siempre."""
+    return anatomy.body_of(settings.load().get("body"))
+
+
+def anatomy_conn(body: str | None = None):
+    """«Cuerpo humano» del cuerpo elegido, abierto la primera vez que hace falta (None si no está
+    preparado)."""
+    body = body or current_body()
+    if body not in _anatomy:
         try:
-            _anatomy = anatomy.open_anatomy()
+            _anatomy[body] = anatomy.open_anatomy(body=body)
         except anatomy.AnatomyMissing as exc:
-            exists = anatomy.database_file().is_file()
+            exists = anatomy.database_file(body).is_file()
             warning(tr("anatomy.old") if exists else tr("anatomy.missing", path=exc))
             return None
-    return _anatomy
+    return _anatomy[body]
+
+
+def body_name(body: str | None = None) -> str:
+    return tr(f"anatomy.bodies.{body or current_body()}.name")
+
+
+def choose_body():
+    """Opción A → 5: el hombre completo (BodyParts3D) o el hombre o la mujer del HRA."""
+    ready = anatomy.available_bodies()
+    print("\n        " + tr("anatomy.choose_body_title"))
+    for number, body in enumerate(anatomy.BODIES, start=1):
+        mark = " ←" if body == current_body() else ""
+        missing = "" if body in ready else f"  {Style.DIM}({tr('anatomy.body_not_ready')}){Style.RESET_ALL}"
+        print(f"    {number}] {Style.BRIGHT}{tr(f'anatomy.bodies.{body}.name')}{Style.RESET_ALL}{mark}{missing}")
+        print(f"       {Style.DIM}{tr(f'anatomy.bodies.{body}.note')}{Style.RESET_ALL}")
+    body = pick(list(anatomy.BODIES), "anatomy.choose")
+    if body is None:
+        return
+    settings.save({"body": body})
+    print(tr("anatomy.body_chosen", body=body_name(body)))
+    if body not in ready:
+        warning(tr("anatomy.missing", path=anatomy.database_file(body)))
 
 
 def series_symbols() -> frozenset:
@@ -1594,6 +1623,7 @@ def anatomy_menu():
         "2": ("menu.anatomy.systems", anatomy_systems),
         "3": ("menu.anatomy.viewer", lambda: open_body_3d()),
         "4": ("menu.anatomy.last", anatomy_last),
+        "5": (lambda: tr("menu.anatomy.body", body=body_name()), choose_body),
     }, back_key="menu.back")
 
 
@@ -1622,12 +1652,17 @@ def anatomy_systems():
     if conn is None:
         return
     systems = body_cards.systems(conn)
+    keys = {s["key"] for s in systems}
+    missing = [k for k, _ in SYSTEMS if k not in keys and k != "other"]
     while True:
-        print("\n        " + tr("menu.anatomy.systems"))
+        print("\n        " + tr("menu.anatomy.systems") + f"{Style.DIM} · {body_name()}{Style.RESET_ALL}")
         for number, s in enumerate(systems, start=1):
             name = tr(f"anatomy.systems.{s['key']}")
             print(f"    {number:>2}] {name:<28}{Style.DIM}"
                   f"{tr.count(s['pieces'], 'piece')}{Style.RESET_ALL}")
+        if missing:                          # los cuerpos del HRA no tienen todas las capas
+            print(Style.DIM + paragraph(tr("anatomy.body_missing_layers", layers=", ".join(
+                tr(f"anatomy.systems.{k}").lower() for k in missing))) + Style.RESET_ALL)
         system = pick(systems, "anatomy.choose_system")
         if system is None:
             return
@@ -1649,21 +1684,24 @@ def open_body_3d(select: str | None = None):
         return
     if anatomy_conn() is None:
         return
-    launcher.open_body_viewer(tr.language, select)
+    launcher.open_body_viewer(tr.language, select, current_body())
     print(tr("anatomy.viewer_opening"))
 
 
 def anatomy_last():
     import json
-    conn = anatomy_conn()
-    if conn is None:
-        return
     try:
         chosen = json.loads(anatomy.selection_file().read_text(encoding="utf-8"))
     except (OSError, ValueError):
         chosen = None
     if not chosen or not chosen.get("fma"):
         print(tr("anatomy.no_selection"))
+        return
+    body = anatomy.body_of(chosen.get("body"))
+    if body != current_body():              # lo último del visor es de otro cuerpo: se cambia a ese
+        settings.save({"body": body})
+        print(tr("anatomy.body_chosen", body=body_name(body)))
+    if anatomy_conn(body) is None:
         return
     show_body_card(chosen["fma"])
 
@@ -1700,6 +1738,8 @@ def print_body_cells(card: dict, everything: bool = False):
 
 def show_body_card(fma: str):
     conn = anatomy_conn()
+    if conn is None:
+        return
     card = body_cards.concept_card(conn, fma, tr.language, series_symbols())
     if card is None:
         return
@@ -1723,7 +1763,10 @@ def show_body_card(fma: str):
     print_body_cells(card)
     sources = tr("anatomy.card.sources_tissue" if card["cells"]["source"] == "tissue" else "anatomy.card.sources_asctb")
     print(" " + "─" * CARD_WIDTH)
-    print(Style.DIM + paragraph(tr("anatomy.card.disclaimer")) + "\n" + paragraph(tr("anatomy.card.sources", cells=sources))
+    hra = card.get("body", "").startswith("hra")
+    disclaimer = f"anatomy.card.disclaimer_{card['body']}" if hra else "anatomy.card.disclaimer"
+    print(Style.DIM + paragraph(tr(disclaimer)) + "\n"
+          + paragraph(tr("anatomy.card.sources_hra" if hra else "anatomy.card.sources", cells=sources))
           + Style.RESET_ALL)
     print_links(card["links"])
 
@@ -1913,13 +1956,13 @@ def tools_menu():
 def menu(title_key: str, items: dict[str, tuple[str, callable]], back_key: str) -> None:
     """Muestra un menú hasta que el usuario elige 0.
 
-    items: tecla -> (clave del texto, función). Los textos se traducen cada vez
+    items: tecla -> (clave del texto, o una función que lo da, y función). Los textos se traducen cada vez
     que se dibuja el menú, así un cambio de idioma se ve al momento.
     """
     while True:
         print(f"\n        {tr(title_key)}")
         for key, (label_key, _) in items.items():
-            print(f"    {key}] {tr(label_key)}")
+            print(f"    {key}] {label_key() if callable(label_key) else tr(label_key)}")
         print(f"    0] {tr(back_key)}")
         choice = input(tr("common.choose_option")).strip().upper()
         if choice == "0":

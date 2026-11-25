@@ -56,7 +56,8 @@
       "search": "Search for a body part",
       "systems": "Browse by system (bones, muscles, organs...)",
       "viewer": "Open the body in 3D",
-      "last": "Card of what you last picked in the 3D viewer"
+      "last": "Card of what you last picked in the 3D viewer",
+      "body": "Choose the body (now: {body})"
     }
   },
   "common": {
@@ -1444,7 +1445,7 @@
       "what_genes": "Marker genes are the ones most active in that cell and help recognise it; they are not the only ones it uses.",
       "disclaimer": "Educational content about a reference body (adult male). It cannot be used for diagnosis. If you have any health concern, ask a healthcare professional.",
       "sources": "Sources: 3D shape from BodyParts3D (© DBCLS, CC BY 4.0); cells and genes: {cells}.",
-      "sources_asctb": "Human Reference Atlas, ASCT+B tables v2.0 (HuBMAP, CC BY 4.0)",
+      "sources_asctb": "Human Reference Atlas, ASCT+B tables v2.5 (HuBMAP, CC BY 4.0)",
       "sources_tissue": "our own table based on the Cell Ontology and the Human Protein Atlas",
       "menu": {
         "view3d": "See in 3D",
@@ -1454,7 +1455,10 @@
         "cells": "All the cells"
       },
       "choose_part": "Number of the part (Enter to go back): ",
-      "choose_gene": "Number of the gene (Enter to go back): "
+      "choose_gene": "Number of the gene (Enter to go back): ",
+      "disclaimer_hra-female": "Educational content about a reference body (adult female). It cannot be used for diagnosis. If you have any health concern, ask a healthcare professional.",
+      "disclaimer_hra-male": "Educational content about a reference body (adult male). It cannot be used for diagnosis. If you have any health concern, ask a healthcare professional.",
+      "sources_hra": "Sources: 3D shape from the Human Reference Atlas (Visible Human Project, CC BY 4.0); cells and genes: {cells}."
     },
     "viewer": {
       "title": "DNAinvent · Human body",
@@ -1489,7 +1493,26 @@
       "parent": "Up to: {name}",
       "no_parent": "This piece is not part of a bigger one",
       "more_on": "Card: shown",
-      "more_off": "Card: hidden"
-    }
+      "more_off": "Card: hidden",
+      "footer_hra": "Reference body · educational, not for diagnosis · Human Reference Atlas (CC BY 4.0)"
+    },
+    "bodies": {
+      "bodyparts3d": {
+        "name": "Man",
+        "note": "Complete: 2,234 pieces, with every bone, muscle and nerve (BodyParts3D)."
+      },
+      "hra-male": {
+        "name": "Man · HRA",
+        "note": "Detailed organs from the Human Reference Atlas; no full skeleton and few muscles."
+      },
+      "hra-female": {
+        "name": "Woman · HRA",
+        "note": "Detailed organs, including uterus, ovaries and breasts (Human Reference Atlas); no full skeleton and few muscles."
+      }
+    },
+    "choose_body_title": "Which body do you want to see?",
+    "body_not_ready": "not prepared yet: tools/build_anatomy",
+    "body_chosen": "Body chosen: {body}.",
+    "body_missing_layers": "This model does not include: {layers}."
   }
 }

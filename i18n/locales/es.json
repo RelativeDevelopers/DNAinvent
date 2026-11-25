@@ -56,7 +56,8 @@
       "search": "Buscar una parte del cuerpo",
       "systems": "Recorrer por sistemas (huesos, músculos, órganos...)",
       "viewer": "Abrir el cuerpo en 3D",
-      "last": "Ficha de lo último que elegiste en el visor 3D"
+      "last": "Ficha de lo último que elegiste en el visor 3D",
+      "body": "Elegir el cuerpo (ahora: {body})"
     }
   },
   "common": {
@@ -1444,7 +1445,7 @@
       "what_genes": "Los genes marcadores son los que más se activan en esa célula y sirven para reconocerla; no son los únicos que usa.",
       "disclaimer": "Divulgación sobre un cuerpo de referencia (hombre adulto). No sirve para diagnosticar. Ante cualquier duda de salud, consulta a un profesional sanitario.",
       "sources": "Fuentes: forma 3D de BodyParts3D (© DBCLS, CC BY 4.0); células y genes: {cells}.",
-      "sources_asctb": "Human Reference Atlas, tablas ASCT+B v2.0 (HuBMAP, CC BY 4.0)",
+      "sources_asctb": "Human Reference Atlas, tablas ASCT+B v2.5 (HuBMAP, CC BY 4.0)",
       "sources_tissue": "tabla propia a partir de la Cell Ontology y el Human Protein Atlas",
       "menu": {
         "view3d": "Ver en 3D",
@@ -1454,7 +1455,10 @@
         "cells": "Todas las células"
       },
       "choose_part": "Número de la parte (Enter para volver): ",
-      "choose_gene": "Número del gen (Enter para volver): "
+      "choose_gene": "Número del gen (Enter para volver): ",
+      "disclaimer_hra-female": "Divulgación sobre un cuerpo de referencia (mujer adulta). No sirve para diagnosticar. Ante cualquier duda de salud, consulta a un profesional sanitario.",
+      "disclaimer_hra-male": "Divulgación sobre un cuerpo de referencia (hombre adulto). No sirve para diagnosticar. Ante cualquier duda de salud, consulta a un profesional sanitario.",
+      "sources_hra": "Fuentes: forma 3D del Human Reference Atlas (Visible Human Project, CC BY 4.0); células y genes: {cells}."
     },
     "viewer": {
       "title": "DNAinvent · Cuerpo humano",
@@ -1489,7 +1493,26 @@
       "parent": "Subes a: {name}",
       "no_parent": "Esta pieza no forma parte de otra más grande",
       "more_on": "Ficha: visible",
-      "more_off": "Ficha: oculta"
-    }
+      "more_off": "Ficha: oculta",
+      "footer_hra": "Cuerpo de referencia · divulgación, no diagnóstico · Human Reference Atlas (CC BY 4.0)"
+    },
+    "bodies": {
+      "bodyparts3d": {
+        "name": "Hombre",
+        "note": "Completo: 2.234 piezas, con todos los huesos, músculos y nervios (BodyParts3D)."
+      },
+      "hra-male": {
+        "name": "Hombre · HRA",
+        "note": "Órganos detallados del Human Reference Atlas; sin el esqueleto completo ni la mayoría de músculos."
+      },
+      "hra-female": {
+        "name": "Mujer · HRA",
+        "note": "Órganos detallados, también útero, ovarios y mamas (Human Reference Atlas); sin el esqueleto completo ni la mayoría de músculos."
+      }
+    },
+    "choose_body_title": "¿Qué cuerpo quieres ver?",
+    "body_not_ready": "aún no está preparado: tools/build_anatomy",
+    "body_chosen": "Cuerpo elegido: {body}.",
+    "body_missing_layers": "Este modelo no incluye: {layers}."
   }
 }

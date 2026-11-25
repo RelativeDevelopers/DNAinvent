@@ -2,7 +2,10 @@
 
     report = build_anatomy(BodyParts3D(carpeta), asctb_rows, uberon_fma, out_dir)
 
-Resultado (out_dir, por defecto ~/.dnainvent/anatomy):
+bp puede ser BodyParts3D (bodyparts3d.py) o un cuerpo del Human Reference Atlas (hra.py):
+los dos dan las mismas cosas (piezas, conceptos, árboles y mallas en mm).
+
+Resultado (out_dir, por defecto ~/.dnainvent/anatomy, o …/hra-male y …/hra-female):
     anatomy.db          piezas, conceptos y sus árboles, sistemas, células y genes
     meshes/<sistema>.dnab   las mallas de cada sistema (formato en meshes.py)
 
@@ -25,10 +28,11 @@ from . import FORMAT_VERSION
 from .bodyparts3d import ATTRIBUTION, LICENSE_URL
 from .cells import ASCTB_CITATION, CellIndex
 from .meshes import quantize, simplify, weld, write_pack
-from .systems import SYSTEMS, classify
+from .systems import SYSTEMS, classify as _classify
 from .tissues import SOURCES as TISSUE_SOURCES, TISSUES, tissue_for
 
 DEFAULT_RATIO = 0.25          # se queda con ~1/4 de los triángulos (ver Decisiones en la bitácora)
+HRA_RATIO = 0.1               # el HRA trae mallas mucho más finas: con 1/10 pesa ~6 MB en gzip por cuerpo
 STEP_MM = 0.03                # resolución de las posiciones guardadas
 
 SCHEMA = """
@@ -70,7 +74,12 @@ class BuildReport:
 
 
 def build_anatomy(bp, asctb_rows, uberon_fma: dict, out_dir, ratio: float = DEFAULT_RATIO,
-                  progress: Progress | None = None) -> BuildReport:
+                  progress: Progress | None = None, body: str = "bodyparts3d", classify_fn=None,
+                  source: dict | None = None) -> BuildReport:
+    """body: qué cuerpo es ('bodyparts3d', 'hra-female', 'hra-male'); classify_fn: la función
+    (bp, concepto) -> capa (por defecto systems.classify, la de BodyParts3D); source: lo que se
+    guarda en meta para citar la fuente (por defecto, BodyParts3D)."""
+    classify = classify_fn or _classify
     started = time.time()
     progress = progress or (lambda key, data: None)
     out_dir = Path(out_dir)
@@ -121,7 +130,9 @@ def build_anatomy(bp, asctb_rows, uberon_fma: dict, out_dir, ratio: float = DEFA
     with conn:
         meta = {"format": str(FORMAT_VERSION), "dnainvent": __version__, "built": time.strftime("%Y-%m-%d"),
                 "ratio": str(ratio), "step_mm": str(STEP_MM), "origin": json.dumps(origin.tolist()),
-                "bodyparts3d": ATTRIBUTION, "bodyparts3d_license": LICENSE_URL, "asctb": ASCTB_CITATION,
+                "body": body,
+                **(source or {"bodyparts3d": ATTRIBUTION, "bodyparts3d_license": LICENSE_URL}),
+                "asctb": ASCTB_CITATION,
                 "tissue_sources": json.dumps(TISSUE_SOURCES)}
         conn.executemany("INSERT INTO meta VALUES (?, ?)", meta.items())
         conn.executemany("INSERT INTO systems VALUES (?, ?, ?, ?, ?, ?, ?)", systems_rows)
@@ -164,8 +175,9 @@ def build_anatomy(bp, asctb_rows, uberon_fma: dict, out_dir, ratio: float = DEFA
 
         # células de cada concepto con piezas (las piezas y lo que las junta: el corazón entero
         # también, no solo sus trozos)
+        has_tissue = {e.fma for e, _, tissue in pieces if tissue}
         for fma in sorted(with_pieces):
-            hit = index.find(bp, fma)
+            hit = index.find(bp, fma) or (None if fma in has_tissue else index.find_without_genes(bp, fma))
             if hit:
                 found_at, depth, entry = hit
                 cells = []

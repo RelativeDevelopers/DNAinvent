@@ -113,17 +113,23 @@ enfermedades asociadas, y consultarlo sin conexión.
 - **Un fármaco dentro de su proteína:** a partir de una estructura del PDB (por ejemplo 5E83, la hemoglobina de la anemia falciforme con voxelotor), qué aminoácidos lo rodean y cómo lo sujetan: enlace covalente, puente de hidrógeno o contacto hidrófobo, con la distancia medida en el cristal.
 
 ### 🫀 Cuerpo humano en 3D *(en desarrollo, versión 2.2)*
-El cuerpo de un hombre adulto de referencia, **pieza a pieza (2.234 piezas)**: huesos, músculos,
-corazón, arterias, venas, nervios, órganos… Pulsa cualquier pieza y te dice **qué es, qué células
-tiene y qué genes las distinguen**.
-- **Capas** que se encienden y apagan (15 sistemas), vista de una pieza sola y colores por sistema.
+Tres cuerpos de referencia, **pieza a pieza**, con el mismo visor y las mismas fichas. Pulsa
+cualquier pieza y te dice **qué es, qué células tiene y qué genes las distinguen**.
+- **Hombre** (BodyParts3D): completo, 2.234 piezas, con todos los huesos, músculos y nervios.
+- **Hombre · HRA** y **Mujer · HRA** (*Human Reference Atlas*, a partir del Visible Human Project):
+  órganos muy detallados (918 y 948 piezas: cerebro, ojos, riñones por dentro, hígado por segmentos…;
+  la mujer, también útero, ovarios, trompas y mamas), sin el esqueleto completo ni la mayoría de
+  músculos. Las capas que un modelo no tiene se dicen, no se rellenan con las de otro.
+- **Capas** que se encienden y apagan (15 sistemas, con la casilla «Seleccionar todas»), vista de
+  una pieza sola, colores por sistema y fondo claro.
 - **Ficha de cada parte:** cuánto mide, de qué forma parte, sus partes y sus células, con los
   **genes marcadores** de cada una. Los genes de serie llevan ★ y llevan a su ficha de «Genes reales».
-- **De dónde salen las células:** de las tablas del *Human Reference Atlas* cuando tienen esa parte
+- **De dónde salen las células:** de las tablas ASCT+B v2.5 del *Human Reference Atlas* cuando tienen esa parte
   (corazón, pulmón, riñón, hígado, timo, próstata…); si no, de lo que forma parte (el ventrículo
   → el corazón); y si tampoco, las **células típicas de su tejido** (músculo esquelético, hueso,
   cartílago…), y la ficha lo dice claramente.
 - Buscador por nombre en castellano, catalán o inglés.
+- También en la web: [dnainvent.relativedevelopers.com/#body](https://dnainvent.relativedevelopers.com/#body).
 
 > ⚠️ **Es divulgación sobre un cuerpo de referencia**, no sirve para diagnosticar.
 
@@ -198,7 +204,7 @@ En el menú principal tienes todas las herramientas. Algunas destacadas:
 - **7] Microscopio 3D**
 - **8] Proteína 3D**
 - **9] Base de datos de genes** → **C] Genes de serie (fichas)** para los 14 genes de serie
-- **A] Cuerpo humano** — buscar una parte del cuerpo, recorrerlo por sistemas, abrirlo en 3D y ver la ficha de lo que elegiste en el visor
+- **A] Cuerpo humano** — buscar una parte del cuerpo, recorrerlo por sistemas, abrirlo en 3D, ver la ficha de lo que elegiste en el visor y **5] elegir el cuerpo** (hombre, hombre del HRA o mujer del HRA; se recuerda)
 - **L] Cambiar idioma**
 
 ### El microscopio directamente
@@ -233,8 +239,9 @@ AtomicWorld) usan las mismas teclas, en la consola y en la web: [el estándar co
 
 ### El cuerpo humano directamente
 ```bash
-python -m bodyviewer                      # el cuerpo entero
+python -m bodyviewer                      # el cuerpo entero (el elegido en la consola)
 python -m bodyviewer --select FMA7088     # con el corazón elegido (ID de la FMA)
+python -m bodyviewer --body hra-female    # la mujer del Human Reference Atlas (o hra-male, bodyparts3d)
 ```
 
 Las mismas teclas que el microscopio; lo que cambia es que aquí giras **alrededor** de lo que miras.
@@ -346,28 +353,35 @@ El código de la opción 9 está en `dnainvent/database/` (`catalog.py` construy
 
 ### Preparar «Cuerpo humano»
 
-Se prepara una vez en `~/.dnainvent/anatomy/` (unos 20 MB; la variable `DNAINVENT_ANATOMY` permite
-otra carpeta):
+Se prepara una vez en `~/.dnainvent/anatomy/` (unos 45 MB los tres cuerpos; la variable
+`DNAINVENT_ANATOMY` permite otra carpeta). El hombre completo queda en esa carpeta y los del HRA en
+sus subcarpetas `hra-male/` y `hra-female/`.
 
 1. Descarga de https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/ estos 8 archivos de
    BodyParts3D 4.0 (sin descomprimir) en `../datos/bodyparts3d/`, al lado de la carpeta del programa:
    `isa_parts_list_e.txt`, `partof_parts_list_e.txt`, `isa_inclusion_relation_list.txt`,
    `partof_inclusion_relation_list.txt`, `isa_element_parts.txt`, `partof_element_parts.txt`,
    `isa_BP3D_4.0_obj_99.zip` y `partof_BP3D_4.0_obj_99.zip`.
-2. Ejecuta:
+2. Descarga de https://humanatlas.io/3d-reference-library los dos cuerpos del Human Reference
+   Atlas («Body, Female» y «Body, Male», v1.10, en GLB) en `../datos/hra/`:
+   `3d-vh-f-united.glb` y `3d-vh-m-united.glb`.
+3. Ejecuta:
 
 ```bash
 pip install fast-simplification          # para reducir los triángulos (solo para prepararlo)
-python tools/build_anatomy.py            # en Windows: tools\build_anatomy.bat
+python tools/build_anatomy.py            # en Windows: tools\build_anatomy.bat (los tres cuerpos)
+python tools/build_anatomy.py --body hra-female   # o solo uno
 ```
 
-Tarda menos de un minuto. Se queda con una cuarta parte de los triángulos (`--ratio` para más o
-menos detalle) y guarda una base de datos (`anatomy.db`) y las mallas de cada sistema
-(`meshes/*.dnab`, un formato propio que leen igual la consola y la web).
+Tarda un minuto. Se queda con una cuarta parte de los triángulos en BodyParts3D y una décima parte
+en el HRA, que trae mallas mucho más finas (`--ratio` para más o menos detalle), y guarda una base
+de datos (`anatomy.db`) y las mallas de cada sistema (`meshes/*.dnab`, un formato propio que leen
+igual la consola y la web). Las tablas de células (ASCT+B v2.5) y las correspondencias de los
+cuerpos del HRA se descargan de GitHub la primera vez.
 
-El código está en `dnainvent/anatomy/` (`bodyparts3d.py` lee los modelos, `systems.py` reparte las
-piezas en capas, `cells.py` y `tissues.py` buscan sus células, `cards.py` prepara las fichas y
-`texts/` tiene los nombres escritos a mano); el visor, en `bodyviewer/`.
+El código está en `dnainvent/anatomy/` (`bodyparts3d.py` y `hra.py` leen los modelos,
+`systems.py` reparte las piezas en capas, `cells.py` y `tissues.py` buscan sus células, `cards.py`
+prepara las fichas y `texts/` tiene los nombres escritos a mano); el visor, en `bodyviewer/`.
 
 ---
 
@@ -379,7 +393,7 @@ piezas en capas, `cells.py` y `tissues.py` buscan sus células, `cards.py` prepa
 - **Textos de los genes de serie** («¿Sabías que…?», «por qué funciona»): propios, escritos a partir de las fuentes que se citan en cada ficha.
 - **Fármacos:** ChEMBL, licencia CC BY-SA 3.0 (Zdrazil et al. 2024, *NAR*). **Proteínas de cada gen:** UniProt, CC BY 4.0. **Estructuras con fármacos:** RCSB PDB (dominio público).
 - **Modelo de la doble hélice:** inspirado en la idea de [codegiovanni/DNA_helix](https://github.com/codegiovanni/DNA_helix) (hélice paramétrica girada con una matriz de rotación). El código es propio y usa las medidas reales del ADN B.
-- **Cuerpo humano:** BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Células y genes: Human Reference Atlas, tablas ASCT+B v2.0 (HuBMAP; Börner et al. 2021, *Nature Cell Biology*), CC BY 4.0; Uberon (CC BY 3.0) y Cell Ontology (CC BY 4.0). Las células típicas de cada tejido son una tabla propia a partir de la Cell Ontology y el Human Protein Atlas.
+- **Cuerpo humano:** BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Hombre y mujer del HRA: Human Reference Atlas, 3D Reference Organ Set v1.10 (HuBMAP), CC BY 4.0, a partir del Visible Human Project (National Library of Medicine). Células y genes: Human Reference Atlas, tablas ASCT+B v2.5 (HuBMAP; Börner et al. 2021, *Nature Cell Biology*), CC BY 4.0; Uberon (CC BY 3.0) y Cell Ontology (CC BY 4.0). Las células típicas de cada tejido son una tabla propia a partir de la Cell Ontology y el Human Protein Atlas.
 - **Microscopio 3D:** viene del proyecto *Microscopio de ADN* (DNAmicroscope) y comparte física y renderizado con el visor de **AtomicWorld**.
 
 ---

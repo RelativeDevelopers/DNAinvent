@@ -76,11 +76,12 @@ def test_size_of_a_pair_is_one_side():
 
 
 @pytest.mark.parametrize("language", ["es", "ca", "en"])
-def test_console_card(built, language, monkeypatch, capsys):
+def test_console_card(built, language, monkeypatch, capsys, tmp_path):
     from i18n import Translator
     from ui import console
     monkeypatch.setattr(console, "tr", Translator(language))
-    monkeypatch.setattr(console, "_anatomy", None)
+    monkeypatch.setattr(console, "_anatomy", {})
+    monkeypatch.setattr("ui.settings.SETTINGS_FILE", tmp_path / "settings.json")
     answers = iter(["1", "corazon" if language == "es" else "heart", "1", "0", "4", "0", "0"])
     anatomy.selection_file().write_text(json.dumps({"fma": "FMA9612", "piece": "FJ2"}), encoding="utf-8")
     monkeypatch.setattr("builtins.input", lambda prompt="": next(answers))
@@ -96,6 +97,7 @@ def test_console_without_anatomy(tmp_path, monkeypatch, capsys):
     from ui import console
     monkeypatch.setenv("DNAINVENT_ANATOMY", str(tmp_path))
     monkeypatch.setattr(console, "tr", Translator("es"))
-    monkeypatch.setattr(console, "_anatomy", None)
+    monkeypatch.setattr(console, "_anatomy", {})
+    monkeypatch.setattr("ui.settings.SETTINGS_FILE", tmp_path / "settings.json")
     console.anatomy_search()
     assert "tools/build_anatomy" in capsys.readouterr().out

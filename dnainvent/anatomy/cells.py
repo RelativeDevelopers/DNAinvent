@@ -22,16 +22,57 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ASCTB_URL = ("https://raw.githubusercontent.com/hubmapconsortium/ccf-releases/main/v2.0/asct-b/"
-             "asct-b-vh-{organ}.csv")
-# Las tablas de la versión 2.0 del Human Reference Atlas (diciembre de 2023) que se pueden bajar
-# de GitHub. Las demás (cerebro, ojo, intestinos...) no están en esta versión.
-ASCTB_ORGANS = ("heart", "lung", "kidney", "liver", "skin", "bone-marrow", "blood-vasculature",
-                "lymph-node", "thymus", "pancreas", "prostate", "knee", "peripheral-nervous-system",
-                "skeleton", "muscular-system", "main-bronchus", "lymph-vasculature",
-                "anatomical-systems")
-ASCTB_CITATION = ("Human Reference Atlas, ASCT+B tables v2.0 (HuBMAP), CC BY 4.0 — "
+# Las tablas de la versión 2.5 del Human Reference Atlas (11.ª publicación, 15-06-2026), del
+# repositorio público del HRA en GitHub (hubmapconsortium/hra-kg): tabla -> (versión, archivo).
+ASCTB_RELEASE = "v2.5"
+ASCTB_URL = ("https://raw.githubusercontent.com/hubmapconsortium/hra-kg/main/digital-objects/asct-b/"
+             "{organ}/{version}/raw/{file}")
+ASCTB_TABLES = {
+    "allen-brain": ("v1.9", "asct-b-allen-brain.csv"),
+    "anatomical-systems": ("v1.2", "asct-b-vh-anatomical-systems.csv"),
+    "blood-pelvis": ("v1.4", "asct-b-vh-blood-pelvis.csv"),
+    "blood-vasculature": ("v1.10", "asct-b-vh-blood-vasculature.csv"),
+    "bone-marrow": ("v1.6", "asct-b-vh-bone-marrow.csv"),
+    "eye": ("v1.5", "asct-b-vh-eye.csv"),
+    "fallopian-tube": ("v1.5", "asct-b-fallopian-tube.csv"),
+    "heart": ("v1.7", "asct-b-vh-heart.csv"),
+    "kidney": ("v1.8", "asct-b-vh-kidney.csv"),
+    "knee": ("v1.4", "asct-b-vh-knee.csv"),
+    "large-intestine": ("v1.5", "asct-b-vh-large-intestine.csv"),
+    "liver": ("v1.5", "asct-b-vh-liver.csv"),
+    "lung": ("v1.6", "asct-b-vh-lung.csv"),
+    "lymph-node": ("v1.4", "asct-b-vh-lymph-node.csv"),
+    "lymph-vasculature": ("v1.5", "asct-b-vh-lymph-vasculature.csv"),
+    "main-bronchus": ("v1.4", "asct-b-vh-main-bronchus.csv"),
+    "mouth": ("v1.2", "asct-b-vh-mouth.csv"),
+    "muscular-system": ("v1.4", "asct-b-vh-muscular-system.csv"),
+    "ovary": ("v1.4", "asct-b-vh-ovary.csv"),
+    "palatine-tonsil": ("v1.2", "asct-b-vh-palatine-tonsil.csv"),
+    "pancreas": ("v1.4", "asct-b-vh-pancreas.csv"),
+    "peripheral-nervous-system": ("v1.3", "asct-b-vh-peripheral-nervous-system.csv"),
+    "placenta": ("v1.3", "asct-b-vh-placenta.csv"),
+    "prostate": ("v1.1", "asct-b-vh-prostate.csv"),
+    "skeleton": ("v1.3", "asct-b-vh-skeleton.csv"),
+    "skin": ("v1.7", "asct-b-vh-skin.csv"),
+    "small-intestine": ("v1.4", "asct-b-vh-small-intestine.csv"),
+    "spinal-cord": ("v1.1", "asct-b-vh-spinal-cord.csv"),
+    "spleen": ("v1.6", "asct-b-vh-spleen.csv"),
+    "thymus": ("v1.5", "asct-b-vh-thymus.csv"),
+    "trachea": ("v1.1", "asct-b-vh-trachea.csv"),
+    "ureter": ("v1.0", "ASCT-B_VH_Ureter.csv"),
+    "urinary-bladder": ("v1.0", "ASCT-B_VH_Urinary_Bladder.csv"),
+    "uterus": ("v1.3", "ASCT-B_VH_Uterus.csv"),
+}
+ASCTB_ORGANS = tuple(ASCTB_TABLES)
+ASCTB_CITATION = ("Human Reference Atlas, ASCT+B tables v2.5 (HuBMAP), CC BY 4.0 — "
                   "Börner et al. 2021, Nature Cell Biology")
+
+
+def asctb_url(organ: str) -> str:
+    version, file = ASCTB_TABLES[organ]
+    return ASCTB_URL.format(organ=organ, version=version, file=file)
+
+
 UBERON_URL = "https://raw.githubusercontent.com/obophenotype/uberon/master/src/ontology/uberon-edit.obo"
 
 
@@ -41,6 +82,9 @@ class AsctbRow:
     structures: list                             # [(id, etiqueta)], de la más grande a la más pequeña
     cells: list = field(default_factory=list)    # [(CL:..., etiqueta)]
     genes: list = field(default_factory=list)    # [(símbolo, nombre, HGNC:...)]
+
+
+_SYMBOL = re.compile(r"[A-Z][A-Z0-9-]{1,11}")
 
 
 def normalize_id(value: str) -> str:
@@ -53,7 +97,8 @@ def read_asctb(path, organ: str | None = None) -> list[AsctbRow]:
     """Una tabla ASCT+B en CSV (las primeras líneas son autores y versión; los datos empiezan
     en la fila cuya primera columna es «AS/1»)."""
     path = Path(path)
-    organ = organ or path.stem.replace("asct-b-vh-", "").replace("asctb-", "")
+    organ = organ or path.stem.lower().replace("asct-b_vh_", "").replace("asct-b-vh-", "").replace(
+        "asct-b-", "").replace("asctb-", "").replace("_", "-")
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.reader(f))
     start = next((i for i, r in enumerate(rows) if r and r[0].strip() == "AS/1"), None)
@@ -71,7 +116,8 @@ def read_asctb(path, organ: str | None = None) -> list[AsctbRow]:
                             header.index(f"{kind}/{n}/ID") if f"{kind}/{n}/ID" in header else None))
         return out
 
-    as_cols, ct_cols, gene_cols = columns("AS"), columns("CT"), columns("BGene")
+    as_cols, ct_cols = columns("AS"), columns("CT")
+    gene_cols, protein_cols = columns("BGene"), columns("BProtein")
     out = []
     for raw in rows[start + 1:]:
         raw = raw + [""] * (len(header) - len(raw))
@@ -89,7 +135,13 @@ def read_asctb(path, organ: str | None = None) -> list[AsctbRow]:
         if not structures:
             continue
         cells = [(i, label) for i, label, _ in pick(ct_cols) if i.startswith("CL:")]
-        genes = [(name or label, label, i) for i, label, name in pick(gene_cols) if i.startswith("HGNC:")]
+        # genes: con su ID de HGNC o, en las tablas que solo ponen el símbolo (útero), un símbolo
+        # bien formado; y las proteínas con ID de HGNC cuya etiqueta es el símbolo (piel: IVL)
+        genes = [(name or label, label, i) for i, label, name in pick(gene_cols, False)
+                 if i.startswith("HGNC:") or (not i and _SYMBOL.fullmatch(name or label or ""))]
+        seen = {g[0] for g in genes}
+        genes += [(label, name, i) for i, label, name in pick(protein_cols)
+                  if i.startswith("HGNC:") and _SYMBOL.fullmatch(label or "") and label not in seen]
         out.append(AsctbRow(organ, structures, cells, genes))
     return out
 
@@ -154,7 +206,7 @@ class CellIndex:
     def _ids(self, fma: str) -> list[str]:
         return [fma] + sorted(self.fma_to_uberon.get(fma, ()))
 
-    def direct(self, fma: str, name: str = "") -> tuple[str, dict] | None:
+    def direct(self, fma: str, name: str = "", need_genes: bool = True) -> tuple[str, dict] | None:
         """(identificador con el que se encontró, entrada) para un concepto de la FMA, por su ID
         (o el de Uberon) y, si no, por su nombre en inglés. La entrada junta las células de esa
         parte y las de sus partes («kind» = «parts» si las de sus partes añaden alguna). Solo
@@ -162,10 +214,10 @@ class CellIndex:
         for table_name, table in (("parts", self.by_part),):
             for key in self._ids(fma):
                 entry = table.get(key)
-                if entry and self._has_genes(entry):
+                if entry and (self._has_genes(entry) or not need_genes):
                     return key, entry
             entry = self.by_name[table_name].get(_plain(name)) if name else None
-            if entry and self._has_genes(entry):
+            if entry and (self._has_genes(entry) or not need_genes):
                 return entry["key"], entry
         return None
 
@@ -173,10 +225,18 @@ class CellIndex:
         """Sube por «forma parte de» (y por «es un»: el pulmón derecho es un pulmón) hasta
         encontrar células: (concepto FMA donde se encontraron, cuántos pasos se subió, entrada)
         o None."""
+        return self._find(bp, fma, max_depth, True)
+
+    def find_without_genes(self, bp, fma: str, max_depth: int = 6):
+        """Como find, pero valen también las células sin genes en la tabla (las del ovario o la
+        boca apenas los tienen). Para las partes que no tienen tejido general (tissues.py)."""
+        return self._find(bp, fma, max_depth, False)
+
+    def _find(self, bp, fma: str, max_depth: int, need_genes: bool):
         frontier, seen = [fma], {fma}
         for depth in range(max_depth + 1):
             for concept in sorted(frontier):
-                hit = self.direct(concept, bp.name(concept))
+                hit = self.direct(concept, bp.name(concept), need_genes)
                 if hit:
                     return concept, depth, hit[1]
             nxt = []

@@ -56,7 +56,8 @@
       "search": "Cercar una part del cos",
       "systems": "Recórrer per sistemes (ossos, músculs, òrgans...)",
       "viewer": "Obrir el cos en 3D",
-      "last": "Fitxa de l'últim que vas triar al visor 3D"
+      "last": "Fitxa de l'últim que vas triar al visor 3D",
+      "body": "Triar el cos (ara: {body})"
     }
   },
   "common": {
@@ -1444,7 +1445,7 @@
       "what_genes": "Els gens marcadors són els que més s'activen en aquella cèl·lula i serveixen per reconèixer-la; no són els únics que fa servir.",
       "disclaimer": "Divulgació sobre un cos de referència (home adult). No serveix per diagnosticar. Davant de qualsevol dubte de salut, consulta un professional sanitari.",
       "sources": "Fonts: forma 3D de BodyParts3D (© DBCLS, CC BY 4.0); cèl·lules i gens: {cells}.",
-      "sources_asctb": "Human Reference Atlas, taules ASCT+B v2.0 (HuBMAP, CC BY 4.0)",
+      "sources_asctb": "Human Reference Atlas, taules ASCT+B v2.5 (HuBMAP, CC BY 4.0)",
       "sources_tissue": "taula pròpia a partir de la Cell Ontology i el Human Protein Atlas",
       "menu": {
         "view3d": "Veure en 3D",
@@ -1454,7 +1455,10 @@
         "cells": "Totes les cèl·lules"
       },
       "choose_part": "Número de la part (Enter per tornar): ",
-      "choose_gene": "Número del gen (Enter per tornar): "
+      "choose_gene": "Número del gen (Enter per tornar): ",
+      "disclaimer_hra-female": "Divulgació sobre un cos de referència (dona adulta). No serveix per diagnosticar. Davant de qualsevol dubte de salut, consulta un professional sanitari.",
+      "disclaimer_hra-male": "Divulgació sobre un cos de referència (home adult). No serveix per diagnosticar. Davant de qualsevol dubte de salut, consulta un professional sanitari.",
+      "sources_hra": "Fonts: forma 3D del Human Reference Atlas (Visible Human Project, CC BY 4.0); cèl·lules i gens: {cells}."
     },
     "viewer": {
       "title": "DNAinvent · Cos humà",
@@ -1489,7 +1493,26 @@
       "parent": "Puges a: {name}",
       "no_parent": "Aquesta peça no forma part d'una altra de més gran",
       "more_on": "Fitxa: visible",
-      "more_off": "Fitxa: amagada"
-    }
+      "more_off": "Fitxa: amagada",
+      "footer_hra": "Cos de referència · divulgació, no diagnòstic · Human Reference Atlas (CC BY 4.0)"
+    },
+    "bodies": {
+      "bodyparts3d": {
+        "name": "Home",
+        "note": "Complet: 2.234 peces, amb tots els ossos, músculs i nervis (BodyParts3D)."
+      },
+      "hra-male": {
+        "name": "Home · HRA",
+        "note": "Òrgans detallats del Human Reference Atlas; sense l'esquelet complet ni la majoria de músculs."
+      },
+      "hra-female": {
+        "name": "Dona · HRA",
+        "note": "Òrgans detallats, també úter, ovaris i mames (Human Reference Atlas); sense l'esquelet complet ni la majoria de músculs."
+      }
+    },
+    "choose_body_title": "Quin cos vols veure?",
+    "body_not_ready": "encara no està preparat: tools/build_anatomy",
+    "body_chosen": "Cos triat: {body}.",
+    "body_missing_layers": "Aquest model no inclou: {layers}."
   }
 }
