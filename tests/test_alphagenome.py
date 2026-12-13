@@ -112,7 +112,9 @@ def test_ficha_sin_predicciones_y_catalogo_v5(tmp_path, conn):  # noqa: F811
 
 def test_herramienta_no_guarda_sin_licencia_ni_clave(monkeypatch, capsys):
     import importlib.util
+    import sys
     from pathlib import Path
+    monkeypatch.setattr(sys, "path", list(sys.path))   # la herramienta toca sys.path: se deshace al acabar
     spec = importlib.util.spec_from_file_location("fetch_ag", Path(__file__).parents[1] / "tools" / "fetch_alphagenome.py")
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)

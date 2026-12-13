@@ -38,15 +38,23 @@ def meta(conn) -> dict:
     return {r["key"]: r["value"] for r in conn.execute("SELECT key, value FROM meta")}
 
 
-_counts: dict[int, dict] = {}
+# Caché por conexión. Se guarda la propia conexión para comprobar que es la misma: solo con id(conn),
+# una conexión nueva podía reutilizar el id de otra ya cerrada y recibir las piezas de otro cuerpo.
+# sqlite3.Connection no admite weakref; se guardan las últimas pocas para no retenerlas todas.
+_counts: dict[int, tuple] = {}
+_COUNTS_MAX = 8
 
 
 def _piece_counts(conn) -> dict[str, int]:
     """Cuántas piezas tiene cada concepto (una vez por conexión)."""
     key = id(conn)
-    if key not in _counts:
-        _counts[key] = {r[0]: r[1] for r in conn.execute("SELECT fma, COUNT(*) FROM concept_pieces GROUP BY fma")}
-    return _counts[key]
+    cached = _counts.get(key)
+    if cached is None or cached[0] is not conn:
+        if len(_counts) >= _COUNTS_MAX:
+            _counts.pop(next(iter(_counts)))
+        cached = (conn, {r[0]: r[1] for r in conn.execute("SELECT fma, COUNT(*) FROM concept_pieces GROUP BY fma")})
+        _counts[key] = cached
+    return cached[1]
 
 
 def concept_name(conn, fma: str) -> str:
