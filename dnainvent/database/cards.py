@@ -314,7 +314,21 @@ def variant_card(conn: sqlite3.Connection, variant_id: int) -> dict:
         "change": change,
         "diseases": diseases,
         "other_diseases": len(others - set(best)),
+        "ai_scores": ai_scores(conn, variant_id),
     }
+
+
+def ai_scores(conn: sqlite3.Connection, variant_id: int) -> list[dict]:
+    """Predicciones precalculadas de AlphaGenome Atlas para la ficha. [] si el catálogo no las
+    tiene (catálogos v5, o mientras no se hayan descargado): la ficha no enseña la sección."""
+    try:
+        rows = conn.execute(
+            """SELECT a.scorer, a.score, a.quantile, a.track, a.ontology_term, a.gene, a.fetched_at
+               FROM variant_ai_scores a WHERE a.variant_id = ?
+               ORDER BY ABS(COALESCE(a.quantile, 0)) DESC, a.scorer""", (variant_id,)).fetchall()
+    except sqlite3.OperationalError:          # catálogo sin la tabla (esquema anterior)
+        return []
+    return [dict(r) for r in rows]
 
 
 # ---------------------------------------------------------------------- enfermedad

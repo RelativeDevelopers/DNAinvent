@@ -1,5 +1,5 @@
 -- =====================================================================
--- DNAinvent — esquema de la base de datos de secuencias reales (versión 5)
+-- DNAinvent — esquema de la base de datos de secuencias reales (versión 6)
 -- SQLite (módulo sqlite3 de la biblioteca estándar, sin dependencias)
 --
 -- Idea general:
@@ -121,10 +121,30 @@ CREATE TABLE variants (
     population_freq REAL,                      -- frecuencia alélica global (gnomAD), 0..1
     review_status   TEXT,                      -- revisión de la clasificación global (ClinVar)
     source_id       INTEGER NOT NULL REFERENCES sources(id),
-    freq_source     TEXT                       -- estudio de population_freq: 'gnomAD exomes'...
+    freq_source     TEXT,                      -- estudio de population_freq: 'gnomAD exomes'...
+    grch38_chr      TEXT,                      -- posición en el genoma GRCh38 (de ClinVar, SPDI):
+    grch38_pos      INTEGER,                   --   cromosoma '11', posición 1-based,
+    grch38_ref      TEXT,                      --   bases de la hebra + (no las del ARNm)
+    grch38_alt      TEXT
 );
 CREATE INDEX idx_variants_gene ON variants(gene_id);
 CREATE INDEX idx_variants_rs   ON variants(dbsnp_rs);
+
+-- Predicciones de IA precalculadas (AlphaGenome Atlas). Una fila por variante y puntuador:
+-- la puntuación más destacada de ese puntuador (en valor absoluto del cuantil) y dónde sale.
+-- Licencia no comercial: la fuente lleva commercial_ok = 0. Nunca para decisiones clínicas.
+CREATE TABLE variant_ai_scores (
+    variant_id      INTEGER NOT NULL REFERENCES variants(id),
+    scorer          TEXT NOT NULL,             -- nombre del puntuador del Atlas
+    score           REAL,                      -- puntuación cruda (escala propia del puntuador)
+    quantile        REAL,                      -- puntuación calibrada (cuantil), si la hay
+    track           TEXT,                      -- pista donde sale la puntuación destacada
+    ontology_term   TEXT,                      -- tejido o célula (UBERON/CL), si lo hay
+    gene            TEXT,                      -- gen afectado, en puntuadores por gen
+    source_id       INTEGER NOT NULL REFERENCES sources(id),
+    fetched_at      TEXT,                      -- ISO 8601
+    PRIMARY KEY (variant_id, scorer)
+);
 
 -- ---------------------------------------------------------------------
 -- Enfermedades (ontología MONDO, jerárquica)
@@ -254,4 +274,4 @@ CREATE VIRTUAL TABLE search_index USING fts5(
     tokenize = 'unicode61 remove_diacritics 2'
 );
 
-PRAGMA user_version = 5;
+PRAGMA user_version = 6;

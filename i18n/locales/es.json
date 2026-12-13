@@ -1381,6 +1381,17 @@
     },
     "links": {
       "title": "Enlaces:"
+    },
+    "ai": {
+      "title": "Qué predice la IA (AlphaGenome)",
+      "intro": "AlphaGenome, un modelo de IA de Google DeepMind, predice cómo podría cambiar esta variante la actividad de los genes (cuánto se leen, cómo se corta el ARN…). Es una simulación por ordenador: no dice lo que le pasará a ninguna persona.",
+      "scorer": "Puntuador",
+      "score": "Puntuación",
+      "quantile": "Calibrada (cuantil)",
+      "where": "Dónde más",
+      "gene": "Gen",
+      "notice": "Predicciones de AlphaGenome Atlas (Google DeepMind), sujetas a los AlphaGenome Output Terms of Use. Solo para modelado teórico: no sirven para decisiones médicas ni son consejo médico.",
+      "citation": "Fuente: Cheng et al. 2026, AlphaGenome Atlas, medRxiv (doi:10.64898/2026.09.16.26363192)."
     }
   },
   "anatomy": {

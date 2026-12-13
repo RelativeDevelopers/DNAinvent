@@ -1381,6 +1381,17 @@
     },
     "links": {
       "title": "Enllaços:"
+    },
+    "ai": {
+      "title": "Què prediu la IA (AlphaGenome)",
+      "intro": "AlphaGenome, un model d'IA de Google DeepMind, prediu com podria canviar aquesta variant l'activitat dels gens (quant es llegeixen, com es talla l'ARN…). És una simulació per ordinador: no diu el que li passarà a cap persona.",
+      "scorer": "Puntuador",
+      "score": "Puntuació",
+      "quantile": "Calibrada (quantil)",
+      "where": "On més",
+      "gene": "Gen",
+      "notice": "Prediccions d'AlphaGenome Atlas (Google DeepMind), subjectes als AlphaGenome Output Terms of Use. Només per a modelització teòrica: no serveixen per a decisions mèdiques ni són consell mèdic.",
+      "citation": "Font: Cheng et al. 2026, AlphaGenome Atlas, medRxiv (doi:10.64898/2026.09.16.26363192)."
     }
   },
   "anatomy": {

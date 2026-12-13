@@ -47,6 +47,8 @@ RETRY_PAUSE = 5           # s de espera antes de repetir un lote fallido
 # NM_000518.5(HBB):c.20A>T (p.Glu7Val)
 HGVS_NAME = re.compile(r"(?P<acc>[NX][MR]_\d+)\.(?P<ver>\d+)\((?P<gene>[^)]+)\):"
                        r"(?P<c>[cn]\.\S+?)(?:\s+\((?P<p>p\.[^)]+)\))?\s*$")
+# SPDI canónico de ClinVar: 'NC_000011.10:5226938:G:C' (posición 0-based, hebra +, GRCh38)
+SPDI = re.compile(r"NC_0000(\d\d)\.\d+:(\d+):([ACGTN]*):([ACGTN]*)")
 SIMPLE_SNV = re.compile(r"c\.-?\*?\d+([ACGT])>([ACGT])")
 
 VARIANT_TYPES = {"single nucleotide variant": "snv", "deletion": "deletion",
@@ -106,6 +108,20 @@ class Condition:
 
 
 # ---------------------------------------------------------------------- lectura
+def parse_spdi(spdi: str | None) -> dict | None:
+    """'NC_000011.10:5226938:G:C' -> {'grch38_chr': '11', 'grch38_pos': 5226939, ...}.
+
+    Solo cromosomas de GRCh38 (NC_000001 a NC_000024: 23 = X, 24 = Y). La posición se pasa a
+    1-based, como la usan ClinVar en su web y AlphaGenome (genome.Variant)."""
+    m = SPDI.fullmatch((spdi or "").strip())
+    if not m or not 1 <= int(m.group(1)) <= 24:
+        return None
+    number = int(m.group(1))
+    chrom = {23: "X", 24: "Y"}.get(number, str(number))
+    return {"grch38_chr": chrom, "grch38_pos": int(m.group(2)) + 1,
+            "grch38_ref": m.group(3), "grch38_alt": m.group(4)}
+
+
 def parse_variation_name(name: str | None) -> dict | None:
     """'NM_000518.5(HBB):c.20A>T (p.Glu7Val)' -> dict; None si no está descrita en un ARNm."""
     match = HGVS_NAME.match(name or "")
@@ -175,6 +191,8 @@ def parse_summary(uid: str, doc: dict) -> dict | None:
         origin=origin, dbsnp_rs=dbsnp,
         ref_allele=snv.group(1) if snv else None, alt_allele=snv.group(2) if snv else None,
         traits=traits,
+        **(parse_spdi(vset.get("canonical_spdi"))
+           or dict.fromkeys(("grch38_chr", "grch38_pos", "grch38_ref", "grch38_alt"))),
     )
 
 
@@ -441,7 +459,11 @@ def _upsert_variant(conn, v, gene_id, seq_id, source_id) -> int:
     values = (gene_id, seq_id, v["hgvs_c"], v["hgvs_p"], v["variant_type"], v["ref_allele"],
               v["alt_allele"], v["origin"], v["clinical_significance"], v["review_status"],
               v["dbsnp_rs"], v["clinvar_id"], source_id)
+    genomic = tuple(v.get(k) for k in ("grch38_chr", "grch38_pos", "grch38_ref", "grch38_alt"))
     if row:
+        if genomic[0]:
+            conn.execute("UPDATE variants SET grch38_chr = ?, grch38_pos = ?, grch38_ref = ?, "
+                         "grch38_alt = ? WHERE id = ?", genomic + (row["id"],))
         conn.execute(
             """UPDATE variants SET gene_id = ?, sequence_id = ?, hgvs_c = ?, hgvs_p = ?,
                variant_type = ?, ref_allele = COALESCE(?, ref_allele),
@@ -452,8 +474,9 @@ def _upsert_variant(conn, v, gene_id, seq_id, source_id) -> int:
     return conn.execute(
         """INSERT INTO variants (gene_id, sequence_id, hgvs_c, hgvs_p, variant_type, ref_allele,
                                  alt_allele, origin, clinical_significance, review_status,
-                                 dbsnp_rs, clinvar_id, source_id)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", values).lastrowid
+                                 dbsnp_rs, clinvar_id, source_id,
+                                 grch38_chr, grch38_pos, grch38_ref, grch38_alt)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", values + genomic).lastrowid
 
 
 def _link_diseases(conn, variant_id, gene_id, traits, rcvs, source_id) -> int:

@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 from dnainvent import InvalidParameterError, ServiceError
-from dnainvent.database import SCHEMA_PATH, clinvar, open_database, queries
+from dnainvent.database import SCHEMA_PATH, SCHEMA_VERSION, clinvar, open_database, queries
 from dnainvent.database.clinvar import (ClinVarProvider, classify_effect, parse_summary,
                                         parse_variation_name, parse_vcv)
 from dnainvent.database.ncbi import NCBIProvider, parse_insdseq, parse_location
@@ -68,11 +68,11 @@ GENE_SUMMARY = {"result": {"uids": ["3043"], "3043": {
     "genomicinfo": [{"chraccver": "NC_000011.10", "chrstart": 5227070, "chrstop": 5225463}]}}}
 
 
-def cv_doc(name, obj_type, significance, traits=(), rs=None, somatic=None):
+def cv_doc(name, obj_type, significance, traits=(), rs=None, somatic=None, spdi=""):
     """Un documento esummary de ClinVar (los IDs de MedGen y MONDO son de prueba)."""
     return {
         "title": name, "obj_type": obj_type,
-        "variation_set": [{"variation_name": name,
+        "variation_set": [{"variation_name": name, "canonical_spdi": spdi,
                            "variation_xrefs": [{"db_source": "dbSNP", "db_id": rs}] if rs else []}],
         "germline_classification": {"description": significance, "review_status": "reviewed",
                                     "trait_set": [{"trait_name": t, "trait_xrefs": xrefs}
@@ -90,7 +90,8 @@ THAL = ("beta Thalassemia", [{"db_source": "MedGen", "db_id": "C3"},
 CLINVAR_DOCS = {
     # HbS: patogénica en global, pero protectora frente a la malaria
     "101": cv_doc("NM_000518.5(HBB):c.20A>T (p.Glu7Val)", "single nucleotide variant",
-                  "Pathogenic; other", [SICKLE, MALARIA], rs="334"),
+                  "Pathogenic; other", [SICKLE, MALARIA], rs="334",
+                  spdi="NC_000011.10:5227001:T:A"),   # rs334 en GRCh38 (HBB va en la hebra -)
     "102": cv_doc("NM_000518.5(HBB):c.20A>G (p.Glu7Gly)", "single nucleotide variant",
                   "Likely benign", [("not provided", [])]),
     "103": cv_doc("NM_000518.4(HBB):c.79G>A (p.Glu27Lys)", "single nucleotide variant",
@@ -571,14 +572,14 @@ def test_migration_from_version_1(tmp_path):
                   .replace("    clinical_significance TEXT,                -- 'pathogenic', 'protective'... para esta enfermedad\n", "")
                   .replace("    review_status   TEXT,                      -- 'criteria provided, single submitter'...\n", "")
                   .replace("    rcv_accession   TEXT,                      -- 'RCV000016574'\n", "")
-                  .replace("PRAGMA user_version = 5;", ""))
+                  .replace(f"PRAGMA user_version = {SCHEMA_VERSION};", ""))
     raw = sqlite3.connect(path)
     raw.executescript(old_schema)
     raw.close()
     connection = open_database(path)
     columns = {r[1] for r in connection.execute("PRAGMA table_info(variant_diseases)")}
     assert {"clinical_significance", "review_status", "rcv_accession"} <= columns
-    assert connection.execute("PRAGMA user_version").fetchone()[0] == 5
+    assert connection.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
     connection.close()
     open_database(path).close()                       # abrirla otra vez no falla
 

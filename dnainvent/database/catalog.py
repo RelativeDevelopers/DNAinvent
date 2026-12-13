@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Callable
 
 from .. import __version__
-from . import SCHEMA_VERSION
+from . import CATALOG_MIN_VERSION, SCHEMA_VERSION
 from ..errors import DNAinventError
 from . import queries
 from .chembl import ChEMBLProvider
@@ -144,7 +144,7 @@ def open_catalog(path: str | Path | None = None) -> sqlite3.Connection | None:
         return None
     conn = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True, check_same_thread=False)
     conn.row_factory = sqlite3.Row
-    if conn.execute("PRAGMA user_version").fetchone()[0] < SCHEMA_VERSION:
+    if conn.execute("PRAGMA user_version").fetchone()[0] < CATALOG_MIN_VERSION:
         conn.close()
         raise CatalogTooOld(str(path))
     return conn

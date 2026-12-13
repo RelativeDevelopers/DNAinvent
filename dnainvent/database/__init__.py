@@ -21,7 +21,10 @@ import sqlite3
 from pathlib import Path
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
+# Catálogos más antiguos que se pueden seguir LEYENDO (la consola y la web): lo nuevo de cada
+# versión es opcional al leer, así una web con un catálogo v5 no se rompe al actualizar el núcleo.
+CATALOG_MIN_VERSION = 5
 
 # Fuentes conocidas: código -> (nombre, url, licencia, uso comercial permitido)
 KNOWN_SOURCES = {
@@ -33,6 +36,9 @@ KNOWN_SOURCES = {
     "manual": ("DNAinvent (añadido a mano)", None, "public-domain", 1),
     "uniprot": ("UniProt", "https://www.uniprot.org/", "CC-BY-4.0", 1),
     "orphanet": ("Orphanet (Orphadata)", "https://www.orphadata.com/", "CC-BY-4.0", 1),
+    # Solo uso no comercial y nunca para decisiones clínicas (AlphaGenome Output Terms of Use)
+    "alphagenome_atlas": ("AlphaGenome Atlas (Google DeepMind)", "https://alphagenome.google/atlas",
+                          "AlphaGenome-Output-Terms (non-commercial)", 0),
 }
 
 # Columnas añadidas en cada versión del esquema (para actualizar bases de datos antiguas)
@@ -66,6 +72,17 @@ _MIGRATIONS = {
         "ALTER TABLE diseases ADD COLUMN prevalence_type TEXT",
         "ALTER TABLE diseases ADD COLUMN prevalence_geo TEXT",
         "ALTER TABLE variants ADD COLUMN freq_source TEXT",
+    ],
+    6: [
+        "ALTER TABLE variants ADD COLUMN grch38_chr TEXT",
+        "ALTER TABLE variants ADD COLUMN grch38_pos INTEGER",
+        "ALTER TABLE variants ADD COLUMN grch38_ref TEXT",
+        "ALTER TABLE variants ADD COLUMN grch38_alt TEXT",
+        """CREATE TABLE IF NOT EXISTS variant_ai_scores (
+               variant_id INTEGER NOT NULL REFERENCES variants(id), scorer TEXT NOT NULL,
+               score REAL, quantile REAL, track TEXT, ontology_term TEXT, gene TEXT,
+               source_id INTEGER NOT NULL REFERENCES sources(id), fetched_at TEXT,
+               PRIMARY KEY (variant_id, scorer))""",
     ],
 }
 
