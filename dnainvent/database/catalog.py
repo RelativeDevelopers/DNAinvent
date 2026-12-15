@@ -1,7 +1,7 @@
 """Los genes de serie: la base de datos que DNAinvent trae ya hecha (consola y web).
 
     builder = CatalogBuilder(open_database("catalog.db"))
-    report = builder.run()                         # los 14 genes; se puede cortar y seguir
+    report = builder.run()                         # los 16 genes; se puede cortar y seguir
 
 Se construye en el ordenador de quien publica (tools/build_catalog.py), porque hace miles de
 consultas al NCBI y a ChEMBL. La web solo la LEE: así el servidor no llama a ninguna API.
@@ -46,7 +46,7 @@ from .records import now_iso
 Progress = Callable[[str, dict], None]
 
 CATALOG_GENES = ("HBB", "CFTR", "BRCA1", "BRCA2", "TP53", "HTT", "DMD", "F8", "PAH", "APOE",
-                 "LDLR", "SMN1", "G6PD", "LCT")
+                 "LDLR", "SMN1", "G6PD", "LCT", "BCR", "ABL1")
 GENE_STEPS = ("gene", "variants", "complete", "sequences", "gene_drugs", "disease_drugs")
 DISEASES_WITH_DRUGS = 5       # enfermedades de cada gen para las que se buscan fármacos
 

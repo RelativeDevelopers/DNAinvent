@@ -105,6 +105,24 @@
       "did_you_know": [
         "Lo normal en los mamíferos es que la lactasa se apague después de la infancia: alrededor del 65 % de las personas digieren peor la lactosa de adultas. La persistencia de la lactasa apareció varias veces por separado, en pueblos ganaderos de Europa y de África, con variantes distintas del mismo interruptor."
       ]
+    },
+    "BCR": {
+      "name": "BCR, activador de RhoGEF y GTPasa",
+      "summary": "Fabrica una proteína grande que ayuda a regular otras proteínas que hacen de interruptores dentro de la célula (las GTPasas de la familia Rho). Todavía no se sabe del todo qué hace en una célula sana. Está en el cromosoma 22 (banda 22q11) y se conoce sobre todo por ser la otra mitad del cromosoma Filadelfia.",
+      "special": "BCR es la otra mitad del cromosoma Filadelfia. En la translocación t(9;22), el cromosoma 9 y el 22 se rompen y se intercambian los trozos: el principio de BCR (22q11) queda pegado al final de ABL1 (9q34). La parte de BCR hace que la cinasa de ABL1 se quede siempre encendida, y la proteína de fusión BCR-ABL1 manda a la célula dividirse sin parar: así empieza la leucemia mieloide crónica. El cambio aparece a lo largo de la vida en una célula de la sangre: no se hereda ni se pasa a los hijos.",
+      "did_you_know": [
+        "Su nombre viene del inglés «breakpoint cluster region», la región donde se agrupan las roturas: las roturas del cromosoma 22 que forman el cromosoma Filadelfia caen casi siempre en un mismo tramo corto de este gen. El gen se bautizó por ese tramo, no por lo que hace su proteína.",
+        "La fusión BCR-ABL1 está en la gran mayoría de los casos de leucemia mieloide crónica, pero no solo ahí: también aparece en algunas leucemias agudas, por ejemplo en hasta un 30 % de los adultos con leucemia linfoblástica aguda de células B."
+      ]
+    },
+    "ABL1": {
+      "name": "Tirosina cinasa ABL1 (Abelson)",
+      "summary": "Fabrica ABL1, una cinasa: una enzima que pega grupos fosfato a otras proteínas para pasarles órdenes, como un interruptor. Interviene en cuándo crece y se divide una célula, en cómo se mueve y en cómo responde cuando su ADN se daña. Está en el cromosoma 9 (banda 9q34), y la célula la enciende y la apaga según lo que necesita.",
+      "special": "ABL1 es una mitad del cromosoma Filadelfia. En la translocación t(9;22), el cromosoma 9 y el 22 se rompen y se intercambian los trozos: el final de ABL1 (9q34) queda pegado al principio de BCR (22q11). El cromosoma 22 que queda más corto es el «cromosoma Filadelfia», y el gen de fusión BCR-ABL1 fabrica una cinasa que ya no se puede apagar: manda a la célula dividirse sin parar. Así empieza la leucemia mieloide crónica. El cambio aparece a lo largo de la vida en una célula de la sangre: no se hereda ni se pasa a los hijos.",
+      "did_you_know": [
+        "El cromosoma Filadelfia fue el primer cambio en un cromosoma que se relacionó con un cáncer concreto. Lo vieron en 1960 Peter Nowell y David Hungerford, en la ciudad de Filadelfia: en las células de dos personas con leucemia mieloide crónica, uno de los 46 cromosomas era anormalmente corto.",
+        "Conocer la proteína BCR-ABL1 permitió diseñar una molécula que encaja en ella y la bloquea: el imatinib, aprobado en 2001. Fue uno de los primeros fármacos diseñados contra una proteína concreta de un cáncer, y abrió el camino a muchos otros."
+      ]
     }
   },
   "variants": {
@@ -461,7 +479,14 @@
     "atorvastatin response - Efficacy": "Respuesta a la atorvastatina (eficacia)",
     "ivacaftor / lumacaftor response - Efficacy": "Respuesta a ivacaftor y lumacaftor (eficacia)",
     "ivacaftor / tezacaftor response - Efficacy": "Respuesta a ivacaftor y tezacaftor (eficacia)",
-    "ivacaftor response - Efficacy": "Respuesta al ivacaftor (eficacia)"
+    "ivacaftor response - Efficacy": "Respuesta al ivacaftor (eficacia)",
+    "Chronic myeloid leukemia": "Leucemia mieloide crónica",
+    "ABL1-related disorder": "Trastorno relacionado con ABL1",
+    "Congenital heart defects and skeletal malformations syndrome": "Síndrome de defectos cardíacos congénitos y malformaciones esqueléticas",
+    "Leukemia, Philadelphia chromosome-positive, resistant to imatinib": "Leucemia con cromosoma Filadelfia, resistente al imatinib",
+    "Acute lymphoid leukemia": "Leucemia linfoide aguda",
+    "Congenital heart disease": "Cardiopatía congénita",
+    "Microcephaly": "Microcefalia"
   },
   "drugs": {
     "CHEMBL5095474": {

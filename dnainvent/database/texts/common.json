@@ -88,6 +88,20 @@
         "https://medlineplus.gov/genetics/condition/lactose-intolerance",
         "https://pubmed.ncbi.nlm.nih.gov/17159977/"
       ]
+    },
+    "BCR": {
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/gene/613",
+        "https://medlineplus.gov/genetics/gene/bcr/",
+        "https://medlineplus.gov/genetics/condition/chronic-myeloid-leukemia/"
+      ]
+    },
+    "ABL1": {
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/gene/25",
+        "https://medlineplus.gov/genetics/gene/abl1/",
+        "https://www.cancer.gov/research/progress/discovery/gleevec"
+      ]
     }
   },
   "variants": {

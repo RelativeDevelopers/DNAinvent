@@ -1,6 +1,6 @@
 @echo off
 rem Construye la base de datos de los genes de serie de DNAinvent (~/.dnainvent/catalog.db).
-rem Doble clic para los 14 genes. Desde una terminal se le pueden pasar opciones, por ejemplo:
+rem Doble clic para los 16 genes. Desde una terminal se le pueden pasar opciones, por ejemplo:
 rem     tools\build_catalog.bat --max-variants 200
 rem Si se corta, vuelve a ejecutarlo: sigue donde lo dejo.
 rem La API key del NCBI (opcional, mas rapido) va en la variable de entorno NCBI_API_KEY,

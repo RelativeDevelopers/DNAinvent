@@ -29,7 +29,7 @@ DNAinvent funciona **en el navegador** y **en la consola de tu ordenador**, y ha
 > 🌐 **¿Sin instalar nada?** Úsalo directamente desde la
 > [página web de DNAinvent](https://relativedevelopers.com/dnainvent/): pulsa **«Abrir DNAinvent»**.
 > La web tiene la doble hélice en 3D, el microscopio 3D, la proteína 3D, los **genes reales**
-> (las fichas de los 14 genes de serie y un buscador para cualquier otro gen humano) y la página
+> (las fichas de los 16 genes de serie y un buscador para cualquier otro gen humano) y la página
 > divulgativa *Qué es el ADN*. Este repositorio es el programa completo para tu ordenador.
 
 ---
@@ -69,12 +69,12 @@ Escribe ADN y DNAinvent te dice **qué proteína es**, cuánto se parece a la pr
 - Ábrela en el microscopio y compara las dos **en pantalla partida** o **superpuestas**.
 - Guarda las estructuras en formato PDB para usarlas en otros programas.
 
-### 🧬 Genes reales: los 14 genes de serie
-Una colección de fichas de **14 genes famosos**, listos para consultar sin conexión: HBB (anemia
+### 🧬 Genes reales: los 16 genes de serie
+Una colección de fichas de **16 genes famosos**, listos para consultar sin conexión: HBB (anemia
 falciforme), CFTR (fibrosis quística), BRCA1 y BRCA2 (cáncer de mama y ovario), TP53, HTT
 (Huntington), DMD (Duchenne), F8 (hemofilia A), PAH (fenilcetonuria), APOE, LDLR (colesterol
-alto familiar), SMN1 (atrofia muscular espinal), G6PD y LCT (la lactosa). Entre todos, más de
-70.000 variantes de ClinVar.
+alto familiar), SMN1 (atrofia muscular espinal), G6PD, LCT (la lactosa) y BCR y ABL1 (el
+cromosoma Filadelfia). Entre todos, más de 70.000 variantes de ClinVar.
 
 - **Ficha del gen:** qué hace, en qué cromosoma está, cuántas variantes se conocen y de qué tipo,
   con cinco colores (🔴 causan enfermedad · 🟡 efecto incierto · 🟢 sanas · 🔵 especiales, que
@@ -203,7 +203,7 @@ En el menú principal tienes todas las herramientas. Algunas destacadas:
 - **1] Doble hélice** — al terminar, puedes abrir la hélice en el microscopio.
 - **7] Microscopio 3D**
 - **8] Proteína 3D**
-- **9] Base de datos de genes** → **C] Genes de serie (fichas)** para los 14 genes de serie
+- **9] Base de datos de genes** → **C] Genes de serie (fichas)** para los 16 genes de serie
 - **A] Cuerpo humano** — buscar una parte del cuerpo, recorrerlo por sistemas, abrirlo en 3D, ver la ficha de lo que elegiste en el visor y **5] elegir el cuerpo** (hombre, hombre del HRA o mujer del HRA; se recuerda)
 - **L] Cambiar idioma**
 
@@ -326,13 +326,13 @@ Las fichas leen un catálogo ya preparado, `~/.dnainvent/catalog.db` (unos 27 MB
 entorno `DNAINVENT_CATALOG` permite usar otro). Para construirlo:
 
 ```bash
-python tools/build_catalog.py                       # los 14 genes (en Windows: tools\build_catalog.bat)
+python tools/build_catalog.py                       # los 16 genes (en Windows: tools\build_catalog.bat)
 python tools/build_catalog.py --genes HBB,CFTR      # solo algunos
 python tools/build_catalog.py --max-variants 200    # prueba rápida, con pocas variantes por gen
 ```
 
 Descarga los datos de NCBI Gene, ClinVar, RefSeq, UniProt, ChEMBL y Orphanet. Tarda: casi dos
-horas para los 14 genes sin API key del NCBI (BRCA1 y BRCA2 tienen miles de variantes), bastante
+horas para los 16 genes sin API key del NCBI (BRCA1 y BRCA2 tienen miles de variantes), bastante
 menos con ella. Respeta los límites de cada servicio y, si se corta, al volver a ejecutarlo sigue
 donde lo dejó.
 

@@ -105,6 +105,24 @@
       "did_you_know": [
         "In mammals, lactase normally switches off after infancy: about 65% of people digest lactose less well as adults. Lactase persistence appeared several times independently, in herding peoples of Europe and Africa, with different variants of the same switch."
       ]
+    },
+    "BCR": {
+      "name": "BCR activator of RhoGEF and GTPase",
+      "summary": "Makes a large protein that helps regulate other proteins that act as switches inside the cell (the Rho family GTPases). What it does in a healthy cell is still not fully known. It sits on chromosome 22 (band 22q11) and is best known as the other half of the Philadelphia chromosome.",
+      "special": "BCR is the other half of the Philadelphia chromosome. In the t(9;22) translocation, chromosomes 9 and 22 break and swap pieces: the start of BCR (22q11) ends up joined to the end of ABL1 (9q34). The BCR part keeps the ABL1 kinase permanently switched on, and the BCR-ABL1 fusion protein tells the cell to divide nonstop: this is how chronic myeloid leukemia begins. The change appears during a person's lifetime in a blood cell: it is not inherited and is not passed on to children.",
+      "did_you_know": [
+        "Its name stands for \"breakpoint cluster region\": the breaks in chromosome 22 that form the Philadelphia chromosome almost always fall within the same short stretch of this gene. The gene was named after that stretch, not after what its protein does.",
+        "The BCR-ABL1 fusion is found in the vast majority of cases of chronic myeloid leukemia, but not only there: it also appears in some acute leukemias, for example in up to 30% of adults with B-cell acute lymphoblastic leukemia."
+      ]
+    },
+    "ABL1": {
+      "name": "ABL1 tyrosine kinase (Abelson)",
+      "summary": "Makes ABL1, a kinase: an enzyme that attaches phosphate groups to other proteins to pass on instructions, like a switch. It takes part in when a cell grows and divides, how it moves and how it responds when its DNA is damaged. It sits on chromosome 9 (band 9q34), and the cell switches it on and off as needed.",
+      "special": "ABL1 is one half of the Philadelphia chromosome. In the t(9;22) translocation, chromosomes 9 and 22 break and swap pieces: the end of ABL1 (9q34) ends up joined to the start of BCR (22q11). The shortened chromosome 22 is the \"Philadelphia chromosome\", and the BCR-ABL1 fusion gene makes a kinase that can no longer be switched off: it tells the cell to divide nonstop. This is how chronic myeloid leukemia begins. The change appears during a person's lifetime in a blood cell: it is not inherited and is not passed on to children.",
+      "did_you_know": [
+        "The Philadelphia chromosome was the first chromosome change linked to a specific cancer. Peter Nowell and David Hungerford spotted it in 1960, in the city of Philadelphia: in the cells of two people with chronic myeloid leukemia, one of the 46 chromosomes was abnormally short.",
+        "Knowing the BCR-ABL1 protein made it possible to design a molecule that fits into it and blocks it: imatinib, approved in 2001. It was one of the first drugs designed against a specific protein of a cancer, and it paved the way for many others."
+      ]
     }
   },
   "variants": {
@@ -461,7 +479,14 @@
     "atorvastatin response - Efficacy": "Response to atorvastatin (efficacy)",
     "ivacaftor / lumacaftor response - Efficacy": "Response to ivacaftor/lumacaftor (efficacy)",
     "ivacaftor / tezacaftor response - Efficacy": "Response to ivacaftor/tezacaftor (efficacy)",
-    "ivacaftor response - Efficacy": "Response to ivacaftor (efficacy)"
+    "ivacaftor response - Efficacy": "Response to ivacaftor (efficacy)",
+    "Chronic myeloid leukemia": "Chronic myeloid leukemia",
+    "ABL1-related disorder": "ABL1-related disorder",
+    "Congenital heart defects and skeletal malformations syndrome": "Congenital heart defects and skeletal malformations syndrome",
+    "Leukemia, Philadelphia chromosome-positive, resistant to imatinib": "Leukemia, Philadelphia chromosome-positive, resistant to imatinib",
+    "Acute lymphoid leukemia": "Acute lymphoid leukemia",
+    "Congenital heart disease": "Congenital heart disease",
+    "Microcephaly": "Microcephaly"
   },
   "drugs": {
     "CHEMBL5095474": {

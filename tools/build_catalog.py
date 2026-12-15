@@ -1,6 +1,6 @@
 """Construye la base de datos de los genes de serie (el «catálogo» de la opción 9).
 
-    python tools/build_catalog.py                       # los 14 genes -> ~/.dnainvent/catalog.db
+    python tools/build_catalog.py                       # los 16 genes -> ~/.dnainvent/catalog.db
     python tools/build_catalog.py --genes HBB,CFTR      # solo algunos
     python tools/build_catalog.py --max-variants 200    # prueba rápida (pocas variantes por gen)
     python tools/build_catalog.py --redo                # repetir también los pasos ya hechos
@@ -70,7 +70,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Construye la base de datos de los genes de serie.")
     parser.add_argument("--out", default=str(Path.home() / ".dnainvent" / "catalog.db"),
                         help="archivo de la base de datos (por defecto ~/.dnainvent/catalog.db)")
-    parser.add_argument("--genes", help="genes separados por comas (por defecto, los 14 de serie)")
+    parser.add_argument("--genes", help="genes separados por comas (por defecto, los 16 de serie)")
     parser.add_argument("--max-variants", type=int, help="como mucho tantas variantes por gen (pruebas)")
     parser.add_argument("--redo", action="store_true", help="repetir también los pasos ya hechos")
     parser.add_argument("--orphadata-dir", help="carpeta con los XML de Orphadata ya descargados")

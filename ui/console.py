@@ -1171,7 +1171,7 @@ def pick(items: list, prompt_key: str):
 
 
 def db_catalog():
-    """Los 14 genes de serie; desde cada gen se llega a sus variantes, enfermedades y fármacos."""
+    """Los 16 genes de serie; desde cada gen se llega a sus variantes, enfermedades y fármacos."""
     conn = catalog()
     if conn is None:
         return

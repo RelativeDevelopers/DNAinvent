@@ -94,6 +94,20 @@ def test_every_gene_of_the_catalog_has_texts():
             assert gene and gene["summary"] and gene["did_you_know"], (symbol, lang)
 
 
+@pytest.mark.parametrize("symbol", ["BCR", "ABL1"])
+def test_philadelphia_genes_are_in_the_catalog_with_their_story(symbol):
+    """#67: BCR y ABL1, las dos mitades del cromosoma Filadelfia, son genes de serie y cuentan
+    la translocación t(9;22) en los tres idiomas, con sus fuentes."""
+    from dnainvent.database.catalog import CATALOG_GENES
+    assert symbol in CATALOG_GENES and len(CATALOG_GENES) == len(set(CATALOG_GENES)) == 16
+    for lang in LANGS:
+        gene = texts.gene(symbol, lang)
+        assert gene["name"] and gene["summary"] and len(gene["did_you_know"]) == 2, lang
+        assert "t(9;22)" in gene["special"] and "BCR-ABL1" in gene["special"], lang
+        assert "9q34" in gene["special"] and "22q11" in gene["special"], lang
+    assert any("ncbi.nlm.nih.gov/gene/" in url for url in texts.sources("genes", symbol))
+
+
 def test_console_uses_the_texts(tmp_path, monkeypatch, capsys):
     from test_catalog import make_builder
     from test_database import FakeNCBI

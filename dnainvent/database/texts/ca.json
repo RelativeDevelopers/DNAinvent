@@ -105,6 +105,24 @@
       "did_you_know": [
         "El normal en els mamífers és que la lactasa s'apagui després de la infància: al voltant del 65 % de les persones digereixen pitjor la lactosa d'adultes. La persistència de la lactasa va aparèixer diverses vegades per separat, en pobles ramaders d'Europa i de l'Àfrica, amb variants diferents del mateix interruptor."
       ]
+    },
+    "BCR": {
+      "name": "BCR, activador de RhoGEF i GTPasa",
+      "summary": "Fabrica una proteïna gran que ajuda a regular altres proteïnes que fan d'interruptors dins de la cèl·lula (les GTPases de la família Rho). Encara no se sap del tot què fa en una cèl·lula sana. És al cromosoma 22 (banda 22q11) i es coneix sobretot per ser l'altra meitat del cromosoma Filadèlfia.",
+      "special": "BCR és l'altra meitat del cromosoma Filadèlfia. En la translocació t(9;22), el cromosoma 9 i el 22 es trenquen i s'intercanvien els trossos: el principi de BCR (22q11) queda enganxat al final d'ABL1 (9q34). La part de BCR fa que la cinasa d'ABL1 quedi sempre encesa, i la proteïna de fusió BCR-ABL1 mana a la cèl·lula dividir-se sense parar: així comença la leucèmia mieloide crònica. El canvi apareix al llarg de la vida en una cèl·lula de la sang: no s'hereta ni es passa als fills.",
+      "did_you_know": [
+        "El seu nom ve de l'anglès «breakpoint cluster region», la regió on s'agrupen els trencaments: els trencaments del cromosoma 22 que formen el cromosoma Filadèlfia cauen gairebé sempre en un mateix tram curt d'aquest gen. El gen es va batejar per aquest tram, no pel que fa la seva proteïna.",
+        "La fusió BCR-ABL1 és a la gran majoria dels casos de leucèmia mieloide crònica, però no només: també apareix en algunes leucèmies agudes, per exemple en fins a un 30 % dels adults amb leucèmia limfoblàstica aguda de cèl·lules B."
+      ]
+    },
+    "ABL1": {
+      "name": "Tirosina cinasa ABL1 (Abelson)",
+      "summary": "Fabrica ABL1, una cinasa: un enzim que enganxa grups fosfat a altres proteïnes per passar-los ordres, com un interruptor. Intervé en quan creix i es divideix una cèl·lula, en com es mou i en com respon quan el seu ADN es fa malbé. És al cromosoma 9 (banda 9q34), i la cèl·lula l'encén i l'apaga segons el que necessita.",
+      "special": "ABL1 és una meitat del cromosoma Filadèlfia. En la translocació t(9;22), el cromosoma 9 i el 22 es trenquen i s'intercanvien els trossos: el final d'ABL1 (9q34) queda enganxat al principi de BCR (22q11). El cromosoma 22 que queda més curt és el «cromosoma Filadèlfia», i el gen de fusió BCR-ABL1 fabrica una cinasa que ja no es pot apagar: mana a la cèl·lula dividir-se sense parar. Així comença la leucèmia mieloide crònica. El canvi apareix al llarg de la vida en una cèl·lula de la sang: no s'hereta ni es passa als fills.",
+      "did_you_know": [
+        "El cromosoma Filadèlfia va ser el primer canvi en un cromosoma que es va relacionar amb un càncer concret. El van veure el 1960 Peter Nowell i David Hungerford, a la ciutat de Filadèlfia: en les cèl·lules de dues persones amb leucèmia mieloide crònica, un dels 46 cromosomes era anormalment curt.",
+        "Conèixer la proteïna BCR-ABL1 va permetre dissenyar una molècula que hi encaixa i la bloqueja: l'imatinib, aprovat el 2001. Va ser un dels primers fàrmacs dissenyats contra una proteïna concreta d'un càncer, i va obrir el camí a molts d'altres."
+      ]
     }
   },
   "variants": {
@@ -461,7 +479,14 @@
     "atorvastatin response - Efficacy": "Resposta a l'atorvastatina (eficàcia)",
     "ivacaftor / lumacaftor response - Efficacy": "Resposta a ivacaftor i lumacaftor (eficàcia)",
     "ivacaftor / tezacaftor response - Efficacy": "Resposta a ivacaftor i tezacaftor (eficàcia)",
-    "ivacaftor response - Efficacy": "Resposta a l'ivacaftor (eficàcia)"
+    "ivacaftor response - Efficacy": "Resposta a l'ivacaftor (eficàcia)",
+    "Chronic myeloid leukemia": "Leucèmia mieloide crònica",
+    "ABL1-related disorder": "Trastorn relacionat amb ABL1",
+    "Congenital heart defects and skeletal malformations syndrome": "Síndrome de defectes cardíacs congènits i malformacions esquelètiques",
+    "Leukemia, Philadelphia chromosome-positive, resistant to imatinib": "Leucèmia amb cromosoma Filadèlfia, resistent a l'imatinib",
+    "Acute lymphoid leukemia": "Leucèmia limfoide aguda",
+    "Congenital heart disease": "Cardiopatia congènita",
+    "Microcephaly": "Microcefàlia"
   },
   "drugs": {
     "CHEMBL5095474": {
