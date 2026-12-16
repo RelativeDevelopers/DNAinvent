@@ -377,8 +377,7 @@ class CatalogBuilder:
         return f"proteína {stats.accession or '-'}; {stats.drugs} fármacos"
 
     def _disease_drugs(self, symbol: str) -> str:
-        diseases = [d for d in queries.diseases(self.conn, self._gene_id(symbol),
-                                                limit=self.diseases_with_drugs) if d["causal"]]
+        diseases = queries.diseases_for_drugs(self.conn, self._gene_id(symbol), self.diseases_with_drugs)
         failed = 0
         for disease in diseases:
             try:

@@ -650,7 +650,7 @@ def import_drugs(conn, gene, progress):
     enfermedades que más causan sus variantes."""
     provider = ChEMBLProvider()
     stats = provider.import_gene_drugs(conn, gene["id"], progress)
-    diseases = [row for row in queries.diseases(conn, gene["id"], DISEASES_WITH_DRUGS) if row["causal"]]
+    diseases = queries.diseases_for_drugs(conn, gene["id"], DISEASES_WITH_DRUGS)
     by_disease = [provider.import_disease_drugs(conn, row["id"], progress) for row in diseases]
     progress.finish()
     print()

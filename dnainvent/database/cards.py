@@ -37,6 +37,7 @@ from ..errors import DNAinventError
 from . import queries, texts
 from .alphagenome import FAMILIES as ALPHAGENOME_FAMILIES
 from .curated import APPROVALS, CAUSE, DISEASE_EQUIVALENTS, STRUCTURES, WITHDRAWALS
+from .disease_names import canonical
 from .variants import locate, side_by_side
 
 COLORS = ("pathogenic", "uncertain", "benign", "special", "unclassified")
@@ -360,7 +361,7 @@ def _drug_entry(drug, cause: bool) -> dict:
 def is_approved_for(chembl_id: str | None, disease_name_en: str, max_phase, evidence) -> bool:
     """Aprobado para esa enfermedad: ficha técnica según ChEMBL, o curated.APPROVALS."""
     return (max_phase == 4 and evidence == "label") \
-        or disease_name_en in APPROVALS.get(chembl_id or "", {})
+        or canonical(disease_name_en) in APPROVALS.get(chembl_id or "", {})
 
 
 def disease_drug_rows(conn: sqlite3.Connection, disease) -> list[dict]:
@@ -368,11 +369,10 @@ def disease_drug_rows(conn: sqlite3.Connection, disease) -> list[dict]:
     ese nombre. Cada fármaco una vez, con su mejor fase; 'registered_as' es None o el nombre
     (disease_name) con el que está en ChEMBL."""
     rows: dict[int, dict] = {}
-    names = [disease["name_en"]] + DISEASE_EQUIVALENTS.get(disease["name_en"], [])
+    names = [disease["name_en"]] + DISEASE_EQUIVALENTS.get(canonical(disease["name_en"]), [])
     for position, name in enumerate(names):
-        other = disease if position == 0 else conn.execute(
-            "SELECT * FROM diseases WHERE name_en = ?", (name,)).fetchone()
-        if other is None:
+        other = disease if position == 0 else queries.disease_by_name(conn, name)
+        if other is None or (position and other["id"] == disease["id"]):
             continue
         for drug in queries.disease_drugs(conn, other["id"]):
             entry = dict(drug)

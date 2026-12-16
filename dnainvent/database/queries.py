@@ -6,6 +6,8 @@ Todas devuelven filas de sqlite3 (se leen como diccionarios: row["symbol"]) o li
 import re
 import sqlite3
 
+from .disease_names import other_names
+
 SIGNIFICANCE_ORDER = ("pathogenic", "pathogenic/likely pathogenic", "likely pathogenic",
                       "uncertain significance", "conflicting classifications of pathogenicity",
                       "likely benign", "benign/likely benign", "benign")
@@ -66,6 +68,23 @@ def diseases(conn: sqlite3.Connection, gene_id: int, limit: int = 10) -> list[sq
            HAVING causal + risk_factor + protective > 0
            ORDER BY causal DESC, risk_factor + protective DESC, d.name_en
            LIMIT ?""", (gene_id, limit)).fetchall()
+
+
+def diseases_for_drugs(conn: sqlite3.Connection, gene_id: int, limit: int) -> list[sqlite3.Row]:
+    """Las enfermedades que más causa el gen, para buscar sus fármacos. Las que empatan con la
+    última también entran: si no, decidiría el orden alfabético, y un cambio de nombre en
+    ClinVar dejaba fuera a la anemia falciforme (tarjeta #52)."""
+    rows = [row for row in diseases(conn, gene_id, limit=-1) if row["causal"]]
+    return [row for row in rows if row["causal"] >= rows[min(limit, len(rows)) - 1]["causal"]]
+
+
+def disease_by_name(conn: sqlite3.Connection, name: str) -> sqlite3.Row | None:
+    """La enfermedad con ese nombre en inglés o, si ClinVar se lo ha cambiado, con el otro."""
+    for candidate in [name, *other_names(name)]:
+        row = conn.execute("SELECT * FROM diseases WHERE name_en = ? COLLATE NOCASE", (candidate,)).fetchone()
+        if row:
+            return row
+    return None
 
 
 def find_variants(conn: sqlite3.Connection, gene_id: int, text: str = "",

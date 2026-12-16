@@ -47,7 +47,7 @@ from ..errors import ServiceError
 from ..protein.cache import Cache, key_for
 from ..protein.clients import http_get
 from ..protein.clients.uniprot import UniProt
-from . import get_or_create_source
+from . import get_or_create_source, queries
 
 SERVICE = "ChEMBL"
 API_URL = "https://www.ebi.ac.uk/chembl/api/data/"
@@ -385,19 +385,24 @@ def _upsert_drug(conn, molecule: dict, withdrawn: bool, source_id: int) -> int:
 
 
 def _match_disease(conn, indication: dict) -> int | None:
-    """La enfermedad guardada que corresponde a una indicación: por MONDO, por MeSH o por nombre."""
+    """La enfermedad guardada que corresponde a una indicación: por MONDO, por su nombre, por MeSH
+    o por el nombre de MeSH. El nombre va antes que MeSH porque MeSH es más general: mete el
+    carcinoma epidermoide de pulmón en «carcinoma epidermoide»."""
     curie = efo_to_curie(indication.get("efo_id"))
     if curie and curie.startswith("MONDO:"):
         row = conn.execute("SELECT id FROM diseases WHERE mondo_id = ?", (curie,)).fetchone()
+        if row:
+            return row["id"]
+    if indication.get("efo_term"):
+        row = queries.disease_by_name(conn, indication["efo_term"])
         if row:
             return row["id"]
     if indication.get("mesh_id"):
         row = conn.execute("SELECT id FROM diseases WHERE mesh_id = ?", (indication["mesh_id"],)).fetchone()
         if row:
             return row["id"]
-    for name in (indication.get("efo_term"), indication.get("mesh_heading")):
-        if name:
-            row = conn.execute("SELECT id FROM diseases WHERE name_en = ? COLLATE NOCASE", (name,)).fetchone()
-            if row:
-                return row["id"]
+    if indication.get("mesh_heading"):
+        row = queries.disease_by_name(conn, indication["mesh_heading"])
+        if row:
+            return row["id"]
     return None

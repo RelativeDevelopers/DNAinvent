@@ -49,6 +49,7 @@ from ..errors import ServiceError
 from ..protein.cache import Cache
 from ..protein.clients import http_get
 from . import get_or_create_source
+from .disease_names import other_names
 
 SERVICE = "Orphanet"
 MAX_AGE = 30 * 24 * 3600
@@ -232,8 +233,10 @@ class OrphanetProvider:
                 codes = [c for c in (disease["orpha_codes"] or "").split("|") if c]
                 if codes:
                     stats.by_code += any(c in history or c in prevalence for c in codes)
-                elif disease["name_en"] and disease["name_en"].lower() in by_name:
-                    codes = [by_name[disease["name_en"].lower()]]
+                else:
+                    names = [disease["name_en"] or "", *other_names(disease["name_en"])]
+                    codes = [by_name[n.lower()] for n in names if n.lower() in by_name][:1]
+                if codes and not disease["orpha_codes"]:
                     stats.by_name += 1
                     conn.execute("UPDATE diseases SET orpha_codes = ? WHERE id = ?",
                                  (codes[0], disease["id"]))

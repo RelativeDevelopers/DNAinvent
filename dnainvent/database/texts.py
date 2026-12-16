@@ -15,7 +15,8 @@ Están en dnainvent/database/texts/:
 Claves:
     genes       símbolo ('HBB')
     variants    'SÍMBOLO:c.HGVS' ('HBB:c.20A>T')
-    diseases    nombre en inglés tal como lo da ClinVar ('Hb SS disease')
+    diseases    nombre en inglés tal como lo da ClinVar ('Hb SS disease'); si ClinVar lo cambia,
+                el nuevo se añade en disease_names.py y el texto se sigue encontrando
     drugs       ID de ChEMBL ('CHEMBL4101807')
     disease_notes  nombre en inglés de ClinVar: una nota sobre el tratamiento de la enfermedad
     shared      textos de «por qué funciona» que comparten varios fármacos (los concentrados
@@ -28,6 +29,8 @@ Si un texto no está, se devuelve None y las fichas siguen con lo que dan las fu
 import json
 from functools import lru_cache
 from pathlib import Path
+
+from .disease_names import canonical
 
 TEXTS_DIR = Path(__file__).parent / "texts"
 LANGUAGES = ("es", "ca", "en")
@@ -45,6 +48,13 @@ def _get(section: str, key: str, language: str):
     return _load(language).get(section, {}).get(key) if language in LANGUAGES else None
 
 
+def _by_disease(section: str, name_en: str | None, language: str):
+    """Por el nombre de ClinVar y, si no está, por el que tenía antes."""
+    if not name_en:
+        return None
+    return _get(section, name_en, language) or _get(section, canonical(name_en), language)
+
+
 def gene(symbol: str, language: str) -> dict | None:
     """{'name': ..., 'summary': ..., 'did_you_know': [...]}"""
     return _get("genes", symbol.upper(), language)
@@ -55,7 +65,7 @@ def variant(symbol: str, hgvs_c: str | None, language: str) -> str | None:
 
 
 def disease_name(name_en: str | None, language: str) -> str | None:
-    return _get("diseases", name_en, language) if name_en else None
+    return _by_disease("diseases", name_en, language)
 
 
 def _shared(section: str, key: str) -> str | None:
@@ -73,12 +83,13 @@ def drug(chembl_id: str | None, language: str) -> dict | None:
 
 
 def disease_note(name_en: str | None, language: str) -> str | None:
-    return _get("disease_notes", name_en, language) if name_en else None
+    return _by_disease("disease_notes", name_en, language)
 
 
 def sources(section: str, key: str) -> list[str]:
     common = _load("common")
-    entry = common.get(section, {}).get(key) or {}
+    entries = common.get(section, {})
+    entry = entries.get(key) or (entries.get(canonical(key)) if section == "disease_notes" else None) or {}
     if entry.get("same_as"):
         entry = common.get("shared", {}).get(entry["same_as"]) or {}
     return list(entry.get("sources", []))
