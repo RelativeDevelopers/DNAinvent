@@ -110,5 +110,21 @@
       {"cl": "CL:0000171", "name": "Alpha", "text": "Makes glucagon, which raises it."},
       {"cl": "CL:0000173", "name": "Delta", "text": "Makes somatostatin, which holds the other two back."}
     ]
+  },
+  "other": {
+    "name": "Other cells",
+    "what": "The ones that do not fit the other ten families. There are many, and they are very different: each organ has its own.",
+    "does": "It depends on the cell: some line and protect, some hold tissues together, and others filter, clean or make substances.",
+    "where": "All over the body: the liver, kidneys, lungs, gut, brain, cartilage…",
+    "fact": "Scientists still do not know how many types of cell the human body has. Projects such as the Human Cell Atlas are working on the full map.",
+    "types": [
+      {"cl": "CL:0000066", "name": "Epithelial", "text": "Forms the layers that line organs inside and out, such as the inside of the gut or the airways."},
+      {"cl": "CL:0000057", "name": "Fibroblast", "text": "Makes collagen and the rest of the mesh that holds tissues together. It also helps close wounds."},
+      {"cl": "CL:0000125", "name": "Glial", "text": "Looks after neurons: feeds them, protects them and insulates their axons."},
+      {"cl": "CL:0000182", "name": "Hepatocyte", "text": "The main cell of the liver. It stores sugar, makes bile and blood proteins, and transforms toxic substances."},
+      {"cl": "CL:0002306", "name": "Kidney tubule", "text": "In the kidney, it recovers the water, sugar and salts the body does not want to lose in urine."},
+      {"cl": "CL:0000138", "name": "Chondrocyte", "text": "Lives inside cartilage, making and maintaining it."},
+      {"cl": "CL:0000163", "name": "Endocrine", "text": "Makes hormones and releases them into the blood to signal other organs."}
+    ]
   }
 }

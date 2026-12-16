@@ -1,4 +1,4 @@
-"""Las 10 familias de células (#68): textos en los tres idiomas, reparto y consola. Sin internet."""
+"""Las 11 familias de células (#68): textos en los tres idiomas, reparto y consola. Sin internet."""
 
 import importlib.util
 from pathlib import Path
@@ -41,7 +41,7 @@ is_a: CL:0000540 ! neuron
 
 def test_same_families_and_types_in_every_language():
     reference = cf.families("es")
-    assert [f["key"] for f in reference] == list(cf.FAMILIES) and len(reference) == 10
+    assert [f["key"] for f in reference] == list(cf.FAMILIES) and len(reference) == 11
     for language in cf.LANGUAGES:
         for f, es in zip(cf.families(language), reference):
             assert all(f[k] for k in ("name", "what", "does", "where", "fact", "types"))
@@ -51,15 +51,15 @@ def test_same_families_and_types_in_every_language():
 
 
 def test_family_of():
-    assert set(cf.members().values()) == set(cf.FAMILIES)
+    assert set(cf.members().values()) | {"other"} == set(cf.FAMILIES)
     assert [cf.family_of(c) for c in ("CL:0000092", "CL:0000746", "CL:0000169", "CL:0000057")] \
-        == ["bone", "muscle", "pancreas", None]                     # el fibroblasto no tiene ficha
+        == ["bone", "muscle", "pancreas", "other"]                  # el fibroblasto, a «Otras células»
     # Las genéricas también: es la única célula que enseña la ficha del fémur
     assert cf.family_of("CL:0001035") == "bone" and cf.family_of("CL:0008024") == "pancreas"
     # Un tipo que se nombra en una ficha y sale en el cuerpo está en esa misma familia
     for f in cf.families("es"):
         for kind in f["types"]:
-            assert cf.family_of(kind["cl"]) in (f["key"], None), kind
+            assert cf.members().get(kind["cl"], f["key"]) == f["key"], kind
 
 
 def test_the_tool_follows_the_ontology_tree(tmp_path):

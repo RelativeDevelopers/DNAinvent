@@ -110,5 +110,21 @@
       {"cl": "CL:0000171", "name": "Alfa", "text": "Fabrica glucagó, que l'apuja."},
       {"cl": "CL:0000173", "name": "Delta", "text": "Fabrica somatostatina, que frena les altres dues."}
     ]
+  },
+  "other": {
+    "name": "Altres cèl·lules",
+    "what": "Les que no encaixen en les altres deu famílies. Són moltes i molt diferents: cada òrgan té les seves.",
+    "does": "Depèn de quina sigui: unes folren i protegeixen, d'altres sostenen els teixits, i d'altres filtren, netegen o fabriquen substàncies.",
+    "where": "A tot el cos: el fetge, els ronyons, els pulmons, l'intestí, el cervell, els cartílags…",
+    "fact": "Els científics encara no saben quants tipus de cèl·lules hi ha al cos humà. Projectes com el Human Cell Atlas treballen per fer-ne el mapa complet.",
+    "types": [
+      {"cl": "CL:0000066", "name": "Epitelial", "text": "Forma les capes que folren els òrgans per dins i per fora, com l'interior de l'intestí o dels bronquis."},
+      {"cl": "CL:0000057", "name": "Fibroblast", "text": "Fabrica el col·lagen i la resta de la malla que sosté els teixits. També ajuda a tancar ferides."},
+      {"cl": "CL:0000125", "name": "Glial", "text": "Acompanya les neurones: les alimenta, les protegeix i n'aïlla els axons."},
+      {"cl": "CL:0000182", "name": "Hepatòcit", "text": "La cèl·lula principal del fetge. Guarda sucre, fabrica bilis i proteïnes de la sang i transforma substàncies tòxiques."},
+      {"cl": "CL:0002306", "name": "Del túbul renal", "text": "Al ronyó, recupera l'aigua, el sucre i les sals que el cos no vol perdre amb l'orina."},
+      {"cl": "CL:0000138", "name": "Condròcit", "text": "Viu dins del cartílag, i el fabrica i el manté."},
+      {"cl": "CL:0000163", "name": "Endocrina", "text": "Fabrica hormones i les deixa anar a la sang per avisar altres òrgans."}
+    ]
   }
 }

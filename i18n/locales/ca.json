@@ -59,7 +59,7 @@
       "viewer": "Obrir el cos en 3D",
       "last": "Fitxa de l'últim que vas triar al visor 3D",
       "body": "Triar el cos (ara: {body})",
-      "families": "Tipus de cèl·lules (10 fitxes)"
+      "families": "Tipus de cèl·lules (11 fitxes)"
     }
   },
   "common": {
@@ -1603,7 +1603,7 @@
     },
     "families": {
       "title": "Tipus de cèl·lules",
-      "intro": "Deu famílies de cèl·lules del cos humà: què són, què fan i on són.",
+      "intro": "Onze famílies de cèl·lules del cos humà: què són, què fan i on són.",
       "what_is": "Què és?",
       "does": "Què fan",
       "where": "On són",

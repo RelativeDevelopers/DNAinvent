@@ -110,5 +110,21 @@
       {"cl": "CL:0000171", "name": "Alfa", "text": "Fabrica glucagón, que lo sube."},
       {"cl": "CL:0000173", "name": "Delta", "text": "Fabrica somatostatina, que frena a las otras dos."}
     ]
+  },
+  "other": {
+    "name": "Otras células",
+    "what": "Las que no encajan en las otras diez familias. Son muchas y muy distintas: cada órgano tiene las suyas.",
+    "does": "Depende de cuál sea: unas forran y protegen, otras sostienen los tejidos, y otras filtran, limpian o fabrican sustancias.",
+    "where": "En todo el cuerpo: el hígado, los riñones, los pulmones, el intestino, el cerebro, los cartílagos…",
+    "fact": "Los científicos aún no saben cuántos tipos de células hay en el cuerpo humano. Proyectos como el Human Cell Atlas trabajan para hacer el mapa completo.",
+    "types": [
+      {"cl": "CL:0000066", "name": "Epitelial", "text": "Forma las capas que forran los órganos por dentro y por fuera, como el interior del intestino o de los bronquios."},
+      {"cl": "CL:0000057", "name": "Fibroblasto", "text": "Fabrica el colágeno y el resto de la malla que sostiene los tejidos. También ayuda a cerrar heridas."},
+      {"cl": "CL:0000125", "name": "Glial", "text": "Acompaña a las neuronas: las alimenta, las protege y aísla sus axones."},
+      {"cl": "CL:0000182", "name": "Hepatocito", "text": "La célula principal del hígado. Guarda azúcar, fabrica bilis y proteínas de la sangre y transforma sustancias tóxicas."},
+      {"cl": "CL:0002306", "name": "Del túbulo renal", "text": "En el riñón, recupera el agua, el azúcar y las sales que el cuerpo no quiere perder con la orina."},
+      {"cl": "CL:0000138", "name": "Condrocito", "text": "Vive dentro del cartílago, y lo fabrica y lo mantiene."},
+      {"cl": "CL:0000163", "name": "Endocrina", "text": "Fabrica hormonas y las suelta a la sangre para avisar a otros órganos."}
+    ]
   }
 }

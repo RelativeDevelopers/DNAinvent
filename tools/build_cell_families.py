@@ -1,4 +1,5 @@
-"""Reparte las células de «Cuerpo humano» en las 10 familias con ficha (tarjeta #68).
+"""Reparte las células de «Cuerpo humano» en familias con ficha (tarjeta #68). Las que no salen en
+el resultado van a la undécima, «Otras células» (cell_families.family_of).
 
     python tools/build_cell_families.py cl-basic.obo
 
@@ -31,7 +32,7 @@ ROOTS = [
     ("endothelial", ["CL:0000115"]),
     ("sex", ["CL:0000586"]),
 ]
-# Están en esas ramas del árbol, pero el texto de la familia no las describe: mejor sin ficha.
+# Están en esas ramas del árbol, pero el texto de la familia no las describe: van a «Otras células».
 EXCLUDED = {
     "CL:0000165",   # neuroendocrinas: fabrican hormonas, no son neuronas como las de la ficha
     "CL:0000164",   # enteroendocrinas

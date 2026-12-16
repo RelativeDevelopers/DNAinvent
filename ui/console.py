@@ -1723,7 +1723,7 @@ def anatomy_menu():
 
 
 def anatomy_families(keys: list[str] | None = None):
-    """Las 10 familias de células (#68) o, desde la ficha de un órgano, solo las suyas (keys)."""
+    """Las 11 familias de células (#68) o, desde la ficha de un órgano, solo las suyas (keys)."""
     families = [f for f in cell_families.families(tr.language) if keys is None or f["key"] in keys]
     while True:
         print("\n        " + tr("anatomy.families.title"))
@@ -1905,7 +1905,7 @@ def show_body_card(fma: str):
             options.append(("4", tr("anatomy.card.menu.gene")))
         if len(card["cells"]["cells"]) > BODY_CELLS:
             options.append(("5", tr("anatomy.card.menu.cells")))
-        families = [c["family"] for c in card["cells"]["cells"] if c["family"]]
+        families = [c["family"] for c in card["cells"]["cells"]]
         if families:
             options.append(("6", tr("anatomy.families.menu")))
         choice = card_choice(options)

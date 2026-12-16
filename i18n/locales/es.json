@@ -59,7 +59,7 @@
       "viewer": "Abrir el cuerpo en 3D",
       "last": "Ficha de lo último que elegiste en el visor 3D",
       "body": "Elegir el cuerpo (ahora: {body})",
-      "families": "Tipos de células (10 fichas)"
+      "families": "Tipos de células (11 fichas)"
     }
   },
   "common": {
@@ -1603,7 +1603,7 @@
     },
     "families": {
       "title": "Tipos de células",
-      "intro": "Diez familias de células del cuerpo humano: qué son, qué hacen y dónde están.",
+      "intro": "Once familias de células del cuerpo humano: qué son, qué hacen y dónde están.",
       "what_is": "¿Qué es?",
       "does": "Qué hacen",
       "where": "Dónde están",

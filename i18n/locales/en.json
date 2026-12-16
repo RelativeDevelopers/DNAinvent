@@ -59,7 +59,7 @@
       "viewer": "Open the body in 3D",
       "last": "Card of what you last picked in the 3D viewer",
       "body": "Choose the body (now: {body})",
-      "families": "Cell types (10 cards)"
+      "families": "Cell types (11 cards)"
     }
   },
   "common": {
@@ -1603,7 +1603,7 @@
     },
     "families": {
       "title": "Cell types",
-      "intro": "Ten families of cells in the human body: what they are, what they do and where they are.",
+      "intro": "Eleven families of cells in the human body: what they are, what they do and where they are.",
       "what_is": "What is it?",
       "does": "What they do",
       "where": "Where they are",
