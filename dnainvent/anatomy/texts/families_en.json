@@ -1,0 +1,114 @@
+{
+  "stem": {
+    "name": "Stem cells",
+    "what": "Cells that have not fully specialised yet. They are the body's reserve.",
+    "does": "They do two things: copy themselves and give rise to cells with a job, such as blood or skin cells.",
+    "where": "In bone marrow, skin, the gut and other tissues that renew themselves.",
+    "fact": "Those in the bone marrow make around 200 billion red blood cells a day.",
+    "types": [
+      {"cl": "CL:0000034", "name": "Stem cell", "text": "The general name: any cell that renews itself and gives rise to others."},
+      {"cl": "CL:0000037", "name": "Blood stem cell", "text": "Lives in the bone marrow; every blood cell comes from it."}
+    ]
+  },
+  "bone": {
+    "name": "Bone cells",
+    "what": "The cells that make, maintain and break down bone, which is living tissue: a collagen mesh hardened with calcium minerals.",
+    "does": "They work as a team. Some remove old bone and others lay down new bone in its place.",
+    "where": "In every bone of the skeleton.",
+    "fact": "The osteoclast, the one that breaks bone down, is related to white blood cells: both come from blood stem cells.",
+    "types": [
+      {"cl": "CL:0000062", "name": "Osteoblast", "text": "The builder: it makes the bone mesh, which then hardens."},
+      {"cl": "CL:0000137", "name": "Osteocyte", "text": "An osteoblast that ended up inside the bone. It maintains it and signals where repairs are needed."},
+      {"cl": "CL:0000092", "name": "Osteoclast", "text": "A large cell with several nuclei that dissolves old bone."}
+    ]
+  },
+  "blood": {
+    "name": "Blood cells",
+    "what": "The cells that travel in the blood, and their relatives that settle in the tissues. Almost all are born in the bone marrow.",
+    "does": "They carry oxygen, defend against infection and plug damaged vessels.",
+    "where": "In the blood, bone marrow, lymph nodes and spleen. Many white blood cells also live inside other organs.",
+    "fact": "A mature red blood cell has no nucleus, so it carries no chromosomal DNA. It lives for about 120 days.",
+    "types": [
+      {"cl": "CL:0000232", "name": "Red blood cell", "text": "Carries oxygen using haemoglobin. Its surface holds the antigens that define your blood group, such as A, B and Rh."},
+      {"cl": "CL:0000738", "name": "White blood cell", "text": "The name for a large group of defence cells: lymphocytes, neutrophils, macrophages and others."},
+      {"cl": "CL:0000233", "name": "Platelet", "text": "A small fragment of a larger cell. It sticks to damaged vessels and helps form the clot."}
+    ]
+  },
+  "muscle": {
+    "name": "Muscle cells",
+    "what": "Long cells that can shorten. They move the body, on the inside too.",
+    "does": "They contract: protein filaments slide over one another and the cell gets shorter.",
+    "where": "In the muscles, the heart and the walls of blood vessels, the gut and other hollow organs.",
+    "fact": "A single skeletal muscle fibre can have hundreds of nuclei, because it forms when many cells fuse.",
+    "types": [
+      {"cl": "CL:0008002", "name": "Skeletal", "text": "Moves the bones and is under your control."},
+      {"cl": "CL:0000746", "name": "Cardiac", "text": "Found only in the heart. Its cells are connected so they beat together, without you having to think about it."},
+      {"cl": "CL:0000192", "name": "Smooth", "text": "Works on its own, outside your control, in the walls of vessels, the gut or the airways."}
+    ]
+  },
+  "fat": {
+    "name": "Fat cells",
+    "what": "Adipocytes: cells with a large drop of fat inside.",
+    "does": "They store energy and release it when needed. They also send hormones into the blood, such as leptin and adiponectin.",
+    "where": "Under the skin and around the organs.",
+    "fact": "Not all fat is for storage: brown and beige fat burn energy to make heat.",
+    "types": [
+      {"cl": "CL:0000136", "name": "Adipocyte", "text": "Swells when it stores fat and shrinks when it uses it."}
+    ]
+  },
+  "skin": {
+    "name": "Skin cells",
+    "what": "The cells of the epidermis, the outer layer of the skin.",
+    "does": "They form a barrier against knocks, microbes and water loss. In sunlight they also make vitamin D.",
+    "where": "In the skin, hair and nails.",
+    "fact": "A keratinocyte is born at the bottom of the epidermis and takes about a month to reach the surface. There it dies and flakes off.",
+    "types": [
+      {"cl": "CL:0000312", "name": "Keratinocyte", "text": "The most common. It fills up with keratin, the protein that toughens skin, hair and nails."},
+      {"cl": "CL:0000148", "name": "Melanocyte", "text": "Makes melanin, the pigment that gives colour, and hands it out to the keratinocytes."}
+    ]
+  },
+  "nerve": {
+    "name": "Neurons",
+    "what": "The cells that carry messages through the nervous system. They have a body with the nucleus, and extensions: the dendrites and the axon.",
+    "does": "They receive signals through the dendrites and send them along the axon, using electrical impulses and chemicals.",
+    "where": "In the brain, spinal cord, nerve ganglia and retina. Their axons reach the whole body.",
+    "fact": "The human brain has about 86 billion neurons. The ones that move your foot have an axon about a metre long.",
+    "types": [
+      {"cl": "CL:0000540", "name": "Neuron", "text": "There are a great many kinds: some sense, some move muscles, and most connect neurons to each other."}
+    ]
+  },
+  "endothelial": {
+    "name": "Endothelial cells",
+    "what": "Flat cells that line the inside of blood vessels, lymphatic vessels and the heart.",
+    "does": "They control what passes from the blood to the tissues, help regulate blood pressure and form new vessels.",
+    "where": "In every vessel of the body, from the aorta to the finest capillary.",
+    "fact": "A capillary wall is a single layer of these cells, and it is so narrow that red blood cells pass in single file.",
+    "types": [
+      {"cl": "CL:0000115", "name": "Endothelial cell", "text": "Varies a little between organs: in the brain it seals tightly, and in the liver it leaves gaps."}
+    ]
+  },
+  "sex": {
+    "name": "Sex cells",
+    "what": "The egg and the sperm, and the cells they come from.",
+    "does": "When they join, they form the first cell of a new person. Each brings 23 chromosomes, half of the usual 46.",
+    "where": "In the ovaries and testes.",
+    "fact": "The egg is about a tenth of a millimetre wide: one of the few human cells you can almost see with the naked eye.",
+    "types": [
+      {"cl": "CL:0000019", "name": "Sperm", "text": "Small, with a long tail, the flagellum, that it uses to swim."},
+      {"cl": "CL:0000023", "name": "Oocyte", "text": "The ovary cell that matures into an egg. It is large and does not move on its own."}
+    ]
+  },
+  "pancreas": {
+    "name": "Pancreatic cells",
+    "what": "The pancreas has two jobs and different cells for each: helping digestion and controlling blood sugar.",
+    "does": "Some make enzymes, which travel to the gut through ducts. Others make hormones, which go straight into the blood.",
+    "where": "In the pancreas, behind the stomach. The hormone-making ones cluster in the islets of Langerhans.",
+    "fact": "The islets are only a very small part of the pancreas. Paul Langerhans described them in 1869, while still a student.",
+    "types": [
+      {"cl": "CL:0002064", "name": "Acinar", "text": "Makes the enzymes that digest proteins, fats and carbohydrates."},
+      {"cl": "CL:0000169", "name": "Beta", "text": "Makes insulin, which lowers blood sugar."},
+      {"cl": "CL:0000171", "name": "Alpha", "text": "Makes glucagon, which raises it."},
+      {"cl": "CL:0000173", "name": "Delta", "text": "Makes somatostatin, which holds the other two back."}
+    ]
+  }
+}

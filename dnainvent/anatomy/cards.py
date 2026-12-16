@@ -17,7 +17,7 @@ y puede juntar muchas piezas 3D. Las células salen, por orden:
 
 from collections import Counter
 
-from . import names
+from . import cell_families, names
 from .systems import SYSTEM_KEYS
 from .tissues import CL_URL, SOURCES as TISSUE_SOURCES
 
@@ -162,6 +162,7 @@ def _cell_set(conn, set_id: int, language: str, series) -> list[dict]:
         cell = cells.setdefault(cl, {"cl": cl, "name": cell_name or cl,
                                      "label": names.cell(cl, language) if language != "en" else None,
                                      "url": CL_URL.format(cl=cl) if cl.startswith("CL:") else None,
+                                     "family": cell_families.family_of(cl),       # su ficha, si la tiene (#68)
                                      "genes": []})
         if symbol and all(g["symbol"] != symbol for g in cell["genes"]):
             cell["genes"].append({"symbol": symbol, "name": gene_name, "series": symbol in series})

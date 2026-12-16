@@ -1,0 +1,114 @@
+{
+  "stem": {
+    "name": "Cèl·lules mare",
+    "what": "Cèl·lules que encara no s'han especialitzat del tot. Són la reserva del cos.",
+    "does": "Fan dues coses: copiar-se a si mateixes i donar lloc a cèl·lules amb un ofici, com les de la sang o les de la pell.",
+    "where": "Al moll de l'os, la pell, l'intestí i altres teixits que es renoven.",
+    "fact": "Les del moll de l'os fabriquen uns 200.000 milions de glòbuls vermells al dia.",
+    "types": [
+      {"cl": "CL:0000034", "name": "Cèl·lula mare", "text": "El nom general: qualsevol cèl·lula que es renova i en dona d'altres."},
+      {"cl": "CL:0000037", "name": "Cèl·lula mare de la sang", "text": "Viu al moll de l'os i d'ella surten totes les cèl·lules de la sang."}
+    ]
+  },
+  "bone": {
+    "name": "Cèl·lules òssies",
+    "what": "Les que fan, cuiden i desfan l'os, que és un teixit viu: una malla de col·lagen endurida amb minerals de calci.",
+    "does": "Treballen en equip. Unes retiren os vell i d'altres posen os nou al seu lloc.",
+    "where": "A tots els ossos de l'esquelet.",
+    "fact": "L'osteoclast, el que desfà l'os, és parent dels glòbuls blancs: tots dos venen de les cèl·lules mare de la sang.",
+    "types": [
+      {"cl": "CL:0000062", "name": "Osteoblast", "text": "Construeix: fabrica la malla de l'os, que després s'endureix."},
+      {"cl": "CL:0000137", "name": "Osteòcit", "text": "Un osteoblast que ha quedat dins de l'os. El manté i avisa d'on cal reparar."},
+      {"cl": "CL:0000092", "name": "Osteoclast", "text": "Una cèl·lula gran, amb diversos nuclis, que dissol l'os vell."}
+    ]
+  },
+  "blood": {
+    "name": "Cèl·lules de la sang",
+    "what": "Les que viatgen per la sang i els seus parents que es queden a viure als teixits. Gairebé totes neixen al moll de l'os.",
+    "does": "Porten oxigen, defensen de les infeccions i tapen les ferides dels vasos.",
+    "where": "A la sang, el moll de l'os, els ganglis i la melsa. Molts glòbuls blancs viuen a més dins d'altres òrgans.",
+    "fact": "El glòbul vermell madur no té nucli, així que no porta ADN dels cromosomes. Viu uns 120 dies.",
+    "types": [
+      {"cl": "CL:0000232", "name": "Glòbul vermell", "text": "Porta l'oxigen amb l'hemoglobina. A la superfície hi té els antígens que defineixen el grup sanguini, com A, B i Rh."},
+      {"cl": "CL:0000738", "name": "Glòbul blanc", "text": "El nom d'un grup gran de cèl·lules de defensa: limfòcits, neutròfils, macròfags i d'altres."},
+      {"cl": "CL:0000233", "name": "Plaqueta", "text": "Un trosset d'una cèl·lula més gran. S'enganxa a les ferides dels vasos i ajuda a formar el coàgul."}
+    ]
+  },
+  "muscle": {
+    "name": "Cèl·lules musculars",
+    "what": "Cèl·lules allargades que poden escurçar-se. Gràcies a elles es mou el cos, també per dins.",
+    "does": "Es contrauen: uns filaments de proteïna llisquen sobre uns altres i la cèl·lula s'escurça.",
+    "where": "Als músculs, el cor i les parets dels vasos, l'intestí i altres òrgans buits.",
+    "fact": "Una sola fibra de múscul esquelètic pot tenir centenars de nuclis, perquè es forma quan s'uneixen moltes cèl·lules.",
+    "types": [
+      {"cl": "CL:0008002", "name": "Esquelètica", "text": "Mou els ossos i respon a la voluntat."},
+      {"cl": "CL:0000746", "name": "Cardíaca", "text": "Només és al cor. Les seves cèl·lules estan connectades entre si per bategar alhora, sense que hi hagis de pensar."},
+      {"cl": "CL:0000192", "name": "Llisa", "text": "Treballa sola, sense la voluntat, a les parets dels vasos, l'intestí o els bronquis."}
+    ]
+  },
+  "fat": {
+    "name": "Cèl·lules grasses",
+    "what": "Els adipòcits: cèl·lules amb una gran gota de greix a dins.",
+    "does": "Guarden energia i la deixen anar quan cal. També envien hormones a la sang, com la leptina i l'adiponectina.",
+    "where": "Sota la pell i al voltant dels òrgans.",
+    "fact": "No tot el greix serveix de magatzem: el bru i el beix cremen energia per fer escalfor.",
+    "types": [
+      {"cl": "CL:0000136", "name": "Adipòcit", "text": "S'infla quan guarda greix i s'encongeix quan el gasta."}
+    ]
+  },
+  "skin": {
+    "name": "Cèl·lules de la pell",
+    "what": "Les cèl·lules de l'epidermis, la capa de fora de la pell.",
+    "does": "Formen una barrera contra els cops, els microbis i la pèrdua d'aigua. Amb la llum del sol, també fabriquen vitamina D.",
+    "where": "A la pell, els cabells i les ungles.",
+    "fact": "Un queratinòcit neix al fons de l'epidermis i puja fins a la superfície en cosa d'un mes. Allà mor i es desprèn.",
+    "types": [
+      {"cl": "CL:0000312", "name": "Queratinòcit", "text": "El més abundant. S'omple de queratina, la proteïna que endureix la pell, els cabells i les ungles."},
+      {"cl": "CL:0000148", "name": "Melanòcit", "text": "Fabrica melanina, el pigment que dona color, i la reparteix entre els queratinòcits."}
+    ]
+  },
+  "nerve": {
+    "name": "Neurones",
+    "what": "Les cèl·lules que porten missatges pel sistema nerviós. Tenen un cos amb el nucli i prolongacions: les dendrites i l'axó.",
+    "does": "Reben senyals per les dendrites i els envien per l'axó, amb impulsos elèctrics i substàncies químiques.",
+    "where": "Al cervell, la medul·la espinal, els ganglis nerviosos i la retina. Els seus axons arriben a tot el cos.",
+    "fact": "El cervell humà té uns 86.000 milions de neurones. Les que mouen el peu tenen un axó de prop d'un metre.",
+    "types": [
+      {"cl": "CL:0000540", "name": "Neurona", "text": "N'hi ha de moltíssims tipus: unes senten, d'altres mouen músculs i la majoria en connecta unes amb altres."}
+    ]
+  },
+  "endothelial": {
+    "name": "Cèl·lules endotelials",
+    "what": "Cèl·lules planes que folren per dins els vasos sanguinis, els vasos limfàtics i el cor.",
+    "does": "Decideixen què passa de la sang als teixits, ajuden a regular la pressió i formen vasos nous.",
+    "where": "A tots els vasos del cos, des de l'aorta fins al capil·lar més fi.",
+    "fact": "La paret d'un capil·lar és una sola capa d'aquestes cèl·lules, i és tan estret que els glòbuls vermells hi passen en fila.",
+    "types": [
+      {"cl": "CL:0000115", "name": "Cèl·lula endotelial", "text": "Canvia una mica segons l'òrgan: al cervell tanca molt el pas i al fetge deixa forats."}
+    ]
+  },
+  "sex": {
+    "name": "Cèl·lules sexuals",
+    "what": "L'òvul i l'espermatozoide, i les cèl·lules d'on venen.",
+    "does": "Quan s'uneixen, formen la primera cèl·lula d'una persona nova. Cadascuna aporta 23 cromosomes, la meitat dels 46 habituals.",
+    "where": "Als ovaris i els testicles.",
+    "fact": "L'òvul fa al voltant d'una dècima de mil·límetre: és de les poques cèl·lules humanes que gairebé es veuen a ull nu.",
+    "types": [
+      {"cl": "CL:0000019", "name": "Espermatozoide", "text": "Petit i amb una cua llarga, el flagel, que li serveix per nedar."},
+      {"cl": "CL:0000023", "name": "Oòcit", "text": "La cèl·lula de l'ovari que madura fins a ser òvul. És gran i no es mou per si sola."}
+    ]
+  },
+  "pancreas": {
+    "name": "Cèl·lules del pàncrees",
+    "what": "El pàncrees té dos oficis i cèl·lules diferents per a cadascun: ajudar a la digestió i controlar el sucre de la sang.",
+    "does": "Unes fabriquen enzims, que van a l'intestí per conductes. D'altres fabriquen hormones, que passen directament a la sang.",
+    "where": "Al pàncrees, darrere de l'estómac. Les de les hormones s'agrupen als illots de Langerhans.",
+    "fact": "Els illots són només una part molt petita del pàncrees. Els va descriure Paul Langerhans el 1869, quan encara era estudiant.",
+    "types": [
+      {"cl": "CL:0002064", "name": "Acinar", "text": "Fabrica els enzims que digereixen proteïnes, greixos i hidrats de carboni."},
+      {"cl": "CL:0000169", "name": "Beta", "text": "Fabrica insulina, que abaixa el sucre de la sang."},
+      {"cl": "CL:0000171", "name": "Alfa", "text": "Fabrica glucagó, que l'apuja."},
+      {"cl": "CL:0000173", "name": "Delta", "text": "Fabrica somatostatina, que frena les altres dues."}
+    ]
+  }
+}

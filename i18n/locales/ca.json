@@ -58,7 +58,8 @@
       "systems": "Recórrer per sistemes (ossos, músculs, òrgans...)",
       "viewer": "Obrir el cos en 3D",
       "last": "Fitxa de l'últim que vas triar al visor 3D",
-      "body": "Triar el cos (ara: {body})"
+      "body": "Triar el cos (ara: {body})",
+      "families": "Tipus de cèl·lules (10 fitxes)"
     }
   },
   "common": {
@@ -1599,6 +1600,19 @@
         "name": "Dona · HRA",
         "note": "Òrgans detallats, també úter, ovaris i mames (Human Reference Atlas); sense l'esquelet complet ni la majoria de músculs."
       }
+    },
+    "families": {
+      "title": "Tipus de cèl·lules",
+      "intro": "Deu famílies de cèl·lules del cos humà: què són, què fan i on són.",
+      "what_is": "Què és?",
+      "does": "Què fan",
+      "where": "On són",
+      "types": "Els seus tipus",
+      "fact": "Sabies que…?",
+      "choose": "Número de la família (Enter per tornar): ",
+      "menu": "Què són aquestes cèl·lules?",
+      "disclaimer": "Divulgació. No serveix per diagnosticar. Davant de qualsevol dubte de salut, consulta un professional sanitari.",
+      "source": "Textos propis. Classificació de les cèl·lules: Cell Ontology (CC BY 4.0)."
     },
     "choose_body_title": "Quin cos vols veure?",
     "body_not_ready": "encara no està preparat: tools/build_anatomy",

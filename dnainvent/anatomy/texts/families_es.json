@@ -1,0 +1,114 @@
+{
+  "stem": {
+    "name": "Células madre",
+    "what": "Células que todavía no se han especializado del todo. Son la reserva del cuerpo.",
+    "does": "Hacen dos cosas: copiarse a sí mismas y dar lugar a células con un oficio, como las de la sangre o las de la piel.",
+    "where": "En la médula ósea, la piel, el intestino y otros tejidos que se renuevan.",
+    "fact": "Las de la médula ósea fabrican unos 200.000 millones de glóbulos rojos al día.",
+    "types": [
+      {"cl": "CL:0000034", "name": "Célula madre", "text": "El nombre general: cualquier célula que se renueva y da lugar a otras."},
+      {"cl": "CL:0000037", "name": "Célula madre de la sangre", "text": "Vive en la médula ósea y de ella salen todas las células de la sangre."}
+    ]
+  },
+  "bone": {
+    "name": "Células óseas",
+    "what": "Las que hacen, cuidan y deshacen el hueso, que es un tejido vivo: una malla de colágeno endurecida con minerales de calcio.",
+    "does": "Trabajan en equipo. Unas retiran hueso viejo y otras ponen hueso nuevo en su lugar.",
+    "where": "En todos los huesos del esqueleto.",
+    "fact": "El osteoclasto, el que deshace el hueso, es pariente de los glóbulos blancos: los dos vienen de las células madre de la sangre.",
+    "types": [
+      {"cl": "CL:0000062", "name": "Osteoblasto", "text": "Construye: fabrica la malla del hueso, que después se endurece."},
+      {"cl": "CL:0000137", "name": "Osteocito", "text": "Un osteoblasto que ha quedado dentro del hueso. Lo mantiene y avisa de dónde hay que reparar."},
+      {"cl": "CL:0000092", "name": "Osteoclasto", "text": "Una célula grande, con varios núcleos, que disuelve el hueso viejo."}
+    ]
+  },
+  "blood": {
+    "name": "Células de la sangre",
+    "what": "Las que viajan por la sangre y sus parientes que se quedan a vivir en los tejidos. Casi todas nacen en la médula ósea.",
+    "does": "Llevan oxígeno, defienden de las infecciones y tapan las heridas de los vasos.",
+    "where": "En la sangre, la médula ósea, los ganglios y el bazo. Muchos glóbulos blancos viven además dentro de otros órganos.",
+    "fact": "El glóbulo rojo maduro no tiene núcleo, así que no lleva ADN de los cromosomas. Vive unos 120 días.",
+    "types": [
+      {"cl": "CL:0000232", "name": "Glóbulo rojo", "text": "Lleva el oxígeno con la hemoglobina. En su superficie están los antígenos que definen el grupo sanguíneo, como A, B y Rh."},
+      {"cl": "CL:0000738", "name": "Glóbulo blanco", "text": "El nombre de un grupo grande de células de defensa: linfocitos, neutrófilos, macrófagos y otras."},
+      {"cl": "CL:0000233", "name": "Plaqueta", "text": "Un trocito de una célula mayor. Se pega a las heridas de los vasos y ayuda a formar el coágulo."}
+    ]
+  },
+  "muscle": {
+    "name": "Células musculares",
+    "what": "Células alargadas que pueden acortarse. Gracias a ellas se mueve el cuerpo, también por dentro.",
+    "does": "Se contraen: unos filamentos de proteína se deslizan sobre otros y la célula se acorta.",
+    "where": "En los músculos, el corazón y las paredes de los vasos, el intestino y otros órganos huecos.",
+    "fact": "Una sola fibra de músculo esquelético puede tener cientos de núcleos, porque se forma al unirse muchas células.",
+    "types": [
+      {"cl": "CL:0008002", "name": "Esquelética", "text": "Mueve los huesos y responde a la voluntad."},
+      {"cl": "CL:0000746", "name": "Cardíaca", "text": "Solo está en el corazón. Sus células están conectadas entre sí para latir a la vez, sin que tengas que pensarlo."},
+      {"cl": "CL:0000192", "name": "Lisa", "text": "Trabaja sola, sin la voluntad, en las paredes de los vasos, el intestino o los bronquios."}
+    ]
+  },
+  "fat": {
+    "name": "Células grasas",
+    "what": "Los adipocitos: células con una gran gota de grasa dentro.",
+    "does": "Guardan energía y la sueltan cuando hace falta. También envían hormonas a la sangre, como la leptina y la adiponectina.",
+    "where": "Debajo de la piel y alrededor de los órganos.",
+    "fact": "No toda la grasa sirve de almacén: la parda y la beige queman energía para dar calor.",
+    "types": [
+      {"cl": "CL:0000136", "name": "Adipocito", "text": "Se hincha cuando guarda grasa y encoge cuando la gasta."}
+    ]
+  },
+  "skin": {
+    "name": "Células de la piel",
+    "what": "Las células de la epidermis, la capa de fuera de la piel.",
+    "does": "Forman una barrera contra los golpes, los microbios y la pérdida de agua. Con la luz del sol, también fabrican vitamina D.",
+    "where": "En la piel, el pelo y las uñas.",
+    "fact": "Un queratinocito nace en el fondo de la epidermis y sube hasta la superficie en cosa de un mes. Allí muere y se desprende.",
+    "types": [
+      {"cl": "CL:0000312", "name": "Queratinocito", "text": "El más abundante. Se llena de queratina, la proteína que endurece la piel, el pelo y las uñas."},
+      {"cl": "CL:0000148", "name": "Melanocito", "text": "Fabrica melanina, el pigmento que da color, y la reparte entre los queratinocitos."}
+    ]
+  },
+  "nerve": {
+    "name": "Neuronas",
+    "what": "Las células que llevan mensajes por el sistema nervioso. Tienen un cuerpo con el núcleo y prolongaciones: las dendritas y el axón.",
+    "does": "Reciben señales por las dendritas y las envían por el axón, con impulsos eléctricos y sustancias químicas.",
+    "where": "En el cerebro, la médula espinal, los ganglios nerviosos y la retina. Sus axones llegan a todo el cuerpo.",
+    "fact": "El cerebro humano tiene unos 86.000 millones de neuronas. Las que mueven el pie tienen un axón de cerca de un metro.",
+    "types": [
+      {"cl": "CL:0000540", "name": "Neurona", "text": "Las hay de muchísimos tipos: unas sienten, otras mueven músculos y la mayoría conecta unas con otras."}
+    ]
+  },
+  "endothelial": {
+    "name": "Células endoteliales",
+    "what": "Células planas que forran por dentro los vasos sanguíneos, los vasos linfáticos y el corazón.",
+    "does": "Deciden qué pasa de la sangre a los tejidos, ayudan a regular la presión y forman vasos nuevos.",
+    "where": "En todos los vasos del cuerpo, desde la aorta hasta el capilar más fino.",
+    "fact": "La pared de un capilar es una sola capa de estas células, y es tan estrecho que los glóbulos rojos pasan en fila.",
+    "types": [
+      {"cl": "CL:0000115", "name": "Célula endotelial", "text": "Cambia un poco según el órgano: en el cerebro cierra mucho el paso y en el hígado deja huecos."}
+    ]
+  },
+  "sex": {
+    "name": "Células sexuales",
+    "what": "El óvulo y el espermatozoide, y las células de las que vienen.",
+    "does": "Al unirse, forman la primera célula de una persona nueva. Cada una aporta 23 cromosomas, la mitad de los 46 habituales.",
+    "where": "En los ovarios y los testículos.",
+    "fact": "El óvulo mide alrededor de una décima de milímetro: es de las pocas células humanas que casi se ven a simple vista.",
+    "types": [
+      {"cl": "CL:0000019", "name": "Espermatozoide", "text": "Pequeño y con una cola larga, el flagelo, que le sirve para nadar."},
+      {"cl": "CL:0000023", "name": "Ovocito", "text": "La célula del ovario que madura hasta ser óvulo. Es grande y no se mueve por sí sola."}
+    ]
+  },
+  "pancreas": {
+    "name": "Células del páncreas",
+    "what": "El páncreas tiene dos oficios y células distintas para cada uno: ayudar a la digestión y controlar el azúcar de la sangre.",
+    "does": "Unas fabrican enzimas, que van al intestino por conductos. Otras fabrican hormonas, que pasan directamente a la sangre.",
+    "where": "En el páncreas, detrás del estómago. Las de las hormonas se agrupan en los islotes de Langerhans.",
+    "fact": "Los islotes son solo una parte muy pequeña del páncreas. Los describió Paul Langerhans en 1869, cuando aún era estudiante.",
+    "types": [
+      {"cl": "CL:0002064", "name": "Acinar", "text": "Fabrica las enzimas que digieren proteínas, grasas e hidratos de carbono."},
+      {"cl": "CL:0000169", "name": "Beta", "text": "Fabrica insulina, que baja el azúcar de la sangre."},
+      {"cl": "CL:0000171", "name": "Alfa", "text": "Fabrica glucagón, que lo sube."},
+      {"cl": "CL:0000173", "name": "Delta", "text": "Fabrica somatostatina, que frena a las otras dos."}
+    ]
+  }
+}

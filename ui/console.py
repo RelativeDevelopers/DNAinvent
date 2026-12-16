@@ -12,6 +12,7 @@ from colorama import Fore, Style, init
 
 from dnainvent import DNAinventError, alignment, anatomy, bits, crispr, karyotype, sequences, tools
 from dnainvent.anatomy import cards as body_cards
+from dnainvent.anatomy import cell_families
 from dnainvent.anatomy.systems import SYSTEMS
 from dnainvent.constants import AMINO_ACID_CODES
 from dnainvent.database import cards, default_path, open_database, protein3d, queries, texts
@@ -1717,7 +1718,38 @@ def anatomy_menu():
         "3": ("menu.anatomy.viewer", lambda: open_body_3d()),
         "4": ("menu.anatomy.last", anatomy_last),
         "5": (lambda: tr("menu.anatomy.body", body=body_name()), choose_body),
+        "6": ("menu.anatomy.families", anatomy_families),
     }, back_key="menu.back")
+
+
+def anatomy_families(keys: list[str] | None = None):
+    """Las 10 familias de células (#68) o, desde la ficha de un órgano, solo las suyas (keys)."""
+    families = [f for f in cell_families.families(tr.language) if keys is None or f["key"] in keys]
+    while True:
+        print("\n        " + tr("anatomy.families.title"))
+        for number, f in enumerate(families, start=1):
+            print(f"    {number:>2}] {f['name']}")
+        chosen = pick(families, "anatomy.families.choose")
+        if chosen is None:
+            return
+        print_cell_family(chosen)
+
+
+def print_cell_family(family: dict):
+    card_header(family["name"], tr("anatomy.families.title"))
+    print(paragraph(family["what"]))
+    for key in ("does", "where"):
+        print("\n  " + Style.BRIGHT + tr(f"anatomy.families.{key}") + Style.RESET_ALL)
+        print(paragraph(family[key]))
+    print("\n  " + Style.BRIGHT + tr("anatomy.families.types") + Style.RESET_ALL)
+    for kind in family["types"]:
+        print(f"   · {Fore.CYAN}{kind['name']}{Style.RESET_ALL}")
+        print(paragraph(kind["text"], indent="     "))
+    print("\n  " + Style.BRIGHT + tr("anatomy.families.fact") + Style.RESET_ALL)
+    print(paragraph(family["fact"]))
+    print(" " + "─" * CARD_WIDTH)
+    print(Style.DIM + paragraph(tr("anatomy.families.disclaimer")) + "\n"
+          + paragraph(tr("anatomy.families.source")) + Style.RESET_ALL)
 
 
 def anatomy_search():
@@ -1873,6 +1905,9 @@ def show_body_card(fma: str):
             options.append(("4", tr("anatomy.card.menu.gene")))
         if len(card["cells"]["cells"]) > BODY_CELLS:
             options.append(("5", tr("anatomy.card.menu.cells")))
+        families = [c["family"] for c in card["cells"]["cells"] if c["family"]]
+        if families:
+            options.append(("6", tr("anatomy.families.menu")))
         choice = card_choice(options)
         if choice == "0":
             return
@@ -1892,6 +1927,8 @@ def show_body_card(fma: str):
             symbol = pick(card["series_genes"], "anatomy.card.choose_gene")
             if symbol is not None:
                 open_series_gene(symbol)
+        elif choice == "6":
+            anatomy_families(families)
         else:
             print_body_cells(card, everything=True)
 

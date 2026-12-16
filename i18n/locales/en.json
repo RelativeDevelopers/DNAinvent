@@ -58,7 +58,8 @@
       "systems": "Browse by system (bones, muscles, organs...)",
       "viewer": "Open the body in 3D",
       "last": "Card of what you last picked in the 3D viewer",
-      "body": "Choose the body (now: {body})"
+      "body": "Choose the body (now: {body})",
+      "families": "Cell types (10 cards)"
     }
   },
   "common": {
@@ -1599,6 +1600,19 @@
         "name": "Woman · HRA",
         "note": "Detailed organs, including uterus, ovaries and breasts (Human Reference Atlas); no full skeleton and few muscles."
       }
+    },
+    "families": {
+      "title": "Cell types",
+      "intro": "Ten families of cells in the human body: what they are, what they do and where they are.",
+      "what_is": "What is it?",
+      "does": "What they do",
+      "where": "Where they are",
+      "types": "Their types",
+      "fact": "Did you know…?",
+      "choose": "Family number (Enter to go back): ",
+      "menu": "What are these cells?",
+      "disclaimer": "For education only. Not for diagnosis. If you have any health concerns, talk to a healthcare professional.",
+      "source": "Our own texts. Cell classification: Cell Ontology (CC BY 4.0)."
     },
     "choose_body_title": "Which body do you want to see?",
     "body_not_ready": "not prepared yet: tools/build_anatomy",

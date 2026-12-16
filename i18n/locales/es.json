@@ -58,7 +58,8 @@
       "systems": "Recorrer por sistemas (huesos, músculos, órganos...)",
       "viewer": "Abrir el cuerpo en 3D",
       "last": "Ficha de lo último que elegiste en el visor 3D",
-      "body": "Elegir el cuerpo (ahora: {body})"
+      "body": "Elegir el cuerpo (ahora: {body})",
+      "families": "Tipos de células (10 fichas)"
     }
   },
   "common": {
@@ -1599,6 +1600,19 @@
         "name": "Mujer · HRA",
         "note": "Órganos detallados, también útero, ovarios y mamas (Human Reference Atlas); sin el esqueleto completo ni la mayoría de músculos."
       }
+    },
+    "families": {
+      "title": "Tipos de células",
+      "intro": "Diez familias de células del cuerpo humano: qué son, qué hacen y dónde están.",
+      "what_is": "¿Qué es?",
+      "does": "Qué hacen",
+      "where": "Dónde están",
+      "types": "Sus tipos",
+      "fact": "¿Sabías que…?",
+      "choose": "Número de la familia (Enter para volver): ",
+      "menu": "¿Qué son estas células?",
+      "disclaimer": "Divulgación. No sirve para diagnosticar. Ante cualquier duda de salud, consulta a un profesional sanitario.",
+      "source": "Textos propios. Clasificación de las células: Cell Ontology (CC BY 4.0)."
     },
     "choose_body_title": "¿Qué cuerpo quieres ver?",
     "body_not_ready": "aún no está preparado: tools/build_anatomy",
