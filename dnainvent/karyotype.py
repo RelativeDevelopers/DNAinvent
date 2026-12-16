@@ -60,15 +60,15 @@ def band_at(chromosome: str, position: int | None) -> str | None:
 def genes_by_chromosome(conn) -> dict[str, list[dict]]:
     """Los genes humanos guardados, en el orden en que están en cada cromosoma."""
     out: dict[str, list[dict]] = {}
-    rows = conn.execute("SELECT symbol, name, chromosome, start_pos, end_pos FROM genes "
+    rows = conn.execute("SELECT id, symbol, name, chromosome, start_pos, end_pos FROM genes "
                         "WHERE taxon_id = 9606 ORDER BY start_pos, symbol")
     for row in rows:
-        symbol, name, chromosome, start, end = tuple(row)
+        gene_id, symbol, name, chromosome, start, end = tuple(row)
         if chromosome not in CHROMOSOMES:
             continue
         band = band_at(chromosome, start)
         out.setdefault(chromosome, []).append(
-            {"symbol": symbol, "name": name, "start": start, "end": end,
+            {"id": gene_id, "symbol": symbol, "name": name, "start": start, "end": end,
              "band": chromosome + band if band else None})
     return out
 

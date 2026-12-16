@@ -33,11 +33,39 @@ def test_band_at(chromosome, position, band):
 
 def test_overview_places_genes():
     conn = sqlite3.connect(":memory:")
-    conn.execute("CREATE TABLE genes (symbol, name, chromosome, start_pos, end_pos, taxon_id)")
-    conn.executemany("INSERT INTO genes VALUES (?,?,?,?,?,?)", [
-        ("BRCA1", "", "17", 43_044_295, 43_125_364, 9606), ("TP53", "", "17", 7_668_421, 7_687_490, 9606),
-        ("Trp53", "", "11", 69_471_185, 69_482_699, 10090)])
+    conn.execute("CREATE TABLE genes (id, symbol, name, chromosome, start_pos, end_pos, taxon_id)")
+    conn.executemany("INSERT INTO genes VALUES (?,?,?,?,?,?,?)", [
+        (1, "BRCA1", "", "17", 43_044_295, 43_125_364, 9606), (2, "TP53", "", "17", 7_668_421, 7_687_490, 9606),
+        (3, "Trp53", "", "11", 69_471_185, 69_482_699, 10090)])
     chromosomes = {c["name"]: c for g in k.overview(conn) for c in g["chromosomes"]}
     assert [(g["symbol"], g["band"]) for g in chromosomes["17"]["genes"]] == [("TP53", "17p13.1"), ("BRCA1", "17q21.31")]
     assert chromosomes["11"]["genes"] == []              # el gen de ratón no cuenta
     assert len(k.overview()) == 7
+
+
+@pytest.mark.parametrize("language", ["es", "ca", "en"])
+def test_every_group_shape_and_note_has_its_text(language):
+    from i18n import Translator
+    tr = Translator(language)
+    keys = ([f"groups.{g}" for g in k.GROUPS] + [f"notes.{c}" for c in k.WITH_NOTE]
+            + [f"shapes.{k.shape(c)}" for c in k.CHROMOSOMES])
+    assert all(tr(f"karyotype.{key}") != f"karyotype.{key}" for key in keys)
+
+
+def test_console_karyotype(monkeypatch, capsys):
+    """Un cromosoma que no existe no rompe nada; el 17 lleva a la ficha de TP53; el Y no tiene genes."""
+    from i18n import Translator
+    from ui import console
+    conn = sqlite3.connect(":memory:")
+    conn.execute("CREATE TABLE genes (id, symbol, name, chromosome, start_pos, end_pos, taxon_id)")
+    conn.execute("INSERT INTO genes VALUES (5, 'TP53', 'tumor protein p53', '17', 7668421, 7687490, 9606)")
+    answers, opened = iter(["25", "17", "1", "y", ""]), []
+    monkeypatch.setattr(console, "tr", Translator("es"))
+    monkeypatch.setattr(console, "catalog", lambda: conn)
+    monkeypatch.setattr(console, "show_gene_card", opened.append)
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(answers))
+    console.db_karyotype()
+    out = capsys.readouterr().out
+    assert opened == [5]
+    assert "Grupo G" in out and "17p13.1" in out and "83,3 millones de letras" in out
+    assert "SRY" in out and "Ninguno de los genes de serie" in out

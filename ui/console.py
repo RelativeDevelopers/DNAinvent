@@ -10,7 +10,7 @@ import textwrap
 
 from colorama import Fore, Style, init
 
-from dnainvent import DNAinventError, alignment, anatomy, bits, crispr, sequences, tools
+from dnainvent import DNAinventError, alignment, anatomy, bits, crispr, karyotype, sequences, tools
 from dnainvent.anatomy import cards as body_cards
 from dnainvent.anatomy.systems import SYSTEMS
 from dnainvent.constants import AMINO_ACID_CODES
@@ -1589,6 +1589,51 @@ def show_drug_card(drug_id: int):
                 show_disease_card(disease["id"])
 
 
+def print_chromosome(chromosome: dict, group: str):
+    """La ficha de un cromosoma: grupo, tamaño, forma, su nota si la tiene y sus genes de serie."""
+    name = chromosome["name"]
+    print("\n  " + Style.BRIGHT + tr("karyotype.chromosome", name=name) + Style.RESET_ALL
+          + " · " + tr("karyotype.group", group=group)
+          + " · " + tr("karyotype.length", millions=tr.decimal(chromosome["length"] / 1e6, 1, trim=True)))
+    print(paragraph(tr(f"karyotype.shapes.{chromosome['shape']}")))
+    if chromosome["has_note"]:
+        print(paragraph(tr(f"karyotype.notes.{name}")))
+    if not chromosome["genes"]:
+        print(paragraph(tr("karyotype.no_genes")))
+        return
+    print("\n  " + tr("karyotype.genes") + ":")
+    for number, gene in enumerate(chromosome["genes"], start=1):
+        print(f"   {number}] {Fore.CYAN}{gene['symbol']:<6}{Style.RESET_ALL} "
+              f"{gene_label(gene['symbol'], gene['name'])} · {gene['band'] or name}")
+
+
+def db_karyotype():
+    """El cariotipo (#66): los 7 grupos con sus cromosomas y, desde cada uno, sus genes de serie."""
+    groups = karyotype.overview(catalog())        # sin catálogo también se enseña, pero sin genes
+    found = {c["name"]: (c, g["group"]) for g in groups for c in g["chromosomes"]}
+    while True:
+        print("\n        " + tr("karyotype.title"))
+        print(paragraph(tr("karyotype.intro")))
+        for g in groups:
+            print("\n  " + Style.BRIGHT + tr("karyotype.group", group=g["group"]) + Style.RESET_ALL)
+            print(Style.DIM + paragraph(tr(f"karyotype.groups.{g['group']}")) + Style.RESET_ALL)
+            for c in g["chromosomes"]:
+                symbols = ", ".join(gene["symbol"] for gene in c["genes"])
+                print(f"    {c['name']:>2}  {Fore.CYAN}{symbols}{Style.RESET_ALL}")
+        print(Style.DIM + "\n" + paragraph(tr("karyotype.source")) + Style.RESET_ALL)
+        name = input(tr("karyotype.choose")).strip().upper()
+        if name in ("", "0"):
+            return
+        if name not in found:
+            print(tr("common.invalid_option"))
+            continue
+        chromosome, group = found[name]
+        print_chromosome(chromosome, group)
+        gene = pick(chromosome["genes"], "karyotype.choose_gene")
+        if gene is not None:
+            show_gene_card(gene["id"])
+
+
 def database_menu():
     menu("app.database_title", {
         "C": ("menu.database.catalog", db_catalog),
@@ -1599,6 +1644,7 @@ def database_menu():
         "5": ("menu.database.disease", db_disease),
         "6": ("menu.database.pocket", db_pocket),
         "7": ("menu.database.list", db_list),
+        "8": ("menu.database.karyotype", db_karyotype),
     }, back_key="menu.back")
 
 

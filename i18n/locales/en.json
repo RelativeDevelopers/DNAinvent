@@ -50,7 +50,8 @@
       "search": "Search genes and diseases",
       "list": "Saved genes",
       "disease": "A disease and its treatments",
-      "pocket": "A drug inside its protein (PDB)"
+      "pocket": "A drug inside its protein (PDB)",
+      "karyotype": "Karyotype: chromosomes by group"
     },
     "anatomy": {
       "search": "Search for a body part",
@@ -1435,6 +1436,41 @@
         "POLYADENYLATION": "The end of the message",
         "CONTACT_MAPS": "The shape of the tangle"
       }
+    }
+  },
+  "karyotype": {
+    "title": "The human karyotype",
+    "intro": "Your 46 chromosomes come in 23 pairs. Here is one of each kind, 1 to 22 plus X and Y, in the seven groups (A-G) geneticists sort them into: by size and by where the waist, the centromere, sits.",
+    "hint": "Pick a chromosome to see its shape and the built-in genes it carries.",
+    "bands_note": "The stripes are the bands left by a laboratory stain (Giemsa).",
+    "group": "Group {group}",
+    "groups": {
+      "A": "The three largest, with the waist at or near the middle.",
+      "B": "Large, with one arm clearly shorter than the other.",
+      "C": "The biggest group: medium-sized, with the waist a little off-centre. X belongs here too.",
+      "D": "Medium-sized, with the waist almost at one end.",
+      "E": "On the small side, with the waist in the middle or a little off-centre.",
+      "F": "Small, with the waist in the middle.",
+      "G": "The smallest, with the waist almost at one end. Y belongs here too."
+    },
+    "chromosome": "Chromosome {name}",
+    "shapes": {
+      "metacentric": "Metacentric: both arms are almost the same length.",
+      "submetacentric": "Submetacentric: one arm is shorter than the other.",
+      "acrocentric": "Acrocentric: the waist is almost at one end and one arm is tiny."
+    },
+    "length": "{millions} million letters",
+    "genes": "Built-in genes on this chromosome",
+    "no_genes": "None of the built-in genes is on this chromosome, though it has others.",
+    "choose": "Chromosome (1-22, X or Y; empty = back): ",
+    "choose_gene": "Gene number to open its card (empty = back): ",
+    "source": "Bands: UCSC Genome Browser, GRCh38. Gene positions: NCBI Gene.",
+    "notes": {
+      "9": "Sometimes, in a blood cell, it swaps a piece with chromosome 22. That creates the Philadelphia chromosome, which joins the BCR and ABL1 genes. It happens during life: it is not inherited.",
+      "21": "The shortest of all. Having three copies instead of two is called trisomy 21, or Down syndrome.",
+      "22": "When it swaps a piece with chromosome 9 it ends up shorter: that is the Philadelphia chromosome, described in 1960. It carries the BCR and ABL1 genes joined together.",
+      "X": "Women usually have two and men one. So when a gene on X does not work, it often shows more in men: they have no other copy to make up for it.",
+      "Y": "It has very few genes. One of them, SRY, starts the development of the testes in the embryo."
     }
   },
   "anatomy": {

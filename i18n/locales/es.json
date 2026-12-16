@@ -50,7 +50,8 @@
       "search": "Buscar genes y enfermedades",
       "list": "Genes guardados",
       "disease": "Una enfermedad y sus tratamientos",
-      "pocket": "Un fármaco dentro de su proteína (PDB)"
+      "pocket": "Un fármaco dentro de su proteína (PDB)",
+      "karyotype": "Cariotipo: los cromosomas por grupos"
     },
     "anatomy": {
       "search": "Buscar una parte del cuerpo",
@@ -1435,6 +1436,41 @@
         "POLYADENYLATION": "El final del mensaje",
         "CONTACT_MAPS": "La forma del ovillo"
       }
+    }
+  },
+  "karyotype": {
+    "title": "El cariotipo humano",
+    "intro": "Tus 46 cromosomas van en 23 parejas. Aquí hay uno de cada tipo, del 1 al 22 más el X y el Y, en los siete grupos (A-G) con los que los ordenan los genetistas: por su tamaño y por dónde tienen la cintura, el centrómero.",
+    "hint": "Pulsa un cromosoma para ver su forma y los genes de serie que lleva.",
+    "bands_note": "Las rayas son las bandas que deja una tinción de laboratorio (Giemsa).",
+    "group": "Grupo {group}",
+    "groups": {
+      "A": "Los tres más grandes, con la cintura en el centro o cerca.",
+      "B": "Grandes, con un brazo claramente más corto que el otro.",
+      "C": "El grupo más numeroso: medianos, con la cintura algo descentrada. Aquí va también el X.",
+      "D": "Medianos, con la cintura casi en un extremo.",
+      "E": "Más bien pequeños, con la cintura en el centro o algo descentrada.",
+      "F": "Pequeños y con la cintura en el centro.",
+      "G": "Los más pequeños, con la cintura casi en un extremo. Aquí va también el Y."
+    },
+    "chromosome": "Cromosoma {name}",
+    "shapes": {
+      "metacentric": "Metacéntrico: los dos brazos miden casi lo mismo.",
+      "submetacentric": "Submetacéntrico: un brazo es más corto que el otro.",
+      "acrocentric": "Acrocéntrico: la cintura está casi en un extremo y un brazo es diminuto."
+    },
+    "length": "{millions} millones de letras",
+    "genes": "Genes de serie en este cromosoma",
+    "no_genes": "Ninguno de los genes de serie está en este cromosoma, aunque tiene otros.",
+    "choose": "Cromosoma (1-22, X o Y; vacío = volver): ",
+    "choose_gene": "Número del gen para abrir su ficha (vacío = volver): ",
+    "source": "Bandas: UCSC Genome Browser, GRCh38. Posición de los genes: NCBI Gene.",
+    "notes": {
+      "9": "A veces, en una célula de la sangre, intercambia un trozo con el 22. Así nace el cromosoma Filadelfia, que une los genes BCR y ABL1. Ocurre a lo largo de la vida: no se hereda.",
+      "21": "Es el más corto de todos. Cuando hay tres copias en lugar de dos, se habla de trisomía 21 o síndrome de Down.",
+      "22": "Cuando intercambia un trozo con el 9 queda más corto: es el cromosoma Filadelfia, descrito en 1960. Lleva unidos los genes BCR y ABL1.",
+      "X": "Lo habitual es que las mujeres tengan dos y los hombres uno. Por eso, si un gen del X no funciona, a menudo se nota más en los hombres: no tienen otra copia que lo compense.",
+      "Y": "Tiene muy pocos genes. Uno de ellos, SRY, pone en marcha el desarrollo de los testículos en el embrión."
     }
   },
   "anatomy": {

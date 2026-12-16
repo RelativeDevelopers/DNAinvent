@@ -50,7 +50,8 @@
       "search": "Cercar gens i malalties",
       "list": "Gens desats",
       "disease": "Una malaltia i els seus tractaments",
-      "pocket": "Un fàrmac dins de la seva proteïna (PDB)"
+      "pocket": "Un fàrmac dins de la seva proteïna (PDB)",
+      "karyotype": "Cariotip: els cromosomes per grups"
     },
     "anatomy": {
       "search": "Cercar una part del cos",
@@ -1435,6 +1436,41 @@
         "POLYADENYLATION": "El final del missatge",
         "CONTACT_MAPS": "La forma del cabdell"
       }
+    }
+  },
+  "karyotype": {
+    "title": "El cariotip humà",
+    "intro": "Els teus 46 cromosomes van en 23 parelles. Aquí n'hi ha un de cada tipus, de l'1 al 22 més l'X i l'Y, en els set grups (A-G) amb què els ordenen els genetistes: per la mida i per on tenen la cintura, el centròmer.",
+    "hint": "Prem un cromosoma per veure'n la forma i els gens de sèrie que porta.",
+    "bands_note": "Les ratlles són les bandes que deixa una tinció de laboratori (Giemsa).",
+    "group": "Grup {group}",
+    "groups": {
+      "A": "Els tres més grans, amb la cintura al centre o a prop.",
+      "B": "Grans, amb un braç clarament més curt que l'altre.",
+      "C": "El grup més nombrós: mitjans, amb la cintura una mica descentrada. Aquí hi va també l'X.",
+      "D": "Mitjans, amb la cintura gairebé en un extrem.",
+      "E": "Més aviat petits, amb la cintura al centre o una mica descentrada.",
+      "F": "Petits i amb la cintura al centre.",
+      "G": "Els més petits, amb la cintura gairebé en un extrem. Aquí hi va també l'Y."
+    },
+    "chromosome": "Cromosoma {name}",
+    "shapes": {
+      "metacentric": "Metacèntric: els dos braços fan gairebé el mateix.",
+      "submetacentric": "Submetacèntric: un braç és més curt que l'altre.",
+      "acrocentric": "Acrocèntric: la cintura és gairebé en un extrem i un braç és diminut."
+    },
+    "length": "{millions} milions de lletres",
+    "genes": "Gens de sèrie en aquest cromosoma",
+    "no_genes": "Cap dels gens de sèrie és en aquest cromosoma, tot i que en té d'altres.",
+    "choose": "Cromosoma (1-22, X o Y; buit = tornar): ",
+    "choose_gene": "Número del gen per obrir-ne la fitxa (buit = tornar): ",
+    "source": "Bandes: UCSC Genome Browser, GRCh38. Posició dels gens: NCBI Gene.",
+    "notes": {
+      "9": "De vegades, en una cèl·lula de la sang, intercanvia un tros amb el 22. Així neix el cromosoma Filadèlfia, que uneix els gens BCR i ABL1. Passa al llarg de la vida: no s'hereta.",
+      "21": "És el més curt de tots. Quan n'hi ha tres còpies en lloc de dues, es parla de trisomia 21 o síndrome de Down.",
+      "22": "Quan intercanvia un tros amb el 9 queda més curt: és el cromosoma Filadèlfia, descrit el 1960. Porta units els gens BCR i ABL1.",
+      "X": "El més habitual és que les dones en tinguin dos i els homes un. Per això, si un gen de l'X no funciona, sovint es nota més en els homes: no tenen cap altra còpia que el compensi.",
+      "Y": "Té molt pocs gens. Un d'ells, SRY, posa en marxa el desenvolupament dels testicles en l'embrió."
     }
   },
   "anatomy": {
