@@ -113,7 +113,8 @@
       "did_you_know": [
         "Its name stands for \"breakpoint cluster region\": the breaks in chromosome 22 that form the Philadelphia chromosome almost always fall within the same short stretch of this gene. The gene was named after that stretch, not after what its protein does.",
         "The BCR-ABL1 fusion is found in the vast majority of cases of chronic myeloid leukemia, but not only there: it also appears in some acute leukemias, for example in up to 30% of adults with B-cell acute lymphoblastic leukemia."
-      ]
+      ],
+      "diseases_note": "ClinVar lists no single BCR point mutation that causes disease on its own: the harm comes from the BCR-ABL1 fusion of the Philadelphia chromosome, a break between two chromosomes that variant databases do not record as a letter change."
     },
     "ABL1": {
       "name": "ABL1 tyrosine kinase (Abelson)",

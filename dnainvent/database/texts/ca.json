@@ -113,7 +113,8 @@
       "did_you_know": [
         "El seu nom ve de l'anglès «breakpoint cluster region», la regió on s'agrupen els trencaments: els trencaments del cromosoma 22 que formen el cromosoma Filadèlfia cauen gairebé sempre en un mateix tram curt d'aquest gen. El gen es va batejar per aquest tram, no pel que fa la seva proteïna.",
         "La fusió BCR-ABL1 és a la gran majoria dels casos de leucèmia mieloide crònica, però no només: també apareix en algunes leucèmies agudes, per exemple en fins a un 30 % dels adults amb leucèmia limfoblàstica aguda de cèl·lules B."
-      ]
+      ],
+      "diseases_note": "ClinVar no recull cap mutació puntual de BCR que causi una malaltia per si sola: el que fa emmalaltir és la fusió BCR-ABL1 del cromosoma Filadèlfia, una ruptura entre dos cromosomes que les bases de dades de variants no registren com un canvi de lletra."
     },
     "ABL1": {
       "name": "Tirosina cinasa ABL1 (Abelson)",

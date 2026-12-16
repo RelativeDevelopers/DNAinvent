@@ -113,7 +113,8 @@
       "did_you_know": [
         "Su nombre viene del inglés «breakpoint cluster region», la región donde se agrupan las roturas: las roturas del cromosoma 22 que forman el cromosoma Filadelfia caen casi siempre en un mismo tramo corto de este gen. El gen se bautizó por ese tramo, no por lo que hace su proteína.",
         "La fusión BCR-ABL1 está en la gran mayoría de los casos de leucemia mieloide crónica, pero no solo ahí: también aparece en algunas leucemias agudas, por ejemplo en hasta un 30 % de los adultos con leucemia linfoblástica aguda de células B."
-      ]
+      ],
+      "diseases_note": "ClinVar no recoge ninguna mutación puntual de BCR que cause una enfermedad por sí sola: lo que enferma es la fusión BCR-ABL1 del cromosoma Filadelfia, una rotura entre dos cromosomas que las bases de datos de variantes no registran como un cambio de letra."
     },
     "ABL1": {
       "name": "Tirosina cinasa ABL1 (Abelson)",

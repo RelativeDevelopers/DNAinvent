@@ -135,3 +135,11 @@ def test_texts_are_packaged():
     from pathlib import Path
     config = tomllib.loads((Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8"))
     assert "texts/*.json" in config["tool"]["setuptools"]["package-data"]["dnainvent.database"]
+
+
+def test_bcr_explains_why_it_has_no_diseases():
+    """BCR no tiene ninguna mutación puntual que cause enfermedad en ClinVar: la ficha lo explica
+    en vez de dejar «Enfermedades principales» en blanco (tarjeta #67)."""
+    for language in ("es", "ca", "en"):
+        nota = texts.gene("BCR", language)["diseases_note"]
+        assert "BCR-ABL1" in nota and "ClinVar" in nota

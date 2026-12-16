@@ -1208,7 +1208,8 @@ def show_gene_card(gene_id: int):
         print(paragraph(own["special"]))
     print("\n  " + Style.BRIGHT + tr("cards.main_diseases") + Style.RESET_ALL)
     if not card["diseases"]:
-        print("   " + tr("cards.no_diseases"))
+        nota = (own or {}).get("diseases_note")
+        print(paragraph(nota) if nota else "   " + tr("cards.no_diseases"))
     for number, d in enumerate(card["diseases"], start=1):
         extra = [inheritance_text(d["inheritance"])] if d["inheritance"] else []
         if prevalence_text(d["prevalence"]):
