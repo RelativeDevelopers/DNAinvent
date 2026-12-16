@@ -389,6 +389,7 @@ prepara las fichas y `texts/` tiene los nombres escritos a mano); el visor, en `
 
 - **Datos de proteínas:** AlphaFold DB, licencia CC-BY 4.0 (Jumper et al. 2021, *Nature*; Varadi et al. 2024, *NAR*).
 - **Datos de genes:** NCBI Gene, RefSeq y ClinVar (dominio público). Los nombres de las enfermedades vienen de ClinVar, en inglés; los de los genes de serie están traducidos a mano.
+- **Bandas de los cromosomas (cariotipo):** UCSC Genome Browser, tabla `cytoBandIdeo` de GRCh38/hg38.
 - **Herencia, frecuencia y edad de inicio de las enfermedades:** Orphanet / Orphadata, licencia CC BY 4.0.
 - **Textos de los genes de serie** («¿Sabías que…?», «por qué funciona»): propios, escritos a partir de las fuentes que se citan en cada ficha.
 - **Fármacos:** ChEMBL, licencia CC BY-SA 3.0 (Zdrazil et al. 2024, *NAR*). **Proteínas de cada gen:** UniProt, CC BY 4.0. **Estructuras con fármacos:** RCSB PDB (dominio público).
