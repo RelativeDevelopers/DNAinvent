@@ -43,11 +43,12 @@ class OrbitCamera:
     def fit_distance(self, radius: float) -> float:
         return max(radius, 5.0) / math.sin(self.FOV / 2) * 1.05
 
-    def frame(self, lo, hi):
-        """Que la caja lo-hi quepa en la pantalla, mirando a su centro."""
+    def frame(self, lo, hi, at_least: float = 0.0):
+        """Que la caja lo-hi quepa en la pantalla, mirando a su centro. at_least: radio mínimo (mm)
+        que se encuadra, para que de algo pequeño se vea también lo que tiene alrededor."""
         lo, hi = np.asarray(lo, np.float32), np.asarray(hi, np.float32)
         self.target = (lo + hi) / 2
-        self.distance = self.fit_distance(float(np.linalg.norm(hi - lo)) / 2)
+        self.distance = self.fit_distance(max(float(np.linalg.norm(hi - lo)) / 2, at_least))
 
     @property
     def eye(self) -> np.ndarray:

@@ -1,11 +1,23 @@
 """Lo que el visor enseña de la pieza elegida (un resumen de la ficha de la consola)."""
 
+from dnainvent.anatomy.cell_families import place_name
+
 CELLS_SHOWN = 5
 GENES_SHOWN = 10
 
 
 def shown_name(item: dict) -> str:
     return item.get("label") or item["name"]
+
+
+def family_info(family: dict, found: dict, tr) -> dict:
+    """Lo mismo para una familia de células («Ver en el cuerpo», #68)."""
+    lines = [(family["what"], "normal"),
+             (tr("anatomy.families.places", places=", ".join(place_name(p, tr) for p in found["places"])), "gold")]
+    if found["marrow"]:
+        lines.append((tr("anatomy.families.marrow"), "dim"))
+    lines.append((tr("anatomy.families.disclaimer"), "dim"))
+    return {"title": family["name"], "subtitle": tr("anatomy.families.title"), "lines": lines}
 
 
 def selection_info(card: dict | None, tr) -> dict | None:

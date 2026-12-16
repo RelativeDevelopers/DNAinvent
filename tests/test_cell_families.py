@@ -79,10 +79,36 @@ def test_the_tool_follows_the_ontology_tree(tmp_path):
 def test_console(language, title, monkeypatch, capsys):
     from i18n import Translator
     from ui import console
-    answers = iter(["1", ""])
+    answers = iter(["1", "1", "0", ""])                    # la ficha, «Ver en el cuerpo», volver y salir
+    opened = []
+    monkeypatch.setattr(console, "view_cell_family", lambda key, body: opened.append((key, body)))
     monkeypatch.setattr(console, "tr", Translator(language))
     monkeypatch.setattr("builtins.input", lambda prompt="": next(answers))
     console.anatomy_families(["bone", "blood"])            # desde un hueso: solo sus familias
     out = capsys.readouterr().out
     assert title in out and "Osteoclast" in out and "Cell Ontology" in out
     assert cf.family("fat", language)["name"] not in out
+    assert opened == [("bone", "bodyparts3d")] and console.tr("anatomy.families.view") in out
+
+
+def test_places_are_named():
+    """«Ver en el cuerpo»: todas las familias tienen sitios, en cuerpos que existen y con nombre."""
+    from dnainvent import anatomy
+    from dnainvent.anatomy import names
+    from dnainvent.anatomy.systems import SYSTEM_KEYS
+    assert cf.place_name({"fma": None, "system": "muscular"}, lambda key: key) == "anatomy.systems.muscular"
+    assert set(cf.PLACES) == set(cf.FAMILIES)
+    for key, bodies in cf.PLACES.items():
+        assert bodies and set(bodies) <= set(anatomy.BODIES) and cf.family(key, "es")["bodies"] == list(bodies)
+        for ident in {i for ids in bodies.values() for i in ids}:
+            if ident.startswith("system:"):                    # una capa entera
+                assert ident.partition(":")[2] in SYSTEM_KEYS
+                continue
+            assert names.concept(ident, "es") and names.concept(ident, "ca"), ident
+
+
+def test_viewer_command():
+    from ui import launcher
+    command = launcher.body_viewer_command("ca", body="bodyparts3d", family="blood")
+    assert command[-4:] == ["--body", "bodyparts3d", "--family", "blood"]     # aunque el elegido sea otro cuerpo
+    assert "--family" not in launcher.body_viewer_command("ca", "FMA7088")

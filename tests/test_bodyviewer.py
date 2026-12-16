@@ -74,6 +74,20 @@ def test_selection_info(built):
     assert selection_info(None, Translator("es")) is None
 
 
+def test_family_places(built):
+    """«Ver en el cuerpo» (#68): los sitios de una familia, sus piezas y lo que enseña el visor."""
+    from bodyviewer.info import family_info
+    from dnainvent.anatomy import cell_families
+    from i18n import Translator
+    conn, scene = built
+    found = cell_families.places(conn, "muscle", "bodyparts3d", "es")     # en el de juguete, solo el corazón
+    assert [p["label"] for p in found["places"]] == ["Corazón"] and not found["marrow"]
+    assert found["piece_ids"] and set(found["piece_ids"]) <= set(scene.by_id)
+    info = family_info(cell_families.family("muscle", "es"), found, Translator("es"))
+    assert info["title"] == "Células musculares" and any("Corazón" in text for text, _ in info["lines"])
+    assert cell_families.places(conn, "fat", "bodyparts3d", "es") is None
+
+
 def gl_context():
     moderngl = pytest.importorskip("moderngl")
     try:
@@ -102,3 +116,10 @@ def test_render_and_pick(built):
     r.update_state()
     assert r.state[femur, 3] == SELECTED and (r.state[:, 3] == HIDDEN).sum() == 3
     assert r.pick(cam, w, h, w // 2, h // 2) == femur
+    # iluminar una pieza del corazón: se ve con el esqueleto, sin el resto de su capa
+    r.select([])
+    layers, one, other = set(r.visible_systems), scene.by_id["FJ1"], scene.by_id["FJ4"]
+    r.light_up([one])
+    assert [r.state[n, 3] for n in (one, other)] == [SELECTED, HIDDEN] and r.state[femur, 3] not in (HIDDEN, SELECTED)
+    r.light_off()
+    assert r.visible_systems == layers and not r.selected                # las capas, como estaban

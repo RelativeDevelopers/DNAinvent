@@ -1733,6 +1733,24 @@ def anatomy_families(keys: list[str] | None = None):
         if chosen is None:
             return
         print_cell_family(chosen)
+        bodies = chosen["bodies"]               # las sexuales, en dos: ovarios y testículos
+        options = [(str(n), tr("anatomy.families.view") + (f" ({body_name(b)})" if len(bodies) > 1 else ""))
+                   for n, b in enumerate(bodies, start=1)]
+        while (choice := card_choice(options)) != "0":
+            view_cell_family(chosen["key"], bodies[int(choice) - 1])
+
+
+def view_cell_family(key: str, body: str):
+    """«Ver en el cuerpo»: abre el visor 3D con los sitios principales de la familia iluminados."""
+    conn = anatomy_conn(body)
+    if conn is None:
+        return
+    found = cell_families.places(conn, key, body, tr.language)
+    names = ", ".join(cell_families.place_name(p, tr) for p in found["places"])
+    print(paragraph(tr("anatomy.families.places", places=names)))
+    if found["marrow"]:
+        print(Style.DIM + paragraph(tr("anatomy.families.marrow")) + Style.RESET_ALL)
+    open_body_3d(family=key, body=body)
 
 
 def print_cell_family(family: dict):
@@ -1802,14 +1820,15 @@ def anatomy_systems():
             show_body_card(item["fma"])
 
 
-def open_body_3d(select: str | None = None):
+def open_body_3d(select: str | None = None, family: str | None = None, body: str | None = None):
+    body = body or current_body()
     missing = launcher.missing_body_dependencies()
     if missing:
         error(tr("anatomy.viewer_missing", packages=missing))
         return
-    if anatomy_conn() is None:
+    if anatomy_conn(body) is None:
         return
-    launcher.open_body_viewer(tr.language, select, current_body())
+    launcher.open_body_viewer(tr.language, select, body, family)
     print(tr("anatomy.viewer_opening"))
 
 

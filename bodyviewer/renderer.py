@@ -88,6 +88,8 @@ class Renderer:
         self.visible_systems = set(scene.systems) - {"skin"}
         self.selected: set[int] = set()
         self.isolate = False
+        self.lit = False                     # lo elegido se ve aunque su capa esté apagada (light_up)
+        self.before = None                   # las capas que había antes de light_up
         self.plain = False
         self.light = False                   # fondo claro (tecla B)
         self._pick_fbo, self._pick_size = None, None
@@ -101,6 +103,8 @@ class Renderer:
         if self.isolate and self.selected:
             visible = np.zeros(len(visible), bool)
             visible[list(self.selected)] = True
+        elif self.lit and self.selected:
+            visible[list(self.selected)] = True
         self.state[:, 3] = np.where(visible, VISIBLE, HIDDEN)
         if self.selected:
             chosen = np.zeros(len(visible), bool)
@@ -110,7 +114,22 @@ class Renderer:
         systems = np.array([p["system"] for p in self.scene.pieces])
         self.drawn = set(systems[self.state[:, 3] != HIDDEN])
 
+    def light_up(self, numbers, context=("skeletal",)):
+        """Ilumina piezas de varias capas sobre el esqueleto, sin encender esas capas enteras."""
+        self.before = self.visible_systems if self.before is None else self.before
+        self.visible_systems = set(context)
+        self.select(numbers)
+        self.lit = True
+        self.update_state()
+
+    def light_off(self):
+        """Quita lo elegido y, si se había iluminado algo, deja las capas como estaban."""
+        if self.before is not None:
+            self.visible_systems, self.before = self.before, None
+        self.select([])
+
     def select(self, numbers):
+        self.lit = False
         self.selected = set(numbers)
         if not self.selected:
             self.isolate = False

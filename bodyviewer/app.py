@@ -14,20 +14,21 @@ from pyglet.window import key, mouse
 
 from atomicworld import controls
 from dnainvent import anatomy
-from dnainvent.anatomy import cards
+from dnainvent.anatomy import cards, cell_families
 from ui import settings
 
 from .camera import OrbitCamera
 from .hud import ALL, HUD
-from .info import selection_info
+from .info import family_info, selection_info
 from .renderer import Renderer
 
 CLICK_PIXELS = 4             # si el ratón se mueve menos que esto, es un clic (no un giro)
+FAMILY_RADIUS = 260          # mm: al iluminar algo pequeño (ovarios, páncreas), que se vea dónde está
 
 
 class App(pyglet.window.Window):
     def __init__(self, scene, conn, tr, series=frozenset(), select: str | None = None,
-                 body: str = "bodyparts3d"):
+                 body: str = "bodyparts3d", family: str | None = None):
         self.tr, self.scene, self.conn, self.series, self.body = tr, scene, conn, series, body
         title = tr("anatomy.viewer.title") + ("" if body == "bodyparts3d" else f" · {tr(f'anatomy.bodies.{body}.name')}")
         config = pyglet.gl.Config(double_buffer=True, major_version=3, minor_version=3,
@@ -44,6 +45,7 @@ class App(pyglet.window.Window):
         self.camera = OrbitCamera(scene.radius)
         self.hud = HUD(self.ctx, tr, footer="anatomy.viewer.footer" if body == "bodyparts3d" else "anatomy.viewer.footer_hra")
         self.concept = None                  # FMA de lo elegido
+        self.family = None                   # la familia de células iluminada (#68)
         self.card = None                     # su ficha (para Retroceso: de qué forma parte)
         self.info = None
         self.show_info = True                # L: la ficha, visible u oculta
@@ -59,13 +61,27 @@ class App(pyglet.window.Window):
         if select:                           # desde la consola: se ve sola; con X, en su sitio
             self.renderer.isolate = True
             self.choose(select, frame=True)
+        elif family:
+            self.choose_family(family)
         pyglet.clock.schedule_interval(self.tick, 1 / 30)
 
     # ---------------------------------------------------------------- elegir
+    def choose_family(self, key: str):
+        """Los sitios principales de una familia de células, iluminados sobre el esqueleto."""
+        found = cell_families.places(self.conn, key, self.body, self.tr.language)
+        numbers = [self.scene.by_id[i] for i in (found or {}).get("piece_ids", []) if i in self.scene.by_id]
+        if not numbers:
+            return
+        self.family, self.concept, self.card = key, None, None
+        self.renderer.light_up(numbers, found["context"])
+        self.camera.frame(*self.scene.bounds(numbers), at_least=FAMILY_RADIUS)
+        self.info = family_info(cell_families.family(key, self.tr.language), found, self.tr)
+        self.dirty = True
+
     def choose(self, fma: str | None, frame: bool = False, piece: str | None = None):
-        self.concept = fma
+        self.concept, self.family = fma, None
         if fma is None:
-            self.renderer.select([])
+            self.renderer.light_off()
             self.info = self.card = None
         else:
             ids = cards.concept_pieces(self.conn, fma) or ([piece] if piece else [])
@@ -234,7 +250,7 @@ class App(pyglet.window.Window):
         elif action == "fullscreen":
             self.set_fullscreen(not self.fullscreen)
         elif action == "escape":
-            if self.concept:
+            if self.concept or self.family:
                 self.choose(None)
             else:
                 self.close()

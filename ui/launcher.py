@@ -49,11 +49,14 @@ def missing_body_dependencies() -> str:
     return ", ".join(p for p in BODY_PACKAGES if importlib.util.find_spec(p) is None)
 
 
-def body_viewer_command(language: str, select: str | None = None, body: str | None = None) -> list[str]:
+def body_viewer_command(language: str, select: str | None = None, body: str | None = None,
+                        family: str | None = None) -> list[str]:
     command = [sys.executable, "-m", "bodyviewer", "--lang", language]
-    command += ["--body", body] if body and body != "bodyparts3d" else []
+    command += ["--body", body] if body and (family or body != "bodyparts3d") else []
+    command += ["--family", family] if family else []
     return command + (["--select", select] if select else [])
 
 
-def open_body_viewer(language: str, select: str | None = None, body: str | None = None) -> subprocess.Popen:
-    return subprocess.Popen(body_viewer_command(language, select, body), cwd=PROJECT_ROOT)
+def open_body_viewer(language: str, select: str | None = None, body: str | None = None,
+                     family: str | None = None) -> subprocess.Popen:
+    return subprocess.Popen(body_viewer_command(language, select, body, family), cwd=PROJECT_ROOT)
