@@ -51,7 +51,8 @@
       "list": "Genes guardados",
       "disease": "Una enfermedad y sus tratamientos",
       "pocket": "Un fármaco dentro de su proteína (PDB)",
-      "karyotype": "Cariotipo: los cromosomas por grupos"
+      "karyotype": "Cariotipo: los cromosomas por grupos",
+      "cancer_cells": "Cómo una célula se vuelve cancerosa"
     },
     "anatomy": {
       "search": "Buscar una parte del cuerpo",
@@ -1240,7 +1241,8 @@
       "drugs": "Ver fármacos",
       "technical": "Ver detalles técnicos",
       "structure": "Ver el fármaco dentro de su proteína ({pdb})",
-      "drug": "Ver un fármaco"
+      "drug": "Ver un fármaco",
+      "cancer_cells": "Qué tiene que ver este gen con las células cancerosas"
     },
     "choose_disease": "Elige una enfermedad (número; Intro para volver): ",
     "choose_drug": "Elige un fármaco (número; Intro para volver): ",
@@ -1474,8 +1476,54 @@
       "Y": "Tiene muy pocos genes. Uno de ellos, SRY, pone en marcha el desarrollo de los testículos en el embrión."
     }
   },
+  "cancer_cells": {
+    "title": "Cómo una célula se vuelve cancerosa",
+    "intro": "Una célula cancerosa no es un tipo más de célula del cuerpo. Es una célula que era normal (de la piel, de la sangre, del pulmón…) y que ha acumulado cambios en su ADN que la hacen dividirse sin control. Por eso se entiende mejor desde los genes.",
+    "sections": {
+      "different": {
+        "title": "En qué se diferencia",
+        "text": "Una célula sana se divide cuando recibe la orden y se detiene cuando toca. Una cancerosa no hace caso de las señales de parar, ni de las que le mandan autodestruirse (la apoptosis), que es lo que suele hacer una célula con daños graves."
+      },
+      "genes": {
+        "title": "El acelerador, el freno y el taller",
+        "text": "Los cambios que más empujan hacia el cáncer suelen caer en tres clases de genes."
+      },
+      "causes": {
+        "title": "De dónde salen los cambios",
+        "text": "Unos son errores al copiar el ADN cuando la célula se divide. Otros son daños que vienen de fuera, como los del humo del tabaco o los rayos ultravioleta del sol. Algunos virus, como ciertos tipos del papiloma humano, también pueden causar cáncer. Y otros cambios se heredan."
+      },
+      "steps": {
+        "title": "Casi nunca basta con uno",
+        "text": "Los científicos creen que hace falta más de un cambio para que una célula sana se vuelva cancerosa, y suelen acumularse despacio, a lo largo de los años. El cuerpo elimina normalmente las células con el ADN dañado, pero con la edad lo hace peor."
+      },
+      "inherited": {
+        "title": "¿Se hereda?",
+        "text": "El cáncer en sí no se hereda. Lo que puede pasar de padres a hijos es un cambio en un gen que aumenta el riesgo: podría estar detrás de hasta un 10 % de los cánceres. Los cambios que aparecen en las células de un tumor o de una leucemia, como el cromosoma Filadelfia, no pasan a los hijos."
+      },
+      "tumors": {
+        "title": "No todos los tumores son cáncer",
+        "text": "Un tumor benigno no invade los tejidos de al lado. Uno canceroso sí puede hacerlo, y a veces sus células viajan a otras partes del cuerpo: es la metástasis. Además, los cánceres de la sangre, como las leucemias, no suelen formar un tumor sólido."
+      }
+    },
+    "roles": {
+      "accelerator": {
+        "title": "El acelerador: protooncogenes",
+        "text": "Ayudan a la célula a crecer y dividirse cuando toca. Si se quedan siempre encendidos, es como un acelerador atascado. Es lo que pasa cuando un trozo de ABL1 se une a BCR en el cromosoma Filadelfia."
+      },
+      "brake": {
+        "title": "El freno: supresores de tumores",
+        "text": "Frenan la división de la célula. TP53 fabrica p53, que la detiene cuando su ADN se daña y, si el daño es demasiado, la lleva a autodestruirse. Sin ese freno, la célula dañada puede seguir dividiéndose."
+      },
+      "repair": {
+        "title": "El taller: reparación del ADN",
+        "text": "Arreglan el ADN dañado. Si fallan, los errores se acumulan también en otros genes. BRCA1 y BRCA2 son de este grupo, y también se los considera supresores de tumores."
+      }
+    },
+    "genes": "Genes de serie",
+    "source": "Texto propio, a partir del Instituto Nacional del Cáncer de Estados Unidos (NCI)."
+  },
   "anatomy": {
-    "missing": "«Cuerpo humano» todavía no está preparado en este ordenador ({path}). Se prepara una vez con tools/build_anatomy (ver el README).",
+    "missing":"«Cuerpo humano» todavía no está preparado en este ordenador ({path}). Se prepara una vez con tools/build_anatomy (ver el README).",
     "old": "«Cuerpo humano» se preparó con una versión anterior. Vuelve a ejecutar tools/build_anatomy.",
     "ask_search": "Parte del cuerpo (p. ej. corazón, fémur, bíceps; también en inglés): ",
     "no_results": "No hay ninguna parte del cuerpo que se llame «{text}». Prueba con otra palabra (también en inglés).",
@@ -1605,6 +1653,7 @@
       "title": "Tipos de células",
       "intro": "Once familias de células del cuerpo humano: qué son, qué hacen y dónde están.",
       "what_is": "¿Qué es?",
+      "cancer_cells": "¿Y las células cancerosas? Cómo una célula se vuelve cancerosa",
       "does": "Qué hacen",
       "where": "Dónde están",
       "types": "Sus tipos",

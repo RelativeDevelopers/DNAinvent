@@ -10,7 +10,7 @@ import textwrap
 
 from colorama import Fore, Style, init
 
-from dnainvent import DNAinventError, alignment, anatomy, bits, crispr, karyotype, sequences, tools
+from dnainvent import DNAinventError, alignment, anatomy, bits, cancer_cells, crispr, karyotype, sequences, tools
 from dnainvent.anatomy import cards as body_cards
 from dnainvent.anatomy import cell_families
 from dnainvent.anatomy.systems import SYSTEMS
@@ -1225,12 +1225,16 @@ def show_gene_card(gene_id: int):
     print_text_sources("genes", card["symbol"])
     print_links(cards.gene_links(card))
 
+    options = [("1", tr("cards.menu.variants")), ("2", tr("cards.menu.diseases")), ("3", tr("cards.menu.drugs"))]
+    if cancer_cells.role_of(card["symbol"]):
+        options.append(("4", tr("cards.menu.cancer_cells")))
     while True:
-        choice = card_choice([("1", tr("cards.menu.variants")), ("2", tr("cards.menu.diseases")),
-                              ("3", tr("cards.menu.drugs"))])
+        choice = card_choice(options)
         if choice == "0":
             return
-        if choice == "1":
+        if choice == "4":
+            print_cancer_cells()
+        elif choice == "1":
             variant = choose_variant({"id": card["id"]}, conn, featured=True)
             if variant is not None:
                 show_variant_card(variant["id"])
@@ -1635,6 +1639,39 @@ def db_karyotype():
             show_gene_card(gene["id"])
 
 
+def print_cancer_cells():
+    """«Cómo una célula se vuelve cancerosa» (#68), con sus fuentes y el aviso de siempre."""
+    print("\n  " + Style.BRIGHT + tr("cancer_cells.title") + Style.RESET_ALL)
+    print(paragraph(tr("cancer_cells.intro")))
+    for section in cancer_cells.SECTIONS:
+        print("\n  " + Style.BRIGHT + tr(f"cancer_cells.sections.{section}.title") + Style.RESET_ALL)
+        print(paragraph(tr(f"cancer_cells.sections.{section}.text")))
+        if section == "genes":
+            for role, symbols in cancer_cells.ROLES.items():
+                print("\n   " + tr(f"cancer_cells.roles.{role}.title")
+                      + f" · {Fore.CYAN}{', '.join(symbols)}{Style.RESET_ALL}")
+                print(paragraph(tr(f"cancer_cells.roles.{role}.text"), indent="   "))
+    print(Style.DIM + "\n" + paragraph(tr("database.disclaimer")) + "\n" + paragraph(tr("cancer_cells.source"))
+          + "\n" + "\n".join(f"   {url}" for url in cancer_cells.SOURCES) + Style.RESET_ALL)
+
+
+def db_cancer_cells():
+    """El texto y, desde él, las fichas de los genes que salen de ejemplo."""
+    conn = catalog()                              # sin catálogo también se lee, pero sin fichas
+    series = {g["symbol"]: g for g in queries.genes(conn)} if conn is not None else {}
+    genes = [series[s] for symbols in cancer_cells.ROLES.values() for s in symbols if s in series]
+    while True:
+        print_cancer_cells()
+        if genes:
+            print("\n  " + tr("cancer_cells.genes") + ":")
+        for number, gene in enumerate(genes, start=1):
+            print(f"   {number}] {Fore.CYAN}{gene['symbol']:<6}{Style.RESET_ALL} {gene_label(gene['symbol'], gene['name'])}")
+        gene = pick(genes, "karyotype.choose_gene")
+        if gene is None:
+            return
+        show_gene_card(gene["id"])
+
+
 def database_menu():
     menu("app.database_title", {
         "C": ("menu.database.catalog", db_catalog),
@@ -1646,6 +1683,7 @@ def database_menu():
         "6": ("menu.database.pocket", db_pocket),
         "7": ("menu.database.list", db_list),
         "8": ("menu.database.karyotype", db_karyotype),
+        "9": ("menu.database.cancer_cells", db_cancer_cells),
     }, back_key="menu.back")
 
 

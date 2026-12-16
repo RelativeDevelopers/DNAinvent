@@ -51,7 +51,8 @@
       "list": "Saved genes",
       "disease": "A disease and its treatments",
       "pocket": "A drug inside its protein (PDB)",
-      "karyotype": "Karyotype: chromosomes by group"
+      "karyotype": "Karyotype: chromosomes by group",
+      "cancer_cells": "How a cell becomes cancerous"
     },
     "anatomy": {
       "search": "Search for a body part",
@@ -1240,7 +1241,8 @@
       "drugs": "See drugs",
       "technical": "See technical details",
       "structure": "See the drug inside its protein ({pdb})",
-      "drug": "See a drug"
+      "drug": "See a drug",
+      "cancer_cells": "What this gene has to do with cancer cells"
     },
     "choose_disease": "Choose a disease (number; Enter to go back): ",
     "choose_drug": "Choose a drug (number; Enter to go back): ",
@@ -1474,8 +1476,54 @@
       "Y": "It has very few genes. One of them, SRY, starts the development of the testes in the embryo."
     }
   },
+  "cancer_cells": {
+    "title": "How a cell becomes cancerous",
+    "intro": "A cancer cell is not one more type of body cell. It is a cell that used to be normal (from the skin, the blood, the lung…) and has built up changes in its DNA that make it divide out of control. That is why it is easier to understand through genes.",
+    "sections": {
+      "different": {
+        "title": "What makes it different",
+        "text": "A healthy cell divides when it is told to and stops when it should. A cancer cell ignores the signals to stop, and also the ones telling it to destroy itself (apoptosis), which is what a badly damaged cell usually does."
+      },
+      "genes": {
+        "title": "The accelerator, the brake and the repair shop",
+        "text": "The changes that push hardest towards cancer tend to fall in three classes of genes."
+      },
+      "causes": {
+        "title": "Where the changes come from",
+        "text": "Some are mistakes made when DNA is copied as the cell divides. Others are damage from outside, such as from tobacco smoke or the sun's ultraviolet rays. Some viruses, such as certain types of human papillomavirus, can also cause cancer. And other changes are inherited."
+      },
+      "steps": {
+        "title": "One is hardly ever enough",
+        "text": "Scientists think it takes more than one change for a healthy cell to become cancerous, and they tend to build up slowly, over the years. The body normally removes cells with damaged DNA, but it gets worse at it with age."
+      },
+      "inherited": {
+        "title": "Is it inherited?",
+        "text": "Cancer itself is not inherited. What parents can pass on is a change in a gene that raises the risk: it may be behind up to 10% of cancers. The changes that appear in the cells of a tumor or a leukemia, such as the Philadelphia chromosome, are not passed on to children."
+      },
+      "tumors": {
+        "title": "Not every tumor is cancer",
+        "text": "A benign tumor does not invade the tissue next to it. A cancerous one can, and sometimes its cells travel to other parts of the body: that is metastasis. Also, blood cancers such as leukemias do not usually form a solid tumor."
+      }
+    },
+    "roles": {
+      "accelerator": {
+        "title": "The accelerator: proto-oncogenes",
+        "text": "They help the cell grow and divide when it should. If they stay switched on, it is like a stuck accelerator. That is what happens when a piece of ABL1 joins BCR in the Philadelphia chromosome."
+      },
+      "brake": {
+        "title": "The brake: tumor suppressors",
+        "text": "They slow down cell division. TP53 makes p53, which stops the cell when its DNA is damaged and, if there is too much damage, leads it to destroy itself. Without that brake, the damaged cell can keep dividing."
+      },
+      "repair": {
+        "title": "The repair shop: DNA repair",
+        "text": "They fix damaged DNA. If they fail, mistakes build up in other genes too. BRCA1 and BRCA2 belong to this group, and they are also considered tumor suppressors."
+      }
+    },
+    "genes": "Built-in genes",
+    "source": "Our own text, based on the US National Cancer Institute (NCI)."
+  },
   "anatomy": {
-    "missing": "\"Human body\" is not set up on this computer yet ({path}). Set it up once with tools/build_anatomy (see the README).",
+    "missing":"\"Human body\" is not set up on this computer yet ({path}). Set it up once with tools/build_anatomy (see the README).",
     "old": "\"Human body\" was set up with an older version. Run tools/build_anatomy again.",
     "ask_search": "Body part (e.g. heart, femur, biceps): ",
     "no_results": "No body part is called \"{text}\". Try another word.",
@@ -1605,6 +1653,7 @@
       "title": "Cell types",
       "intro": "Eleven families of cells in the human body: what they are, what they do and where they are.",
       "what_is": "What is it?",
+      "cancer_cells": "What about cancer cells? How a cell becomes cancerous",
       "does": "What they do",
       "where": "Where they are",
       "types": "Their types",

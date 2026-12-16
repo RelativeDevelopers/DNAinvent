@@ -51,7 +51,8 @@
       "list": "Gens desats",
       "disease": "Una malaltia i els seus tractaments",
       "pocket": "Un fàrmac dins de la seva proteïna (PDB)",
-      "karyotype": "Cariotip: els cromosomes per grups"
+      "karyotype": "Cariotip: els cromosomes per grups",
+      "cancer_cells": "Com una cèl·lula es torna cancerosa"
     },
     "anatomy": {
       "search": "Cercar una part del cos",
@@ -1240,7 +1241,8 @@
       "drugs": "Veure fàrmacs",
       "technical": "Veure detalls tècnics",
       "structure": "Veure el fàrmac dins la seva proteïna ({pdb})",
-      "drug": "Veure un fàrmac"
+      "drug": "Veure un fàrmac",
+      "cancer_cells": "Què té a veure aquest gen amb les cèl·lules canceroses"
     },
     "choose_disease": "Tria una malaltia (número; Intro per tornar): ",
     "choose_drug": "Tria un fàrmac (número; Intro per tornar): ",
@@ -1474,8 +1476,54 @@
       "Y": "Té molt pocs gens. Un d'ells, SRY, posa en marxa el desenvolupament dels testicles en l'embrió."
     }
   },
+  "cancer_cells": {
+    "title": "Com una cèl·lula es torna cancerosa",
+    "intro": "Una cèl·lula cancerosa no és un tipus més de cèl·lula del cos. És una cèl·lula que era normal (de la pell, de la sang, del pulmó…) i que ha acumulat canvis en el seu ADN que la fan dividir-se sense control. Per això s'entén millor des dels gens.",
+    "sections": {
+      "different": {
+        "title": "En què es diferencia",
+        "text": "Una cèl·lula sana es divideix quan rep l'ordre i s'atura quan toca. Una de cancerosa no fa cas dels senyals d'aturar-se, ni dels que li manen autodestruir-se (l'apoptosi), que és el que sol fer una cèl·lula amb danys greus."
+      },
+      "genes": {
+        "title": "L'accelerador, el fre i el taller",
+        "text": "Els canvis que més empenyen cap al càncer solen caure en tres classes de gens."
+      },
+      "causes": {
+        "title": "D'on surten els canvis",
+        "text": "Uns són errors en copiar l'ADN quan la cèl·lula es divideix. Altres són danys que vénen de fora, com els del fum del tabac o els raigs ultraviolats del sol. Alguns virus, com certs tipus del papil·loma humà, també poden causar càncer. I altres canvis s'hereten."
+      },
+      "steps": {
+        "title": "Gairebé mai no n'hi ha prou amb un",
+        "text": "Els científics creuen que cal més d'un canvi perquè una cèl·lula sana es torni cancerosa, i solen acumular-se a poc a poc, al llarg dels anys. El cos elimina normalment les cèl·lules amb l'ADN danyat, però amb l'edat ho fa pitjor."
+      },
+      "inherited": {
+        "title": "S'hereta?",
+        "text": "El càncer en si no s'hereta. El que pot passar de pares a fills és un canvi en un gen que augmenta el risc: podria ser al darrere de fins a un 10 % dels càncers. Els canvis que apareixen en les cèl·lules d'un tumor o d'una leucèmia, com el cromosoma Filadèlfia, no passen als fills."
+      },
+      "tumors": {
+        "title": "No tots els tumors són càncer",
+        "text": "Un tumor benigne no envaeix els teixits del costat. Un de cancerós sí que ho pot fer, i de vegades les seves cèl·lules viatgen a altres parts del cos: és la metàstasi. A més, els càncers de la sang, com les leucèmies, no solen formar un tumor sòlid."
+      }
+    },
+    "roles": {
+      "accelerator": {
+        "title": "L'accelerador: protooncogens",
+        "text": "Ajuden la cèl·lula a créixer i dividir-se quan toca. Si es queden sempre encesos, és com un accelerador encallat. És el que passa quan un tros d'ABL1 s'uneix a BCR en el cromosoma Filadèlfia."
+      },
+      "brake": {
+        "title": "El fre: supressors de tumors",
+        "text": "Frenen la divisió de la cèl·lula. TP53 fabrica p53, que l'atura quan el seu ADN es danya i, si el dany és massa gran, la porta a autodestruir-se. Sense aquest fre, la cèl·lula danyada pot continuar dividint-se."
+      },
+      "repair": {
+        "title": "El taller: reparació de l'ADN",
+        "text": "Arreglen l'ADN danyat. Si fallen, els errors s'acumulen també en altres gens. BRCA1 i BRCA2 són d'aquest grup, i també se'ls considera supressors de tumors."
+      }
+    },
+    "genes": "Gens de sèrie",
+    "source": "Text propi, a partir de l'Institut Nacional del Càncer dels Estats Units (NCI)."
+  },
   "anatomy": {
-    "missing": "«Cos humà» encara no està preparat en aquest ordinador ({path}). Es prepara una vegada amb tools/build_anatomy (vegeu el README).",
+    "missing":"«Cos humà» encara no està preparat en aquest ordinador ({path}). Es prepara una vegada amb tools/build_anatomy (vegeu el README).",
     "old": "«Cos humà» es va preparar amb una versió anterior. Torna a executar tools/build_anatomy.",
     "ask_search": "Part del cos (p. ex. cor, fèmur, bíceps; també en anglès): ",
     "no_results": "No hi ha cap part del cos que es digui «{text}». Prova amb una altra paraula (també en anglès).",
@@ -1605,6 +1653,7 @@
       "title": "Tipus de cèl·lules",
       "intro": "Onze famílies de cèl·lules del cos humà: què són, què fan i on són.",
       "what_is": "Què és?",
+      "cancer_cells": "I les cèl·lules canceroses? Com una cèl·lula es torna cancerosa",
       "does": "Què fan",
       "where": "On són",
       "types": "Els seus tipus",
