@@ -39,7 +39,6 @@ def main(argv=None):
     saved = settings.language()
     tr = Translator(args.lang or (saved if saved in available_languages() else DEFAULT_LANGUAGE))
     from dnainvent import anatomy
-    try:
     body = anatomy.body_of(args.body or settings.load().get("body"))
     try:
         conn = anatomy.open_anatomy(body=body)

@@ -25,6 +25,14 @@ def built(bp_dir, asctb, uberon, tmp_path, monkeypatch):  # noqa: F811
     conn.close()
 
 
+def test_the_command_starts(tmp_path, monkeypatch):
+    """python -m bodyviewer arranca: sin el cuerpo preparado, sale con el aviso (no con un error)."""
+    from bodyviewer.__main__ import main
+    monkeypatch.setenv("DNAINVENT_ANATOMY", str(tmp_path))
+    with pytest.raises(SystemExit, match="anatomy.db"):
+        main(["--lang", "es", "--body", "bodyparts3d"])
+
+
 def test_coordinates():
     # BodyParts3D: z arriba, y atrás -> OpenGL: y arriba, z hacia quien mira
     assert to_gl([[1, 2, 3]]).tolist() == [[1, 3, -2]]
