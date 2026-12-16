@@ -33,6 +33,25 @@ CITATION = ("Cheng et al. 2026, AlphaGenome Atlas: in silico mutagenesis of the 
             "doi:10.64898/2026.09.16.26363192")
 
 
+# Los 22 puntuadores del Atlas, agrupados para la ficha (#52, decisión de Alexei 2026-12-16:
+# se guardan y se enseñan los 22, no un subconjunto). Los _ACTIVE son el mismo puntuador mirando
+# solo los tejidos donde el gen está encendido: van dentro de su familia, no aparte.
+FAMILIES: dict[str, tuple[str, ...]] = {
+    "summary": ("AVI_SCORE", "AVI_SCORE_FEATURE_IMPORTANCE", "AVI_SCORE_MODEL_FEATURES"),
+    "expression": ("RNA_SEQ", "RNA_SEQ_ACTIVE", "CAGE", "CAGE_ACTIVE", "PROCAP", "PROCAP_ACTIVE"),
+    "splicing": ("SPLICE_SITES", "SPLICE_SITE_USAGE", "SPLICE_JUNCTIONS"),
+    "accessibility": ("ATAC", "ATAC_ACTIVE", "DNASE", "DNASE_ACTIVE"),
+    "switches": ("CHIP_TF", "CHIP_TF_ACTIVE", "CHIP_HISTONE", "CHIP_HISTONE_ACTIVE"),
+    "other": ("POLYADENYLATION", "CONTACT_MAPS"),
+}
+FAMILY_OF = {scorer: family for family, scorers in FAMILIES.items() for scorer in scorers}
+
+
+def family(scorer: str) -> str:
+    """Familia de un puntuador. 'other' si el Atlas añade alguno que aún no conocemos."""
+    return FAMILY_OF.get(str(scorer).upper(), "other")
+
+
 def variants_to_score(conn: sqlite3.Connection, genes: Iterable[str] | None = None,
                       redo: bool = False) -> list[sqlite3.Row]:
     """SNV del catálogo con posición GRCh38 (las demás no se pueden consultar en el Atlas)."""
@@ -46,7 +65,7 @@ def variants_to_score(conn: sqlite3.Connection, genes: Iterable[str] | None = No
         sql.append(f"AND g.symbol IN ({','.join('?' * len(genes))})")
         params += genes
     if not redo:
-        sql.append("AND NOT EXISTS (SELECT 1 FROM variant_ai_scores a WHERE a.variant_id = v.id)")
+        sql.append("AND NOT EXISTS (SELECT 1 FROM variant_ai_fetch f WHERE f.variant_id = v.id)")
     sql.append("ORDER BY g.symbol, v.id")
     return conn.execute(" ".join(sql), params).fetchall()
 
@@ -84,6 +103,28 @@ def best_cell(data) -> dict | None:
             "ontology_term": ontology, "gene": gene}
 
 
+def scorer_id(conn: sqlite3.Connection, scorer: str) -> int:
+    """Id del puntuador en ai_scorers, creándolo con su familia si aún no está."""
+    name = str(scorer).upper()
+    row = conn.execute("SELECT id FROM ai_scorers WHERE name = ?", (name,)).fetchone()
+    if row:
+        return row[0]
+    return conn.execute("INSERT INTO ai_scorers (name, family) VALUES (?, ?)",
+                        (name, family(name))).lastrowid
+
+
+def track_id(conn: sqlite3.Connection, name: str | None, ontology_term: str | None) -> int | None:
+    """Id de la pista en ai_tracks, creándola si aún no está. None si la celda no la trae."""
+    if name is None and ontology_term is None:
+        return None
+    row = conn.execute("SELECT id FROM ai_tracks WHERE name IS ? AND ontology_term IS ?",
+                       (name, ontology_term)).fetchone()
+    if row:
+        return row[0]
+    return conn.execute("INSERT INTO ai_tracks (name, ontology_term) VALUES (?, ?)",
+                        (name, ontology_term)).lastrowid
+
+
 def store(conn: sqlite3.Connection, variant_id: int, results: dict, source_id: int,
           now: str | None = None) -> int:
     """Guarda (o sustituye) la celda destacada de cada puntuador. Devuelve cuántos guardó."""
@@ -95,11 +136,13 @@ def store(conn: sqlite3.Connection, variant_id: int, results: dict, source_id: i
             continue
         conn.execute(
             """INSERT OR REPLACE INTO variant_ai_scores
-               (variant_id, scorer, score, quantile, track, ontology_term, gene, source_id, fetched_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (variant_id, str(scorer), cell["score"], cell["quantile"], cell["track"],
-             cell["ontology_term"], cell["gene"], source_id, now))
+               (variant_id, scorer_id, score, quantile, track_id, gene) VALUES (?, ?, ?, ?, ?, ?)""",
+            (variant_id, scorer_id(conn, scorer), cell["score"], cell["quantile"],
+             track_id(conn, cell["track"], cell["ontology_term"]), cell["gene"]))
         saved += 1
+    if saved:
+        conn.execute("INSERT OR REPLACE INTO variant_ai_fetch (variant_id, source_id, fetched_at) "
+                     "VALUES (?, ?, ?)", (variant_id, source_id, now))
     return saved
 
 

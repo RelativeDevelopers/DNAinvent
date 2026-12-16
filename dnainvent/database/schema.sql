@@ -133,18 +133,34 @@ CREATE INDEX idx_variants_rs   ON variants(dbsnp_rs);
 -- Predicciones de IA precalculadas (AlphaGenome Atlas). Una fila por variante y puntuador:
 -- la puntuación más destacada de ese puntuador (en valor absoluto del cuantil) y dónde sale.
 -- Licencia no comercial: la fuente lleva commercial_ok = 0. Nunca para decisiones clínicas.
+-- Se guardan los 22 puntuadores del Atlas, así que la tabla grande no repite textos: el nombre
+-- del puntuador y el de la pista van en sus propias tablas, y la fecha de descarga por variante.
+-- Con 60.000 variantes son 40 MB en vez de 199 MB (medido, 2026-12-16).
+CREATE TABLE ai_scorers (
+    id              INTEGER PRIMARY KEY,
+    name            TEXT NOT NULL UNIQUE,      -- nombre del puntuador del Atlas ('RNA_SEQ')
+    family          TEXT NOT NULL              -- familia para la ficha (alphagenome.FAMILIES)
+);
+CREATE TABLE ai_tracks (
+    id              INTEGER PRIMARY KEY,
+    name            TEXT NOT NULL,             -- pista donde sale la puntuación destacada
+    ontology_term   TEXT,                      -- tejido o célula (UBERON/CL), si lo hay
+    UNIQUE (name, ontology_term)
+);
+CREATE TABLE variant_ai_fetch (
+    variant_id      INTEGER PRIMARY KEY REFERENCES variants(id),
+    source_id       INTEGER NOT NULL REFERENCES sources(id),
+    fetched_at      TEXT NOT NULL              -- ISO 8601
+);
 CREATE TABLE variant_ai_scores (
     variant_id      INTEGER NOT NULL REFERENCES variants(id),
-    scorer          TEXT NOT NULL,             -- nombre del puntuador del Atlas
+    scorer_id       INTEGER NOT NULL REFERENCES ai_scorers(id),
     score           REAL,                      -- puntuación cruda (escala propia del puntuador)
     quantile        REAL,                      -- puntuación calibrada (cuantil), si la hay
-    track           TEXT,                      -- pista donde sale la puntuación destacada
-    ontology_term   TEXT,                      -- tejido o célula (UBERON/CL), si lo hay
+    track_id        INTEGER REFERENCES ai_tracks(id),
     gene            TEXT,                      -- gen afectado, en puntuadores por gen
-    source_id       INTEGER NOT NULL REFERENCES sources(id),
-    fetched_at      TEXT,                      -- ISO 8601
-    PRIMARY KEY (variant_id, scorer)
-);
+    PRIMARY KEY (variant_id, scorer_id)
+) WITHOUT ROWID;
 
 -- ---------------------------------------------------------------------
 -- Enfermedades (ontología MONDO, jerárquica)
@@ -274,4 +290,4 @@ CREATE VIRTUAL TABLE search_index USING fts5(
     tokenize = 'unicode61 remove_diacritics 2'
 );
 
-PRAGMA user_version = 6;
+PRAGMA user_version = 7;

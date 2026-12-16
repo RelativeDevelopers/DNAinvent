@@ -35,6 +35,7 @@ import sqlite3
 
 from ..errors import DNAinventError
 from . import queries, texts
+from .alphagenome import FAMILIES as ALPHAGENOME_FAMILIES
 from .curated import APPROVALS, CAUSE, DISEASE_EQUIVALENTS, STRUCTURES, WITHDRAWALS
 from .variants import locate, side_by_side
 
@@ -319,16 +320,33 @@ def variant_card(conn: sqlite3.Connection, variant_id: int) -> dict:
 
 
 def ai_scores(conn: sqlite3.Connection, variant_id: int) -> list[dict]:
-    """Predicciones precalculadas de AlphaGenome Atlas para la ficha. [] si el catálogo no las
-    tiene (catálogos v5, o mientras no se hayan descargado): la ficha no enseña la sección."""
+    """Los 22 puntuadores de AlphaGenome Atlas para la ficha, con su familia. [] si el catálogo no
+    los tiene (catálogos v5 y v6, o mientras no se hayan descargado): la ficha no enseña nada."""
     try:
         rows = conn.execute(
-            """SELECT a.scorer, a.score, a.quantile, a.track, a.ontology_term, a.gene, a.fetched_at
-               FROM variant_ai_scores a WHERE a.variant_id = ?
-               ORDER BY ABS(COALESCE(a.quantile, 0)) DESC, a.scorer""", (variant_id,)).fetchall()
-    except sqlite3.OperationalError:          # catálogo sin la tabla (esquema anterior)
+            """SELECT s.name AS scorer, s.family, a.score, a.quantile, t.name AS track,
+                      t.ontology_term, a.gene, f.fetched_at
+               FROM variant_ai_scores a
+               JOIN ai_scorers s ON s.id = a.scorer_id
+               LEFT JOIN ai_tracks t ON t.id = a.track_id
+               LEFT JOIN variant_ai_fetch f ON f.variant_id = a.variant_id
+               WHERE a.variant_id = ?
+               ORDER BY ABS(COALESCE(a.quantile, 0)) DESC, s.name""", (variant_id,)).fetchall()
+    except sqlite3.OperationalError:          # catálogo sin las tablas (esquema anterior)
         return []
     return [dict(r) for r in rows]
+
+
+def ai_scores_by_family(scores: list[dict]) -> list[dict]:
+    """Los mismos datos agrupados como los enseña la ficha: el resumen primero y las demás
+    familias en el orden de alphagenome.FAMILIES, cada una con su puntuación más destacada."""
+    out = []
+    for name in ALPHAGENOME_FAMILIES:
+        group = [s for s in scores if s["family"] == name]
+        if group:
+            out.append({"family": name, "scores": group,
+                        "top": max(group, key=lambda s: abs(s["quantile"] or 0))})
+    return out
 
 
 # ---------------------------------------------------------------------- enfermedad

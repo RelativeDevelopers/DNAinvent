@@ -120,3 +120,47 @@ def test_herramienta_no_guarda_sin_licencia_ni_clave(monkeypatch, capsys):
     spec.loader.exec_module(tool)
     monkeypatch.delenv("ALPHA_GENOME_API_KEY", raising=False)
     assert tool.main([]) == 2 and "Falta la clave" in capsys.readouterr().out
+
+
+def test_las_22_puntuaciones_tienen_familia():
+    """Alexei pidió guardar y enseñar los 22 puntuadores del Atlas, no un subconjunto (#52)."""
+    todos = [s for grupo in alphagenome.FAMILIES.values() for s in grupo]
+    assert len(todos) == 22 and len(set(todos)) == 22
+    assert alphagenome.family("rna_seq") == "expression"
+    assert alphagenome.family("INVENTADO_POR_EL_ATLAS") == "other"
+
+
+def test_la_tabla_no_repite_el_nombre_del_puntuador_ni_el_de_la_pista(conn):  # noqa: F811
+    """Esquema 7: los textos van en ai_scorers y ai_tracks, y en cada fila solo su número."""
+    alphagenome.fetch(conn, Cliente(), lambda *a: a, scorers=["RNA_SEQ", "RNA_SEQ"])
+    assert conn.execute("SELECT COUNT(*) FROM ai_scorers").fetchone()[0] == 1
+    assert conn.execute("SELECT family FROM ai_scorers").fetchone()[0] == "expression"
+    pistas = conn.execute("SELECT COUNT(*) FROM ai_tracks").fetchone()[0]
+    variantes = conn.execute("SELECT COUNT(*) FROM variant_ai_fetch").fetchone()[0]
+    assert pistas <= 1 and variantes > 0      # la misma pista para todas: una sola fila
+
+
+def test_la_ficha_agrupa_las_puntuaciones_por_familia(conn):  # noqa: F811
+    _, hbs, _ = ids(conn)
+    alphagenome.fetch(conn, Cliente(), lambda *a: a,
+                      scorers=["AVI_SCORE", "RNA_SEQ", "SPLICE_SITES", "DNASE"])
+    grupos = cards.ai_scores_by_family(cards.variant_card(conn, hbs)["ai_scores"])
+    assert [g["family"] for g in grupos] == ["summary", "expression", "splicing", "accessibility"]
+    assert all(len(g["scores"]) == 1 and g["top"]["quantile"] == 0.95 for g in grupos)
+
+
+def test_un_catalogo_del_esquema_6_se_actualiza_al_7(tmp_path):
+    ruta = tmp_path / "viejo.db"
+    viejo = open_database(ruta)
+    viejo.executescript("DROP TABLE variant_ai_scores;"
+                        "CREATE TABLE variant_ai_scores (variant_id INTEGER, scorer TEXT);"
+                        "PRAGMA user_version = 6;")
+    viejo.commit()
+    viejo.close()
+    nuevo = open_database(ruta)
+    assert nuevo.execute("PRAGMA user_version").fetchone()[0] == 7
+    assert [c[1] for c in nuevo.execute("PRAGMA table_info(variant_ai_scores)")] == [
+        "variant_id", "scorer_id", "score", "quantile", "track_id", "gene"]
+    for tabla in ("ai_scorers", "ai_tracks", "variant_ai_fetch"):
+        assert nuevo.execute(f"SELECT COUNT(*) FROM {tabla}").fetchone()[0] == 0
+    nuevo.close()

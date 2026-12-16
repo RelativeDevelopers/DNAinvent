@@ -21,7 +21,7 @@ import sqlite3
 from pathlib import Path
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 # Catálogos más antiguos que se pueden seguir LEYENDO (la consola y la web): lo nuevo de cada
 # versión es opcional al leer, así una web con un catálogo v5 no se rompe al actualizar el núcleo.
 CATALOG_MIN_VERSION = 5
@@ -83,6 +83,24 @@ _MIGRATIONS = {
                score REAL, quantile REAL, track TEXT, ontology_term TEXT, gene TEXT,
                source_id INTEGER NOT NULL REFERENCES sources(id), fetched_at TEXT,
                PRIMARY KEY (variant_id, scorer))""",
+    ],
+    # Los 22 puntuadores del Atlas en vez de 5 (#52): la tabla grande deja de repetir textos.
+    # La vieja siempre estaba vacía (nunca se llegó a descargar nada), así que se rehace entera.
+    7: [
+        "DROP TABLE IF EXISTS variant_ai_scores",
+        """CREATE TABLE IF NOT EXISTS ai_scorers (
+               id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, family TEXT NOT NULL)""",
+        """CREATE TABLE IF NOT EXISTS ai_tracks (
+               id INTEGER PRIMARY KEY, name TEXT NOT NULL, ontology_term TEXT,
+               UNIQUE (name, ontology_term))""",
+        """CREATE TABLE IF NOT EXISTS variant_ai_fetch (
+               variant_id INTEGER PRIMARY KEY REFERENCES variants(id),
+               source_id INTEGER NOT NULL REFERENCES sources(id), fetched_at TEXT NOT NULL)""",
+        """CREATE TABLE IF NOT EXISTS variant_ai_scores (
+               variant_id INTEGER NOT NULL REFERENCES variants(id),
+               scorer_id INTEGER NOT NULL REFERENCES ai_scorers(id),
+               score REAL, quantile REAL, track_id INTEGER REFERENCES ai_tracks(id), gene TEXT,
+               PRIMARY KEY (variant_id, scorer_id)) WITHOUT ROWID""",
     ],
 }
 
