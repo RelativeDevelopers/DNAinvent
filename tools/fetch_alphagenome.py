@@ -9,8 +9,9 @@ Antes:
 - Clave gratuita en https://alphagenome.google/api, en la variable ALPHA_GENOME_API_KEY (con
   Shadows: shadows run ALPHA_GENOME_API_KEY=relativedevelopers/alphagenome -- python ...).
   Nunca la escribas en este archivo ni en el catálogo.
-- --confirmo-licencia: solo cuando DeepMind haya confirmado por escrito que DNAinvent puede
-  enseñarlas (uso no comercial). Sin esa marca, el script no guarda nada.
+- --confirmo-licencia: aceptas los términos de AlphaGenome (uso no comercial, nunca clínico, con
+  la cita de Cheng et al. 2026). DeepMind no da confirmaciones por escrito: la decisión es del
+  responsable del proyecto. Sin esa marca, el script no guarda nada.
 
 El catálogo tiene que tener la posición GRCh38 de las variantes: vuelve a pasar el paso de
 variantes de tools/build_catalog.py (--redo) si es de antes de la versión 6 del esquema.
@@ -36,7 +37,7 @@ def main(argv=None) -> int:
     ap.add_argument("--puntuadores-usar", default="", help="solo estos puntuadores (por defecto, todos)")
     ap.add_argument("--redo", action="store_true", help="volver a consultar las ya puntuadas")
     ap.add_argument("--confirmo-licencia", action="store_true",
-                    help="DeepMind ha confirmado por escrito que DNAinvent puede usarlas")
+                    help="aceptas los términos de AlphaGenome (uso no comercial, nunca clínico)")
     a = ap.parse_args(argv)
 
     key = os.environ.get(alphagenome.API_KEY_ENV)
@@ -56,7 +57,7 @@ def main(argv=None) -> int:
             print(f"{name}\t{'con signo' if getattr(meta, 'is_signed', False) else 'sin signo'}")
         return 0
     if not a.confirmo_licencia:
-        print("No guardo nada sin --confirmo-licencia (espera la respuesta de DeepMind, tarjeta #52).")
+        print("No guardo nada sin --confirmo-licencia (acepta los términos de AlphaGenome, tarjeta #52).")
         return 1
 
     conn = open_database(a.out or catalog_path())

@@ -1391,7 +1391,50 @@
       "where": "On més",
       "gene": "Gen",
       "notice": "Prediccions d'AlphaGenome Atlas (Google DeepMind), subjectes als AlphaGenome Output Terms of Use. Només per a modelització teòrica: no serveixen per a decisions mèdiques ni són consell mèdic.",
-      "citation": "Font: Cheng et al. 2026, AlphaGenome Atlas, medRxiv (doi:10.64898/2026.09.16.26363192)."
+      "citation": "Font: Cheng et al. 2026, AlphaGenome Atlas, medRxiv (doi:10.64898/2026.09.16.26363192).",
+      "quantile_line": "quantil {value}",
+      "menu": "Veure les 22 puntuacions de la IA",
+      "see_all": "Veure les 22",
+      "families": {
+        "summary": "El resum de la IA",
+        "expression": "Quant se'n fabrica",
+        "splicing": "El tall i l'empalmament",
+        "accessibility": "Si l'ADN queda obert",
+        "switches": "Els interruptors",
+        "other": "El final del missatge i la forma del cabdell"
+      },
+      "family_help": {
+        "summary": "El número que ajunta tota la resta: quant creu el model que aquesta variant altera la regulació del gen.",
+        "expression": "Si puja o baixa la quantitat d'ARN del gen, és a dir, quanta proteïna s'acaba fabricant.",
+        "splicing": "Si toca una de les costures per on es tallen i s'empalmen els trossos de l'ARN.",
+        "accessibility": "Si la zona de l'ADN s'obre o es tanca perquè la cèl·lula la pugui llegir.",
+        "switches": "Si canvia el lloc on s'enganxen les proteïnes que encenen o apaguen el gen.",
+        "other": "On acaba el missatge de l'ARN i com es plega l'ADN sobre si mateix."
+      },
+      "scorers": {
+        "AVI_SCORE": "Resum (AVI)",
+        "AVI_SCORE_FEATURE_IMPORTANCE": "Què pesa més en el resum",
+        "AVI_SCORE_MODEL_FEATURES": "Les peces del resum",
+        "RNA_SEQ": "Quantitat d'ARN",
+        "RNA_SEQ_ACTIVE": "Quantitat d'ARN (teixits encesos)",
+        "CAGE": "On arrenca la lectura",
+        "CAGE_ACTIVE": "On arrenca la lectura (teixits encesos)",
+        "PROCAP": "Arrencada de la còpia",
+        "PROCAP_ACTIVE": "Arrencada de la còpia (teixits encesos)",
+        "SPLICE_SITES": "Les costures del tall",
+        "SPLICE_SITE_USAGE": "Quant s'usa cada costura",
+        "SPLICE_JUNCTIONS": "Els trossos que s'empalmen",
+        "ATAC": "ADN obert (ATAC)",
+        "ATAC_ACTIVE": "ADN obert (ATAC, teixits encesos)",
+        "DNASE": "ADN obert (DNasa)",
+        "DNASE_ACTIVE": "ADN obert (DNasa, teixits encesos)",
+        "CHIP_TF": "Proteïnes que s'enganxen a l'ADN",
+        "CHIP_TF_ACTIVE": "Proteïnes que s'enganxen a l'ADN (teixits encesos)",
+        "CHIP_HISTONE": "Marques de la histona",
+        "CHIP_HISTONE_ACTIVE": "Marques de la histona (teixits encesos)",
+        "POLYADENYLATION": "El final del missatge",
+        "CONTACT_MAPS": "La forma del cabdell"
+      }
     }
   },
   "anatomy": {

@@ -1391,7 +1391,50 @@
       "where": "Dónde más",
       "gene": "Gen",
       "notice": "Predicciones de AlphaGenome Atlas (Google DeepMind), sujetas a los AlphaGenome Output Terms of Use. Solo para modelado teórico: no sirven para decisiones médicas ni son consejo médico.",
-      "citation": "Fuente: Cheng et al. 2026, AlphaGenome Atlas, medRxiv (doi:10.64898/2026.09.16.26363192)."
+      "citation": "Fuente: Cheng et al. 2026, AlphaGenome Atlas, medRxiv (doi:10.64898/2026.09.16.26363192).",
+      "quantile_line": "cuantil {value}",
+      "menu": "Ver las 22 puntuaciones de la IA",
+      "see_all": "Ver las 22",
+      "families": {
+        "summary": "El resumen de la IA",
+        "expression": "Cuánto se fabrica",
+        "splicing": "El corte y empalme",
+        "accessibility": "Si el ADN queda abierto",
+        "switches": "Los interruptores",
+        "other": "El final del mensaje y la forma del ovillo"
+      },
+      "family_help": {
+        "summary": "El número que junta todo lo demás: cuánto cree el modelo que esta variante altera la regulación del gen.",
+        "expression": "Si sube o baja la cantidad de ARN del gen, o sea, cuánta proteína se acaba fabricando.",
+        "splicing": "Si toca una de las costuras por donde se cortan y se empalman los trozos del ARN.",
+        "accessibility": "Si la zona del ADN se abre o se cierra para que la célula pueda leerla.",
+        "switches": "Si cambia el sitio donde se pegan las proteínas que encienden o apagan el gen.",
+        "other": "Dónde acaba el mensaje del ARN y cómo se pliega el ADN sobre sí mismo."
+      },
+      "scorers": {
+        "AVI_SCORE": "Resumen (AVI)",
+        "AVI_SCORE_FEATURE_IMPORTANCE": "Qué pesa más en el resumen",
+        "AVI_SCORE_MODEL_FEATURES": "Las piezas del resumen",
+        "RNA_SEQ": "Cantidad de ARN",
+        "RNA_SEQ_ACTIVE": "Cantidad de ARN (tejidos encendidos)",
+        "CAGE": "Dónde arranca la lectura",
+        "CAGE_ACTIVE": "Dónde arranca la lectura (tejidos encendidos)",
+        "PROCAP": "Arranque de la copia",
+        "PROCAP_ACTIVE": "Arranque de la copia (tejidos encendidos)",
+        "SPLICE_SITES": "Las costuras del corte",
+        "SPLICE_SITE_USAGE": "Cuánto se usa cada costura",
+        "SPLICE_JUNCTIONS": "Los trozos que se empalman",
+        "ATAC": "ADN abierto (ATAC)",
+        "ATAC_ACTIVE": "ADN abierto (ATAC, tejidos encendidos)",
+        "DNASE": "ADN abierto (DNasa)",
+        "DNASE_ACTIVE": "ADN abierto (DNasa, tejidos encendidos)",
+        "CHIP_TF": "Proteínas que se pegan al ADN",
+        "CHIP_TF_ACTIVE": "Proteínas que se pegan al ADN (tejidos encendidos)",
+        "CHIP_HISTONE": "Marcas de la histona",
+        "CHIP_HISTONE_ACTIVE": "Marcas de la histona (tejidos encendidos)",
+        "POLYADENYLATION": "El final del mensaje",
+        "CONTACT_MAPS": "La forma del ovillo"
+      }
     }
   },
   "anatomy": {

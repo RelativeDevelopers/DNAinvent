@@ -149,6 +149,48 @@ def test_la_ficha_agrupa_las_puntuaciones_por_familia(conn):  # noqa: F811
     assert all(len(g["scores"]) == 1 and g["top"]["quantile"] == 0.95 for g in grupos)
 
 
+def test_la_consola_ensena_una_linea_por_familia_y_las_22_si_se_piden(conn, capsys, monkeypatch):  # noqa: F811
+    """La ficha de la consola: de serie, la puntuación más destacada de cada familia; con la
+    opción del menú, los 22 puntuadores. Siempre con el aviso y la cita (licencia)."""
+    from i18n import Translator
+    from ui import console
+
+    monkeypatch.setattr(console, "tr", Translator("es"))
+    _, hbs, _ = ids(conn)
+    alphagenome.fetch(conn, Cliente(), lambda *a: a, scorers=["AVI_SCORE", "RNA_SEQ", "CAGE"])
+    grupos = cards.ai_scores_by_family(cards.variant_card(conn, hbs)["ai_scores"])
+
+    console.print_ai_scores(grupos)
+    resumido = capsys.readouterr().out
+    assert "Qué predice la IA (AlphaGenome)" in resumido
+    assert "El resumen de la IA" in resumido and "Cuánto se fabrica" in resumido
+    # De «Cuánto se fabrica» solo sale la más destacada: CAGE y RNA_SEQ empatan a cuantil y manda
+    # el orden alfabético, así que se ve CAGE y no RNA_SEQ
+    assert "Dónde arranca la lectura" in resumido and "Cantidad de ARN" not in resumido
+    assert "cuantil 0,95" in resumido
+    assert "AlphaGenome Output Terms of Use" in resumido and "Cheng et al. 2026" in resumido
+
+    console.print_ai_scores(grupos, every_one=True)
+    assert "Cantidad de ARN" in capsys.readouterr().out       # RNA_SEQ, la otra de «Cuánto se fabrica»
+
+    console.print_ai_scores([])                                       # sin predicciones, ni título
+    assert capsys.readouterr().out == ""
+
+
+def test_el_nombre_del_puntuador_nunca_es_el_codigo_de_la_clave(monkeypatch):
+    from i18n import Translator
+    from ui import console
+
+    monkeypatch.setattr(console, "tr", Translator("es"))
+    assert console.ai_scorer_name("SPLICE_SITES") == "Las costuras del corte"
+    assert console.ai_scorer_name("INVENTADO_POR_EL_ATLAS") == "INVENTADO_POR_EL_ATLAS"
+    assert console.ai_score_line({"scorer": "AVI_SCORE", "score": None, "quantile": None,
+                                  "track": None, "gene": None}) == "Resumen (AVI)"
+    # El Atlas puede destacar un gen vecino: hay que decir cuál
+    assert console.ai_score_line({"scorer": "RNA_SEQ", "score": None, "quantile": None,
+                                  "track": None, "gene": "IGLC2"}) == "Cantidad de ARN · Gen: IGLC2"
+
+
 def test_un_catalogo_del_esquema_6_se_actualiza_al_7(tmp_path):
     ruta = tmp_path / "viejo.db"
     viejo = open_database(ruta)

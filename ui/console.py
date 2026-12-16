@@ -1253,6 +1253,46 @@ def show_gene_card(gene_id: int):
                 show_drug_card(drug["id"])
 
 
+def ai_scorer_name(scorer: str) -> str:
+    """Nombre en castellano del puntuador. Si el Atlas añade uno que no conocemos, su nombre tal
+    cual, que es mejor que enseñar el código de la clave."""
+    key = f"cards.ai.scorers.{scorer}"
+    name = tr(key)
+    return scorer if name == key else name
+
+
+def ai_score_line(score: dict) -> str:
+    """«Cantidad de ARN · 0,03 · cuantil 1,00 · sangre (CL:0000187)»."""
+    parts = [ai_scorer_name(score["scorer"])]
+    if score["score"] is not None:
+        parts.append(tr.decimal(score["score"], 3, trim=True))
+    if score["quantile"] is not None:
+        parts.append(tr("cards.ai.quantile_line", value=tr.decimal(score["quantile"], 2)))
+    if score["track"]:
+        parts.append(score["track"])
+    if score["gene"]:                          # puede ser un gen vecino, no el de la ficha
+        parts.append(f"{tr('cards.ai.gene')}: {score['gene']}")
+    return " · ".join(parts)
+
+
+def print_ai_scores(families: list[dict], every_one: bool = False):
+    """Las predicciones de AlphaGenome por familias (#52). De serie, solo la más destacada de cada
+    familia; con every_one, los 22 puntuadores. Nunca sin el aviso: es un modelo, no una medida."""
+    if not families:
+        return                                 # el catálogo no trae predicciones: no se enseña nada
+    print("\n  " + Style.BRIGHT + tr("cards.ai.title") + Style.RESET_ALL)
+    print(paragraph(tr("cards.ai.intro"), indent="   "))
+    for group in families:
+        name = tr(f"cards.ai.families.{group['family']}")
+        print("\n   " + Style.BRIGHT + name + Style.RESET_ALL)
+        print(Style.DIM + paragraph(tr(f"cards.ai.family_help.{group['family']}"), indent="   ")
+              + Style.RESET_ALL)
+        for score in (group["scores"] if every_one else [group["top"]]):
+            print("    " + ai_score_line(score))
+    print(Style.DIM + "\n" + paragraph(tr("cards.ai.notice")))
+    print(paragraph(tr("cards.ai.citation")) + Style.RESET_ALL)
+
+
 def show_variant_card(variant_id: int):
     conn = catalog()
     card = cards.variant_card(conn, variant_id)
@@ -1291,6 +1331,8 @@ def show_variant_card(variant_id: int):
         print(Style.DIM + "   " + tr("cards.other_diseases", more=tr.count(card["other_diseases"], "more_disease"))
               + Style.RESET_ALL)
     print(Style.DIM + "\n  " + tr("cards.review_note") + Style.RESET_ALL)
+    families = cards.ai_scores_by_family(card["ai_scores"])
+    print_ai_scores(families)
     if card["frequency"]:
         card_footer("cards.sources.variant", source=frequency_study(card))
     else:
@@ -1305,6 +1347,8 @@ def show_variant_card(variant_id: int):
             options.append(("2", tr("cards.menu.diseases")))
         if in_3d:
             options.append(("3", tr("cards.protein3d.menu")))
+        if families:
+            options.append(("4", tr("cards.ai.menu")))
         choice = card_choice(options)
         if choice == "0":
             return
@@ -1312,6 +1356,8 @@ def show_variant_card(variant_id: int):
             show_variant_technical(card)
         elif choice == "3":
             show_variant_3d(card)
+        elif choice == "4":
+            print_ai_scores(families, every_one=True)
         else:
             for number, d in enumerate(card["diseases"], start=1):
                 print(f"   {number}] {disease_label(d['name'])}")

@@ -1391,7 +1391,50 @@
       "where": "Strongest in",
       "gene": "Gene",
       "notice": "Predictions from AlphaGenome Atlas (Google DeepMind), subject to the AlphaGenome Output Terms of Use. For theoretical modelling only: not for medical decisions and not medical advice.",
-      "citation": "Source: Cheng et al. 2026, AlphaGenome Atlas, medRxiv (doi:10.64898/2026.09.16.26363192)."
+      "citation": "Source: Cheng et al. 2026, AlphaGenome Atlas, medRxiv (doi:10.64898/2026.09.16.26363192).",
+      "quantile_line": "quantile {value}",
+      "menu": "See the 22 AI scores",
+      "see_all": "See all 22",
+      "families": {
+        "summary": "What the AI makes of it",
+        "expression": "How much is made",
+        "splicing": "Cutting and joining",
+        "accessibility": "Whether the DNA stays open",
+        "switches": "The switches",
+        "other": "The end of the message and the shape of the tangle"
+      },
+      "family_help": {
+        "summary": "The number that pulls everything else together: how much the model thinks this variant upsets the gene's regulation.",
+        "expression": "Whether it raises or lowers the amount of the gene's RNA, that is, how much protein ends up being made.",
+        "splicing": "Whether it touches one of the seams where the pieces of RNA are cut and joined.",
+        "accessibility": "Whether that stretch of DNA opens up or closes so the cell can read it.",
+        "switches": "Whether it changes the spot where the proteins that switch the gene on or off attach.",
+        "other": "Where the RNA message ends and how the DNA folds on itself."
+      },
+      "scorers": {
+        "AVI_SCORE": "Summary (AVI)",
+        "AVI_SCORE_FEATURE_IMPORTANCE": "What weighs most in the summary",
+        "AVI_SCORE_MODEL_FEATURES": "The pieces of the summary",
+        "RNA_SEQ": "Amount of RNA",
+        "RNA_SEQ_ACTIVE": "Amount of RNA (tissues where it is on)",
+        "CAGE": "Where reading starts",
+        "CAGE_ACTIVE": "Where reading starts (tissues where it is on)",
+        "PROCAP": "Start of the copy",
+        "PROCAP_ACTIVE": "Start of the copy (tissues where it is on)",
+        "SPLICE_SITES": "The seams of the cut",
+        "SPLICE_SITE_USAGE": "How much each seam is used",
+        "SPLICE_JUNCTIONS": "The pieces that get joined",
+        "ATAC": "Open DNA (ATAC)",
+        "ATAC_ACTIVE": "Open DNA (ATAC, tissues where it is on)",
+        "DNASE": "Open DNA (DNase)",
+        "DNASE_ACTIVE": "Open DNA (DNase, tissues where it is on)",
+        "CHIP_TF": "Proteins that stick to the DNA",
+        "CHIP_TF_ACTIVE": "Proteins that stick to the DNA (tissues where it is on)",
+        "CHIP_HISTONE": "Histone marks",
+        "CHIP_HISTONE_ACTIVE": "Histone marks (tissues where it is on)",
+        "POLYADENYLATION": "The end of the message",
+        "CONTACT_MAPS": "The shape of the tangle"
+      }
     }
   },
   "anatomy": {
