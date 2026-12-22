@@ -26,7 +26,8 @@
       "microscope": "Microscopi 3D: de l'hèlix als quarks",
       "protein": "Proteïna 3D: de l'ADN a l'estructura",
       "database": "Base de dades de gens reals (NCBI i ClinVar)",
-      "anatomy": "Cos humà: anatomia 3D, cèl·lules i gens"
+      "anatomy": "Cos humà: anatomia 3D, cèl·lules i gens",
+      "chemistry": "Química de la cèl·lula: les peces en 3D"
     },
     "tools": {
       "find": "Cercar una seqüència",
@@ -1522,8 +1523,82 @@
     "genes": "Gens de sèrie",
     "source": "Text propi, a partir de l'Institut Nacional del Càncer dels Estats Units (NCI)."
   },
+  "cell_chemistry": {
+    "title": "Química de la cèl·lula",
+    "lead": "Una cèl·lula és, sobretot, aigua i quatre famílies de molècules. Amb aquestes quatre famílies estan fets el seu combustible, la seva membrana, les seves màquines i les seves instruccions.",
+    "pieces": {
+      "title": "Les peces",
+      "intro": "Glúcids, lípids, proteïnes i àcids nucleics. Gairebé totes les molècules grans d'una cèl·lula són cadenes de peces petites que es repeteixen: sucres, àcids grassos, aminoàcids i nucleòtids."
+    },
+    "what": "Què és",
+    "does": "Per a què serveix",
+    "example": "Un exemple",
+    "molecule": "La molècula en 3D",
+    "choose": "Quina família vols veure? ",
+    "view3d": "Veure la molècula en 3D",
+    "only_web": "La molècula d'aquest exemple es pot girar al web, a la secció «Química de la cèl·lula».",
+    "formula": "Fórmula: {formula}",
+    "entry": "Codi al banc de dades: {entry}",
+    "coordinates": "Coordenades: {license}",
+    "sources": "Fonts",
+    "atom": "{element} · {name}",
+    "disclaimer": "Això és divulgació: DNAinvent explica com són aquestes molècules, no pas què menjar ni què prendre. Aquí no hi ha dietes, ni dosis, ni suplements, ni consell mèdic.",
+    "size": {
+      "atoms": "{atoms} àtoms i {bonds} enllaços",
+      "residues": "{residues} aminoàcids · {atoms} àtoms (sense els hidrògens)",
+      "pairs": "{pairs} parells de bases · {atoms} àtoms"
+    },
+    "families": {
+      "carbohydrates": {
+        "name": "Glúcids (sucres)",
+        "what": "Molècules de carboni, hidrogen i oxigen, amb més o menys un àtom d'oxigen per cada carboni. Les més petites són sucres d'una sola peça, com la glucosa; unides en cadena formen midó, glicogen o cel·lulosa.",
+        "does": "Són el combustible ràpid de la cèl·lula: en trencar els seus enllaços se'n treu energia. També fan de rebost (el glicogen del fetge i del múscul), de material de construcció (la cel·lulosa de les plantes) i d'etiqueta: moltes cèl·lules es reconeixen pels sucres que duen enganxats a fora.",
+        "example": "La glucosa: sis carbonis, dotze hidrògens i sis oxígens. A l'aigua gairebé tota es tanca en un anell de cinc carbonis i un oxigen, que és la forma que es veu aquí."
+      },
+      "lipids": {
+        "name": "Lípids (greixos i parents)",
+        "what": "Molècules amb molta part de carboni i hidrogen, i per això no es barregen amb l'aigua. Al grup hi caben coses ben diferents: greixos i olis, els fosfolípids de les membranes i els esterols, com el colesterol.",
+        "does": "Formen la frontera de la cèl·lula: els fosfolípids s'ordenen en una doble capa que separa el dins del fora. A més, guarden energia molt concentrada i són el punt de partida de missatgers com les hormones esteroides.",
+        "example": "El colesterol: vint-i-set carbonis en quatre anells enganxats i una cua. S'encaixa entre els fosfolípids de la membrana animal i li dona consistència, i és la peça amb què el cos fabrica hormones esteroides i vitamina D."
+      },
+      "proteins": {
+        "name": "Proteïnes",
+        "what": "Cadenes d'aminoàcids —vint de diferents— units l'un darrere l'altre per enllaços peptídics. La cadena es plega en una forma concreta, i aquesta forma és el que fa que la proteïna funcioni.",
+        "does": "Fan gairebé tota la feina de la cèl·lula: acceleren reaccions (els enzims), transporten substàncies, sostenen i mouen, reconeixen i avisen. Les instruccions per fabricar-les són a l'ADN.",
+        "example": "L'hemoglobina, la proteïna que duu l'oxigen per la sang. Són quatre cadenes; aquí se'n veu una de les alfa, de 141 aminoàcids, tal com es va mesurar a l'entrada 2HHB del PDB. Cada cadena duu a dins un grup hemo."
+      },
+      "nucleic_acids": {
+        "name": "Àcids nucleics",
+        "what": "Cadenes de nucleòtids, i cada nucleòtid són tres peces: un sucre, un fosfat i una base. A l'ADN el sucre és desoxiribosa i les bases són A, C, G i T; a l'ARN el sucre és ribosa i en lloc de T hi ha U.",
+        "does": "Guarden les instruccions i les porten d'un lloc a l'altre. L'ADN les guarda i les copia quan la cèl·lula es divideix; l'ARN copia el tros que cal i el porta al ribosoma, que el llegeix per fabricar una proteïna.",
+        "example": "L'ADN: dues cadenes enrotllades l'una sobre l'altra, amb les bases cap endins. A s'aparella sempre amb T (dos ponts d'hidrogen) i G amb C (tres). Aquí hi ha deu parells de bases de la forma B, la que té l'ADN dins de la cèl·lula."
+      }
+    },
+    "molecules": {
+      "glucose": {
+        "name": "Glucosa",
+        "text": "El sucre que la sang reparteix per tot el cos i que gairebé totes les cèl·lules saben cremar."
+      },
+      "cholesterol": {
+        "name": "Colesterol",
+        "text": "Un esterol: quatre anells de carboni i una cua. És a la membrana de totes les cèl·lules animals."
+      },
+      "hemoglobin": {
+        "name": "Hemoglobina (cadena alfa)",
+        "text": "Una de les quatre cadenes de l'hemoglobina humana, de l'estructura 2HHB. Es veu sense hidrògens: amb ells passaria dels 2.000 àtoms."
+      },
+      "heme": {
+        "name": "Grup hemo",
+        "text": "No és una proteïna: és la peça que l'hemoglobina duu a dins. Un anell pla amb un àtom de ferro al mig, i és aquest ferro el que agafa l'oxigen."
+      },
+      "dna": {
+        "name": "ADN (doble hèlix)",
+        "text": "Deu parells de bases de la doble hèlix, amb tots els seus àtoms: l'esquelet de sucre i fosfat per fora i les bases aparellades per dins."
+      }
+    }
+  },
   "anatomy": {
-    "missing":"«Cos humà» encara no està preparat en aquest ordinador ({path}). Es prepara una vegada amb tools/build_anatomy (vegeu el README).",
+    "missing": "«Cos humà» encara no està preparat en aquest ordinador ({path}). Es prepara una vegada amb tools/build_anatomy (vegeu el README).",
     "old": "«Cos humà» es va preparar amb una versió anterior. Torna a executar tools/build_anatomy.",
     "ask_search": "Part del cos (p. ex. cor, fèmur, bíceps; també en anglès): ",
     "no_results": "No hi ha cap part del cos que es digui «{text}». Prova amb una altra paraula (també en anglès).",

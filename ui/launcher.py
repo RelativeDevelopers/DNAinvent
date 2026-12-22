@@ -41,6 +41,16 @@ def open_protein_microscope(session: str, language: str) -> subprocess.Popen:
     return subprocess.Popen(protein_microscope_command(session, language), cwd=PROJECT_ROOT)
 
 
+def pdb_microscope_command(path, language: str, realistic: bool = False) -> list[str]:
+    """Un archivo PDB cualquiera (la hemoglobina de «Química de la célula», por ejemplo)."""
+    command = [sys.executable, "-m", "microscope", "--pdb", str(path), "--lang", language]
+    return command + (["--realistic"] if realistic else [])
+
+
+def open_pdb_microscope(path, language: str) -> subprocess.Popen:
+    return subprocess.Popen(pdb_microscope_command(path, language), cwd=PROJECT_ROOT)
+
+
 # ---------- «Cuerpo humano» (python -m bodyviewer)
 BODY_PACKAGES = ("numpy", "moderngl", "pyglet", "PIL")
 

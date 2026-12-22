@@ -205,6 +205,7 @@ En el menú principal tienes todas las herramientas. Algunas destacadas:
 - **8] Proteína 3D**
 - **9] Base de datos de genes** → **C] Genes de serie (fichas)** para los 16 genes de serie
 - **A] Cuerpo humano** — buscar una parte del cuerpo, recorrerlo por sistemas, abrirlo en 3D, ver la ficha de lo que elegiste en el visor y **5] elegir el cuerpo** (hombre, hombre del HRA o mujer del HRA; se recuerda)
+- **Q] Química de la célula** — glúcidos, lípidos, proteínas y ácidos nucleicos, con un ejemplo de cada uno (glucosa, colesterol, hemoglobina y su grupo hemo, ADN); la hemoglobina y el ADN se abren en el microscopio, y todas se pueden girar en la web
 - **L] Cambiar idioma**
 
 ### El microscopio directamente
@@ -395,6 +396,7 @@ prepara las fichas y `texts/` tiene los nombres escritos a mano); el visor, en `
 - **Fármacos:** ChEMBL, licencia CC BY-SA 3.0 (Zdrazil et al. 2024, *NAR*). **Proteínas de cada gen:** UniProt, CC BY 4.0. **Estructuras con fármacos:** RCSB PDB (dominio público).
 - **Modelo de la doble hélice:** inspirado en la idea de [codegiovanni/DNA_helix](https://github.com/codegiovanni/DNA_helix) (hélice paramétrica girada con una matriz de rotación). El código es propio y usa las medidas reales del ADN B.
 - **Cuerpo humano:** BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Hombre y mujer del HRA: Human Reference Atlas, 3D Reference Organ Set v1.10 (HuBMAP), CC BY 4.0, a partir del Visible Human Project (National Library of Medicine). Células y genes: Human Reference Atlas, tablas ASCT+B v2.5 (HuBMAP; Börner et al. 2021, *Nature Cell Biology*), CC BY 4.0; Uberon (CC BY 3.0) y Cell Ontology (CC BY 4.0). Las células típicas de cada tejido son una tabla propia a partir de la Cell Ontology y el Human Protein Atlas.
+- **Química de la célula:** glucosa, colesterol y grupo hemo del Chemical Component Dictionary del wwPDB (GLC, CLR y HEM, coordenadas ideales, CC0); cadena alfa de la hemoglobina humana de la entrada [PDB 2HHB](https://www.rcsb.org/structure/2HHB) (Fermi, Perutz et al. 1984, *J. Mol. Biol.*; CC0). Los prepara `tools/build_cell_molecules.py`. Textos propios, a partir de las fuentes citadas en cada ficha.
 - **Microscopio 3D:** viene del proyecto *Microscopio de ADN* (DNAmicroscope) y comparte física y renderizado con el visor de **AtomicWorld**.
 
 ---

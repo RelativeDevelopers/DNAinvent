@@ -38,7 +38,7 @@ include = ["dnainvent*", "i18n*"]
 
 [tool.setuptools.package-data]
 i18n = ["locales/*.json"]
-dnainvent = ["data/*.json"]
+dnainvent = ["data/*.json", "data/*.pdb"]
 "dnainvent.scene" = ["templates/*.json"]
 "dnainvent.protein" = ["templates/*.json"]
 "dnainvent.database" = ["schema.sql", "texts/*.json"]

@@ -26,7 +26,8 @@
       "microscope": "Microscopio 3D: de la hélice a los quarks",
       "protein": "Proteína 3D: del ADN a la estructura",
       "database": "Base de datos de genes reales (NCBI y ClinVar)",
-      "anatomy": "Cuerpo humano: anatomía 3D, células y genes"
+      "anatomy": "Cuerpo humano: anatomía 3D, células y genes",
+      "chemistry": "Química de la célula: las piezas en 3D"
     },
     "tools": {
       "find": "Buscar una secuencia",
@@ -1522,8 +1523,82 @@
     "genes": "Genes de serie",
     "source": "Texto propio, a partir del Instituto Nacional del Cáncer de Estados Unidos (NCI)."
   },
+  "cell_chemistry": {
+    "title": "Química de la célula",
+    "lead": "Una célula es, sobre todo, agua y cuatro familias de moléculas. Con esas cuatro familias están hechos su combustible, su membrana, sus máquinas y sus instrucciones.",
+    "pieces": {
+      "title": "Las piezas",
+      "intro": "Glúcidos, lípidos, proteínas y ácidos nucleicos. Casi todas las moléculas grandes de una célula son cadenas de piezas pequeñas que se repiten: azúcares, ácidos grasos, aminoácidos y nucleótidos."
+    },
+    "what": "Qué es",
+    "does": "Para qué sirve",
+    "example": "Un ejemplo",
+    "molecule": "La molécula en 3D",
+    "choose": "¿Qué familia quieres ver? ",
+    "view3d": "Ver la molécula en 3D",
+    "only_web": "La molécula de este ejemplo se puede girar en la web, en la sección «Química de la célula».",
+    "formula": "Fórmula: {formula}",
+    "entry": "Código en el banco de datos: {entry}",
+    "coordinates": "Coordenadas: {license}",
+    "sources": "Fuentes",
+    "atom": "{element} · {name}",
+    "disclaimer": "Esto es divulgación: DNAinvent cuenta cómo son estas moléculas, no qué comer ni qué tomar. Aquí no hay dietas, ni dosis, ni suplementos, ni consejo médico.",
+    "size": {
+      "atoms": "{atoms} átomos y {bonds} enlaces",
+      "residues": "{residues} aminoácidos · {atoms} átomos (sin los hidrógenos)",
+      "pairs": "{pairs} pares de bases · {atoms} átomos"
+    },
+    "families": {
+      "carbohydrates": {
+        "name": "Glúcidos (azúcares)",
+        "what": "Moléculas de carbono, hidrógeno y oxígeno, con más o menos un átomo de oxígeno por cada carbono. Las más pequeñas son azúcares de una sola pieza, como la glucosa; unidas en cadena forman almidón, glucógeno o celulosa.",
+        "does": "Son el combustible rápido de la célula: al romper sus enlaces se saca energía. También sirven de almacén (el glucógeno del hígado y del músculo), de material de construcción (la celulosa de las plantas) y de etiqueta: muchas células se reconocen por los azúcares que llevan pegados por fuera.",
+        "example": "La glucosa: seis carbonos, doce hidrógenos y seis oxígenos. En el agua casi toda se cierra en un anillo de cinco carbonos y un oxígeno, que es la forma que se ve aquí."
+      },
+      "lipids": {
+        "name": "Lípidos (grasas y parientes)",
+        "what": "Moléculas con mucha parte de carbono e hidrógeno, y por eso no se mezclan con el agua. En el grupo caben cosas muy distintas: grasas y aceites, los fosfolípidos de las membranas y los esteroles, como el colesterol.",
+        "does": "Forman la frontera de la célula: los fosfolípidos se ordenan en una doble capa que separa el dentro del fuera. Además guardan energía muy concentrada y son el punto de partida de mensajeros como las hormonas esteroideas.",
+        "example": "El colesterol: veintisiete carbonos en cuatro anillos pegados y una cola. Se encaja entre los fosfolípidos de la membrana animal y le da consistencia, y es la pieza con la que el cuerpo fabrica hormonas esteroideas y vitamina D."
+      },
+      "proteins": {
+        "name": "Proteínas",
+        "what": "Cadenas de aminoácidos —veinte distintos— unidos uno detrás de otro por enlaces peptídicos. La cadena se pliega en una forma concreta, y esa forma es lo que hace que la proteína funcione.",
+        "does": "Hacen casi todo el trabajo de la célula: aceleran reacciones (las enzimas), transportan sustancias, sostienen y mueven, reconocen y avisan. Las instrucciones para fabricarlas están en el ADN.",
+        "example": "La hemoglobina, la proteína que lleva el oxígeno por la sangre. Son cuatro cadenas; aquí se ve una de las alfa, de 141 aminoácidos, tal como se midió en la entrada 2HHB del PDB. Cada cadena lleva dentro un grupo hemo."
+      },
+      "nucleic_acids": {
+        "name": "Ácidos nucleicos",
+        "what": "Cadenas de nucleótidos, y cada nucleótido son tres piezas: un azúcar, un fosfato y una base. En el ADN el azúcar es desoxirribosa y las bases son A, C, G y T; en el ARN el azúcar es ribosa y en vez de T hay U.",
+        "does": "Guardan las instrucciones y las llevan de un sitio a otro. El ADN las guarda y las copia cuando la célula se divide; el ARN copia el trozo que hace falta y lo lleva al ribosoma, que lo lee para fabricar una proteína.",
+        "example": "El ADN: dos hebras enrolladas una sobre otra, con las bases hacia dentro. A se empareja siempre con T (dos puentes de hidrógeno) y G con C (tres). Aquí hay diez pares de bases de la forma B, la que tiene el ADN dentro de la célula."
+      }
+    },
+    "molecules": {
+      "glucose": {
+        "name": "Glucosa",
+        "text": "El azúcar que la sangre reparte por todo el cuerpo y que casi todas las células saben quemar."
+      },
+      "cholesterol": {
+        "name": "Colesterol",
+        "text": "Un esterol: cuatro anillos de carbono y una cola. Está en la membrana de todas las células animales."
+      },
+      "hemoglobin": {
+        "name": "Hemoglobina (cadena alfa)",
+        "text": "Una de las cuatro cadenas de la hemoglobina humana, de la estructura 2HHB. Se ve sin hidrógenos: con ellos pasaría de 2.000 átomos."
+      },
+      "heme": {
+        "name": "Grupo hemo",
+        "text": "No es una proteína: es la pieza que la hemoglobina lleva dentro. Un anillo plano con un átomo de hierro en el centro, y es ese hierro el que agarra el oxígeno."
+      },
+      "dna": {
+        "name": "ADN (doble hélice)",
+        "text": "Diez pares de bases de la doble hélice, con todos sus átomos: el esqueleto de azúcar y fosfato por fuera y las bases emparejadas por dentro."
+      }
+    }
+  },
   "anatomy": {
-    "missing":"«Cuerpo humano» todavía no está preparado en este ordenador ({path}). Se prepara una vez con tools/build_anatomy (ver el README).",
+    "missing": "«Cuerpo humano» todavía no está preparado en este ordenador ({path}). Se prepara una vez con tools/build_anatomy (ver el README).",
     "old": "«Cuerpo humano» se preparó con una versión anterior. Vuelve a ejecutar tools/build_anatomy.",
     "ask_search": "Parte del cuerpo (p. ej. corazón, fémur, bíceps; también en inglés): ",
     "no_results": "No hay ninguna parte del cuerpo que se llame «{text}». Prueba con otra palabra (también en inglés).",

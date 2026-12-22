@@ -26,7 +26,8 @@
       "microscope": "3D microscope: from the helix to the quarks",
       "protein": "3D protein: from DNA to structure",
       "database": "Database of real genes (NCBI and ClinVar)",
-      "anatomy": "Human body: 3D anatomy, cells and genes"
+      "anatomy": "Human body: 3D anatomy, cells and genes",
+      "chemistry": "Chemistry of the cell: the pieces in 3D"
     },
     "tools": {
       "find": "Find a sequence",
@@ -1522,8 +1523,82 @@
     "genes": "Built-in genes",
     "source": "Our own text, based on the US National Cancer Institute (NCI)."
   },
+  "cell_chemistry": {
+    "title": "Chemistry of the cell",
+    "lead": "A cell is mostly water and four families of molecules. Those four families make up its fuel, its membrane, its machinery and its instructions.",
+    "pieces": {
+      "title": "The pieces",
+      "intro": "Carbohydrates, lipids, proteins and nucleic acids. Almost every large molecule in a cell is a chain of small repeating pieces: sugars, fatty acids, amino acids and nucleotides."
+    },
+    "what": "What it is",
+    "does": "What it is for",
+    "example": "An example",
+    "molecule": "The molecule in 3D",
+    "choose": "Which family do you want to see? ",
+    "view3d": "See the molecule in 3D",
+    "only_web": "You can spin this example's molecule on the website, in the «Chemistry of the cell» section.",
+    "formula": "Formula: {formula}",
+    "entry": "Data bank code: {entry}",
+    "coordinates": "Coordinates: {license}",
+    "sources": "Sources",
+    "atom": "{element} · {name}",
+    "disclaimer": "This is science outreach: DNAinvent explains what these molecules are like, not what to eat or take. There are no diets, doses, supplements or medical advice here.",
+    "size": {
+      "atoms": "{atoms} atoms and {bonds} bonds",
+      "residues": "{residues} amino acids · {atoms} atoms (without hydrogens)",
+      "pairs": "{pairs} base pairs · {atoms} atoms"
+    },
+    "families": {
+      "carbohydrates": {
+        "name": "Carbohydrates (sugars)",
+        "what": "Molecules of carbon, hydrogen and oxygen, with roughly one oxygen atom per carbon. The smallest ones are single-piece sugars such as glucose; joined into chains they make starch, glycogen or cellulose.",
+        "does": "They are the cell's quick fuel: breaking their bonds releases energy. They are also a store (the glycogen in liver and muscle), a building material (the cellulose of plants) and a label: many cells are recognised by the sugars attached to their outside.",
+        "example": "Glucose: six carbons, twelve hydrogens and six oxygens. In water almost all of it closes into a ring of five carbons and one oxygen, which is the shape shown here."
+      },
+      "lipids": {
+        "name": "Lipids (fats and relatives)",
+        "what": "Molecules made largely of carbon and hydrogen, which is why they do not mix with water. The group holds very different things: fats and oils, the phospholipids of membranes, and sterols such as cholesterol.",
+        "does": "They form the cell's border: phospholipids line up in a double layer that separates inside from outside. They also store very concentrated energy and are the starting point for messengers such as the steroid hormones.",
+        "example": "Cholesterol: twenty-seven carbons in four fused rings plus a tail. It sits between the phospholipids of an animal membrane and gives it body, and it is the piece the body builds steroid hormones and vitamin D from."
+      },
+      "proteins": {
+        "name": "Proteins",
+        "what": "Chains of amino acids —twenty different ones— joined one after another by peptide bonds. The chain folds into a particular shape, and that shape is what makes the protein work.",
+        "does": "They do almost all the cell's work: they speed up reactions (enzymes), carry substances, hold things together and move them, recognise and signal. The instructions to build them are in the DNA.",
+        "example": "Haemoglobin, the protein that carries oxygen in the blood. It has four chains; here you see one of the alpha chains, 141 amino acids long, as measured in PDB entry 2HHB. Each chain holds a haem group inside."
+      },
+      "nucleic_acids": {
+        "name": "Nucleic acids",
+        "what": "Chains of nucleotides, and every nucleotide is three pieces: a sugar, a phosphate and a base. In DNA the sugar is deoxyribose and the bases are A, C, G and T; in RNA the sugar is ribose and U replaces T.",
+        "does": "They keep the instructions and carry them from place to place. DNA stores them and copies them when the cell divides; RNA copies the piece that is needed and takes it to the ribosome, which reads it to build a protein.",
+        "example": "DNA: two strands wound around each other with the bases facing inwards. A always pairs with T (two hydrogen bonds) and G with C (three). Here are ten base pairs of B-form DNA, the shape DNA has inside the cell."
+      }
+    },
+    "molecules": {
+      "glucose": {
+        "name": "Glucose",
+        "text": "The sugar the blood delivers around the body and that almost every cell knows how to burn."
+      },
+      "cholesterol": {
+        "name": "Cholesterol",
+        "text": "A sterol: four carbon rings and a tail. It is in the membrane of every animal cell."
+      },
+      "hemoglobin": {
+        "name": "Haemoglobin (alpha chain)",
+        "text": "One of the four chains of human haemoglobin, from structure 2HHB. It is shown without hydrogens: with them it would pass 2,000 atoms."
+      },
+      "heme": {
+        "name": "Haem group",
+        "text": "It is not a protein: it is the piece haemoglobin carries inside. A flat ring with an iron atom in the middle, and it is that iron that grabs the oxygen."
+      },
+      "dna": {
+        "name": "DNA (double helix)",
+        "text": "Ten base pairs of the double helix with all their atoms: the sugar-phosphate backbone outside and the paired bases inside."
+      }
+    }
+  },
   "anatomy": {
-    "missing":"\"Human body\" is not set up on this computer yet ({path}). Set it up once with tools/build_anatomy (see the README).",
+    "missing": "\"Human body\" is not set up on this computer yet ({path}). Set it up once with tools/build_anatomy (see the README).",
     "old": "\"Human body\" was set up with an older version. Run tools/build_anatomy again.",
     "ask_search": "Body part (e.g. heart, femur, biceps): ",
     "no_results": "No body part is called \"{text}\". Try another word.",

@@ -10,7 +10,8 @@ import textwrap
 
 from colorama import Fore, Style, init
 
-from dnainvent import DNAinventError, alignment, anatomy, bits, cancer_cells, crispr, karyotype, sequences, tools
+from dnainvent import (DNAinventError, alignment, anatomy, bits, cancer_cells, cell_chemistry, crispr,
+                       karyotype, sequences, tools)
 from dnainvent.anatomy import cards as body_cards
 from dnainvent.anatomy import cell_families
 from dnainvent.anatomy.systems import SYSTEMS
@@ -1808,6 +1809,86 @@ def print_cell_family(family: dict):
           + paragraph(tr("anatomy.families.source")) + Style.RESET_ALL)
 
 
+# ---------- Química de la célula (#69) ----------
+
+def option_chemistry():
+    """Las cuatro familias de moléculas con las que está hecha una célula, con su ejemplo."""
+    families = cell_chemistry.families()
+    while True:
+        print("\n        " + tr("cell_chemistry.title"))
+        print(paragraph(tr("cell_chemistry.lead")))
+        print("\n  " + Style.BRIGHT + tr("cell_chemistry.pieces.title") + Style.RESET_ALL)
+        print(paragraph(tr("cell_chemistry.pieces.intro")) + "\n")
+        for number, family in enumerate(families, start=1):
+            print(f"    {number:>2}] {chemistry_name(family['key'])}")
+        chosen = pick(families, "cell_chemistry.choose")
+        if chosen is None:
+            return
+        print_chemistry_family(chosen)
+        offer_chemistry_3d(chosen)
+
+
+def chemistry_name(key: str) -> str:
+    return tr(f"cell_chemistry.families.{key}.name")
+
+
+def print_chemistry_family(family: dict):
+    key = family["key"]
+    card_header(chemistry_name(key), tr("cell_chemistry.title"))
+    print(paragraph(tr(f"cell_chemistry.families.{key}.what")))
+    for part in ("does", "example"):
+        print("\n  " + Style.BRIGHT + tr(f"cell_chemistry.{part}") + Style.RESET_ALL)
+        print(paragraph(tr(f"cell_chemistry.families.{key}.{part}")))
+    print("\n  " + Style.BRIGHT + tr("cell_chemistry.molecule") + Style.RESET_ALL)
+    for info in family["molecules"]:
+        print_chemistry_molecule(info)
+    print(" " + "─" * CARD_WIDTH)
+    print(Style.DIM + paragraph(tr("cell_chemistry.disclaimer")) + "\n  "
+          + tr("cell_chemistry.sources") + "\n"
+          + "\n".join(f"   {url}" for url in family["sources"]) + Style.RESET_ALL)
+
+
+def print_chemistry_molecule(info: dict):
+    """Una molécula de ejemplo: qué es, su fórmula y de dónde salen sus coordenadas."""
+    key = info["key"]
+    print(f"   · {Fore.CYAN}{tr(f'cell_chemistry.molecules.{key}.name')}{Style.RESET_ALL}")
+    print(paragraph(tr(f"cell_chemistry.molecules.{key}.text"), indent="     "))
+    details = []
+    if info["formula"]:
+        details.append(tr("cell_chemistry.formula", formula=info["formula"]))
+    if info["entry"]:
+        details.append(tr("cell_chemistry.entry", entry=info["entry"]))
+    details.append(tr("cell_chemistry.coordinates", license=info["license"]))
+    print(Style.DIM + paragraph(" · ".join(details), indent="     ") + Style.RESET_ALL)
+
+
+# El microscopio de escritorio sabe abrir ADN y archivos PDB; las moléculas pequeñas (glucosa,
+# colesterol, hemo) todavía no, así que de esas se dice dónde se pueden girar.
+CHEMISTRY_3D = ("proteins", "nucleic_acids")
+
+
+def offer_chemistry_3d(family: dict):
+    if family["key"] not in CHEMISTRY_3D:
+        print(Style.DIM + paragraph(tr("cell_chemistry.only_web")) + Style.RESET_ALL)
+        return
+    options = [("1", tr("cell_chemistry.view3d"))]
+    while card_choice(options) != "0":
+        open_chemistry_3d(family["key"])
+
+
+def open_chemistry_3d(key: str):
+    if key == "nucleic_acids":
+        explore_in_3d(cell_chemistry.DNA_EXAMPLE)
+        return
+    missing = launcher.missing_dependencies()
+    if missing:
+        error(tr("microscope.missing", packages=missing))
+        print(tr("microscope.install"))
+        return
+    launcher.open_pdb_microscope(cell_chemistry.HEMOGLOBIN_FILE, tr.language)
+    print(tr("microscope.opening"))
+
+
 def anatomy_search():
     conn = anatomy_conn()
     if conn is None:
@@ -2183,6 +2264,7 @@ def run(language: str | None = None) -> None:
             "8": ("menu.main.protein", option_protein),
             "9": ("menu.main.database", database_menu),
             "A": ("menu.main.anatomy", anatomy_menu),
+            "Q": ("menu.main.chemistry", option_chemistry),
             "*": ("menu.main.tools", tools_menu),
             "L": ("menu.main.language", option_language),
         }, back_key="menu.main.exit")
