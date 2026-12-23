@@ -1,6 +1,8 @@
 """El visor 3D de «Cuerpo humano» (bodyviewer) con el cuerpo de juguete de test_anatomy.py.
 Lo que dibuja solo se prueba si hay OpenGL sin pantalla (EGL); si no, se salta."""
 
+import sys
+
 import numpy as np
 import pytest
 
@@ -88,17 +90,25 @@ def test_family_places(built):
     assert cell_families.places(conn, "fat", "bodyparts3d", "es") is None
 
 
+# El dibujo va en un proceso aparte (#100): el contexto EGL de este test y el de los tests del
+# microscopio (que con pantalla abren GLX) no pueden convivir en el mismo proceso; juntos cortaban
+# la suite entera sin dar resultado. El hijo hace las mismas comprobaciones y sale con
+# NO_GL si no hay OpenGL sin pantalla; si falla o se cae, el test lo dice con su salida.
+NO_GL = 77
+
+
 def gl_context():
-    moderngl = pytest.importorskip("moderngl")
+    import moderngl
     try:
         return moderngl.create_standalone_context(backend="egl")
     except Exception:
-        pytest.skip("sin OpenGL sin pantalla (EGL)")
+        raise SystemExit(NO_GL)
 
 
-def test_render_and_pick(built):
+def render_and_pick():
+    """Lo que se comprueba dentro del proceso hijo, con el cuerpo de DNAINVENT_ANATOMY."""
     from bodyviewer.renderer import HIDDEN, SELECTED, Renderer
-    _, scene = built
+    scene = load_scene(anatomy.meshes_dir())
     ctx = gl_context()
     r = Renderer(ctx, scene)
     cam = OrbitCamera(scene.radius)
@@ -123,3 +133,22 @@ def test_render_and_pick(built):
     assert [r.state[n, 3] for n in (one, other)] == [SELECTED, HIDDEN] and r.state[femur, 3] not in (HIDDEN, SELECTED)
     r.light_off()
     assert r.visible_systems == layers and not r.selected                # las capas, como estaban
+
+
+def test_render_and_pick(built):
+    import os
+    import subprocess
+    from pathlib import Path
+    pytest.importorskip("moderngl")
+    here = Path(__file__).resolve().parent
+    env = dict(os.environ)                       # lleva DNAINVENT_ANATOMY, puesto por «built»
+    env["PYTHONPATH"] = os.pathsep.join([str(here.parent), str(here), env.get("PYTHONPATH", "")])
+    done = subprocess.run([sys.executable, str(Path(__file__).resolve()), "render_and_pick"],
+                          cwd=here.parent, env=env, capture_output=True, text=True, timeout=300)
+    if done.returncode == NO_GL:
+        pytest.skip("sin OpenGL sin pantalla (EGL)")
+    assert done.returncode == 0, f"el proceso de dibujo salió con {done.returncode}:\n{done.stdout}\n{done.stderr}"
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["render_and_pick"]:
+    render_and_pick()
