@@ -1846,9 +1846,11 @@ def perturbation_notice() -> str:
 
 def perturbation_what(item: dict) -> str:
     """«Se apaga el gen TP53 con CRISPRi», o el fármaco con su dosis."""
-    text = tr(f"cell_perturbations.kinds.{item['tipo']}", name=item["perturbacion"])
-    if item.get("dosis"):
-        text += " " + tr("cell_perturbations.dose", dose=item["dosis"])
+    kind = cell_perturbations.kind(item)        # una clase desconocida usa el texto general
+    text = tr(f"cell_perturbations.kinds.{kind}", name=item["perturbacion"])
+    dose = cell_perturbations.dose(item)
+    if dose:
+        text += " " + tr("cell_perturbations.dose", dose=dose)
     return text
 
 

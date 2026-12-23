@@ -1607,7 +1607,8 @@
     "what": "What is done to it",
     "kinds": {
       "crispri": "The {name} gene is silenced with CRISPRi: the gene is still there, but the cell almost stops reading it.",
-      "farmaco": "It is given the drug {name}."
+      "farmaco": "It is given the drug {name}.",
+      "other": "It is given {name}."
     },
     "dose": "Dose: {dose}",
     "up": "Genes that go up",

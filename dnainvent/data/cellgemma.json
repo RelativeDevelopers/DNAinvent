@@ -16,6 +16,278 @@
  ],
  "ejemplos": [
   {
+   "id": "abl1-crispri-k562",
+   "titulo": {
+    "es": "Apagar ABL1 en la línea celular K562",
+    "ca": "Apagar ABL1 en la línia cel·lular K562",
+    "en": "Silencing ABL1 in the K562 cell line"
+   },
+   "tipo": "crispri",
+   "dataset": "k562",
+   "linea": "K562",
+   "perturbacion": "ABL1",
+   "dosis": null,
+   "genes_catalogo": [
+    "ABL1",
+    "BCR"
+   ],
+   "celulas": 1,
+   "suben": [
+    {
+     "gen": "TXNIP",
+     "veces": 1,
+     "lfc": 0.812
+    },
+    {
+     "gen": "BTG1",
+     "veces": 1,
+     "lfc": 0.78
+    },
+    {
+     "gen": "MDK",
+     "veces": 1,
+     "lfc": 0.762
+    },
+    {
+     "gen": "FAM83A",
+     "veces": 1,
+     "lfc": 0.747
+    },
+    {
+     "gen": "SLC3A2",
+     "veces": 1,
+     "lfc": 0.707
+    },
+    {
+     "gen": "GANAB",
+     "veces": 1,
+     "lfc": 0.661
+    },
+    {
+     "gen": "ORAI3",
+     "veces": 1,
+     "lfc": 0.646
+    },
+    {
+     "gen": "DDIT4",
+     "veces": 1,
+     "lfc": 0.645
+    },
+    {
+     "gen": "KDM6B",
+     "veces": 1,
+     "lfc": 0.633
+    },
+    {
+     "gen": "PHGDH",
+     "veces": 1,
+     "lfc": 0.617
+    },
+    {
+     "gen": "COLGALT2",
+     "veces": 1,
+     "lfc": 0.605
+    },
+    {
+     "gen": "SERPINB6",
+     "veces": 1,
+     "lfc": 0.604
+    },
+    {
+     "gen": "CALB1",
+     "veces": 1,
+     "lfc": 0.601
+    },
+    {
+     "gen": "GDF15",
+     "veces": 1,
+     "lfc": 0.568
+    },
+    {
+     "gen": "SH3BGRL3",
+     "veces": 1,
+     "lfc": 0.566
+    },
+    {
+     "gen": "DDIT3",
+     "veces": 1,
+     "lfc": 0.562
+    },
+    {
+     "gen": "GYPC",
+     "veces": 1,
+     "lfc": 0.541
+    },
+    {
+     "gen": "TRIB3",
+     "veces": 1,
+     "lfc": 0.541
+    },
+    {
+     "gen": "PRDX5",
+     "veces": 1,
+     "lfc": 0.529
+    },
+    {
+     "gen": "IGFBP2",
+     "veces": 1,
+     "lfc": 0.524
+    },
+    {
+     "gen": "MAP1B",
+     "veces": 1,
+     "lfc": 0.519
+    },
+    {
+     "gen": "CD63",
+     "veces": 1,
+     "lfc": 0.497
+    },
+    {
+     "gen": "ATF4",
+     "veces": 1,
+     "lfc": 0.474
+    },
+    {
+     "gen": "S100A11",
+     "veces": 1,
+     "lfc": 0.469
+    },
+    {
+     "gen": "ERP29",
+     "veces": 1,
+     "lfc": 0.45
+    }
+   ],
+   "bajan": [
+    {
+     "gen": "HSPD1",
+     "veces": 1,
+     "lfc": -1.022
+    },
+    {
+     "gen": "PTMA",
+     "veces": 1,
+     "lfc": -0.996
+    },
+    {
+     "gen": "PRMT1",
+     "veces": 1,
+     "lfc": -0.992
+    },
+    {
+     "gen": "SERBP1",
+     "veces": 1,
+     "lfc": -0.989
+    },
+    {
+     "gen": "HSPE1",
+     "veces": 1,
+     "lfc": -0.958
+    },
+    {
+     "gen": "UQCRQ",
+     "veces": 1,
+     "lfc": -0.939
+    },
+    {
+     "gen": "MRPL12",
+     "veces": 1,
+     "lfc": -0.919
+    },
+    {
+     "gen": "CDC45",
+     "veces": 1,
+     "lfc": -0.911
+    },
+    {
+     "gen": "TUBA1B",
+     "veces": 1,
+     "lfc": -0.886
+    },
+    {
+     "gen": "MCM7",
+     "veces": 1,
+     "lfc": -0.861
+    },
+    {
+     "gen": "TOMM40",
+     "veces": 1,
+     "lfc": -0.854
+    },
+    {
+     "gen": "CCT6A",
+     "veces": 1,
+     "lfc": -0.834
+    },
+    {
+     "gen": "MCM4",
+     "veces": 1,
+     "lfc": -0.82
+    },
+    {
+     "gen": "H2AZ1",
+     "veces": 1,
+     "lfc": -0.801
+    },
+    {
+     "gen": "ANP32B",
+     "veces": 1,
+     "lfc": -0.8
+    },
+    {
+     "gen": "H1-2",
+     "veces": 1,
+     "lfc": -0.794
+    },
+    {
+     "gen": "ACAT2",
+     "veces": 1,
+     "lfc": -0.79
+    },
+    {
+     "gen": "HMGB1",
+     "veces": 1,
+     "lfc": -0.79
+    },
+    {
+     "gen": "NME4",
+     "veces": 1,
+     "lfc": -0.788
+    },
+    {
+     "gen": "KPNB1",
+     "veces": 1,
+     "lfc": -0.767
+    },
+    {
+     "gen": "POLR3K",
+     "veces": 1,
+     "lfc": -0.767
+    },
+    {
+     "gen": "SNRNP25",
+     "veces": 1,
+     "lfc": -0.757
+    },
+    {
+     "gen": "CKB",
+     "veces": 1,
+     "lfc": -0.751
+    },
+    {
+     "gen": "HSPA8",
+     "veces": 1,
+     "lfc": -0.749
+    },
+    {
+     "gen": "PHB1",
+     "veces": 1,
+     "lfc": -0.742
+    }
+   ]
+  },
+  {
    "id": "tp53-crispri-k562",
    "titulo": {
     "es": "Apagar TP53 con CRISPRi",

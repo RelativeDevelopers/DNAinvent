@@ -1607,7 +1607,8 @@
     "what": "Qué se le hace",
     "kinds": {
       "crispri": "Se apaga el gen {name} con CRISPRi: el gen sigue ahí, pero la célula casi deja de leerlo.",
-      "farmaco": "Se le da el fármaco {name}."
+      "farmaco": "Se le da el fármaco {name}.",
+      "other": "Se le aplica {name}."
     },
     "dose": "Dosis: {dose}",
     "up": "Genes que suben",

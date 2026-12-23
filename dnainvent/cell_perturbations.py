@@ -28,8 +28,10 @@ _HERE = Path(__file__).parent
 DATA_FILE = _HERE / "data" / "cellgemma.json"
 
 # Las dos clases de perturbación que trae el precálculo: apagar un gen con CRISPRi, o un fármaco
-# a una dosis. El JSON las llama así ("tipo").
+# a una dosis. El JSON las llama así ("tipo"). Si algún día llega otra, se enseña con el texto
+# general (OTHER_KIND), nunca con la clave interna en pantalla.
 KINDS = ("crispri", "farmaco")
+OTHER_KIND = "other"
 LANGUAGES = ("es", "ca", "en")
 FALLBACK_LANGUAGE = "en"
 
@@ -81,6 +83,24 @@ def computed_on() -> str:
 
 def version() -> int:
     return data()["version"]
+
+
+def kind(item: dict) -> str:
+    """'crispri', 'farmaco' o 'other' si un precálculo nuevo trae una clase que no conocemos.
+
+    Así la pantalla siempre tiene un texto que enseñar y nunca sale la clave del JSON.
+    """
+    return item["tipo"] if item["tipo"] in KINDS else OTHER_KIND
+
+
+def dose(item: dict) -> str | None:
+    """La dosis tal como se escribe ('1 µM'), o None si la perturbación no lleva dosis.
+
+    El cuaderno de Colab la guarda en ASCII («1 uM») porque sale del nombre del conjunto de
+    datos; en pantalla se enseña con la micra de verdad.
+    """
+    value = item.get("dosis")
+    return value.replace("uM", "µM") if value else None
 
 
 def catalog_genes(item: dict) -> list[str]:
