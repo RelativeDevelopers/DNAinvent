@@ -1614,6 +1614,7 @@
     "up": "Genes that go up",
     "down": "Genes that go down",
     "change_help": "The number next to each gene is the change the model predicts (log2): above 0 it is read more than in an untouched cell, below 0 it is read less.",
+    "columns_help": "The two columns are the model's call: it says which genes go up and which go down. The number beside each one is worked out separately, by the translator of this dataset, and when the effect is small the two do not always agree. That is why a gene can turn up among the ones that go up with a zero or a negative number: it means that gene changes very little, not that something is broken.",
     "genes": "Genes of this example with a card in DNAinvent",
     "model": "Model {model} · prediction of {date} · data version {version}",
     "credits": "Credits: model and datasets",

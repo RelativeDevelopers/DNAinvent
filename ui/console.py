@@ -1866,7 +1866,10 @@ def print_perturbation(item: dict):
     print("\n  " + Style.BRIGHT + tr("cell_perturbations.what") + Style.RESET_ALL)
     print(paragraph(perturbation_what(item)))
     print_perturbation_genes(item)
-    print(Style.DIM + paragraph(tr("cell_perturbations.change_help")) + Style.RESET_ALL)
+    # Debajo de las columnas, en gris: explica el número y por qué a veces no va con su columna.
+    # Secundario a propósito; el aviso de que es una simulación de IA es el que manda.
+    print(Style.DIM + paragraph(tr("cell_perturbations.change_help")) + "\n"
+          + paragraph(tr("cell_perturbations.columns_help")) + Style.RESET_ALL)
     print(" " + "─" * CARD_WIDTH)
     print(Style.DIM + "  " + tr("cell_perturbations.model",
                                 model=cell_perturbations.model(),

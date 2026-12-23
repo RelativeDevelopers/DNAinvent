@@ -127,7 +127,8 @@ def test_every_text_of_the_section_is_translated(language):
     keys = ["cell_perturbations.title", "cell_perturbations.lead", "cell_perturbations.choose",
             "cell_perturbations.empty", "cell_perturbations.cell_line", "cell_perturbations.what",
             "cell_perturbations.dose", "cell_perturbations.up", "cell_perturbations.down",
-            "cell_perturbations.change_help", "cell_perturbations.genes",
+            "cell_perturbations.change_help", "cell_perturbations.columns_help",
+            "cell_perturbations.genes",
             "cell_perturbations.model", "cell_perturbations.credits",
             "menu.anatomy.perturbations"]
     keys += [f"cell_perturbations.kinds.{kind}" for kind in cp.KINDS + (cp.OTHER_KIND,)]
@@ -202,6 +203,18 @@ def test_console_shows_the_repeated_abl1_example(monkeypatch, capsys):
     assert cp.title(cp.example("abl1-crispri-k562"), "es") in out
     assert "TXNIP" in out and "+0,81" in out and "HSPD1" in out and "-1,02" in out
     assert "Se apaga el gen ABL1 con CRISPRi" in flat(out)
+
+
+def test_console_explains_a_gene_that_goes_against_its_column(monkeypatch, capsys):
+    """Un gen puede salir en «suben» con un cero o un número negativo: hay que contarlo, no
+    esconderlo. Va debajo de las columnas, sin nada que desplegar, y en gris: el aviso de que es
+    una simulación de IA es el que manda."""
+    out = flat(console_screen(monkeypatch, capsys, [choice("tp53-crispri-k562"), ""]))
+    assert "Las dos columnas las decide el modelo" in out
+    assert "no que haya un fallo" in out
+    # el ejemplo tiene de verdad genes así: por eso hace falta la frase
+    tp53 = cp.example("tp53-crispri-k562")
+    assert [gene for gene in tp53["suben"] if gene["lfc"] <= 0]
 
 
 def test_console_always_shows_the_notice(monkeypatch, capsys):

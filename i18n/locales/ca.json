@@ -1614,6 +1614,7 @@
     "up": "Gens que pugen",
     "down": "Gens que baixen",
     "change_help": "El número de cada gen és el canvi que prediu el model (log2): per sobre de 0 es llegeix més que en una cèl·lula sense tocar, i per sota, menys.",
+    "columns_help": "Les dues columnes les decideix el model: diu quins gens pugen i quins baixen. El número del costat el calcula a part el traductor d'aquest conjunt de dades, i quan l'efecte és petit tots dos no sempre coincideixen. Per això algun gen pot sortir a «pugen» amb un zero o amb un número negatiu: vol dir que aquest gen canvia poc, no que hi hagi cap error.",
     "genes": "Gens d'aquest exemple amb fitxa a DNAinvent",
     "model": "Model {model} · predicció del {date} · dades versió {version}",
     "credits": "Crèdits: model i conjunts de dades",

@@ -1614,6 +1614,7 @@
     "up": "Genes que suben",
     "down": "Genes que bajan",
     "change_help": "El número de cada gen es el cambio que predice el modelo (log2): por encima de 0 se lee más que en una célula sin tocar, y por debajo, menos.",
+    "columns_help": "Las dos columnas las decide el modelo: dice qué genes suben y cuáles bajan. El número de al lado lo calcula aparte el traductor de este conjunto de datos, y cuando el efecto es pequeño los dos no siempre coinciden. Por eso algún gen puede salir en «suben» con un cero o con un número negativo: significa que ese gen cambia poco, no que haya un fallo.",
     "genes": "Genes de este ejemplo con ficha en DNAinvent",
     "model": "Modelo {model} · predicción del {date} · datos versión {version}",
     "credits": "Créditos: modelo y conjuntos de datos",
