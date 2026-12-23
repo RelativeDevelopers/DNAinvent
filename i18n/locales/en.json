@@ -61,7 +61,8 @@
       "viewer": "Open the body in 3D",
       "last": "Card of what you last picked in the 3D viewer",
       "body": "Choose the body (now: {body})",
-      "families": "Cell types (11 cards)"
+      "families": "Cell types (11 cards)",
+      "perturbations": "What happens to a cell (AI prediction)"
     }
   },
   "common": {
@@ -1595,6 +1596,29 @@
         "name": "DNA (double helix)",
         "text": "Ten base pairs of the double helix with all their atoms: the sugar-phosphate backbone outside and the paired bases inside."
       }
+    }
+  },
+  "cell_perturbations": {
+    "title": "What happens to a cell",
+    "lead": "Take a laboratory cell line, silence one of its genes with CRISPRi or give it a drug, and an artificial intelligence model predicts which genes are read more and which are read less. The predictions are worked out beforehand and saved: nothing is computed here.",
+    "choose": "Pick an example (Enter to go back): ",
+    "empty": "No example has been saved yet.",
+    "cell_line": "Cell line",
+    "what": "What is done to it",
+    "kinds": {
+      "crispri": "The {name} gene is silenced with CRISPRi: the gene is still there, but the cell almost stops reading it.",
+      "farmaco": "It is given the drug {name}."
+    },
+    "dose": "Dose: {dose}",
+    "up": "Genes that go up",
+    "down": "Genes that go down",
+    "change_help": "The number next to each gene is the change the model predicts (log2): above 0 it is read more than in an untouched cell, below 0 it is read less.",
+    "genes": "Genes of this example with a card in DNAinvent",
+    "model": "Model {model} · prediction of {date} · data version {version}",
+    "credits": "Credits: model and datasets",
+    "lines": {
+      "K562": "K562 are cells from a human leukaemia, grown in laboratories since 1975. They carry the Philadelphia chromosome, the one that joins BCR to ABL1.",
+      "A549": "A549 are cells from a human lung cancer, among the most widely used in the world for testing drugs."
     }
   },
   "anatomy": {

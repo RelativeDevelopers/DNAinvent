@@ -1,0 +1,1105 @@
+{
+ "version": 1,
+ "modelo": "google/cellgemma-e4b",
+ "fecha": "2026-12-23",
+ "aviso": {
+  "es": "Simulación de un modelo de IA con fines divulgativos. No es un resultado de laboratorio ni consejo médico, y no sirve para diagnóstico ni para decisiones médicas.",
+  "ca": "Simulació d'un model d'IA amb finalitats divulgatives. No és un resultat de laboratori ni consell mèdic, i no serveix per a diagnòstic ni per a decisions mèdiques.",
+  "en": "Simulation from an AI model, for science communication. Not a laboratory result and not medical advice; not for diagnosis or medical decisions."
+ },
+ "creditos": [
+  "google/cellgemma-e4b (Apache 2.0)",
+  "Tahoe-100M",
+  "Nadig & Replogle Perturb-seq (K562)",
+  "CZ CELLxGENE",
+  "Human Cell Atlas"
+ ],
+ "ejemplos": [
+  {
+   "id": "tp53-crispri-k562",
+   "titulo": {
+    "es": "Apagar TP53 con CRISPRi",
+    "ca": "Apagar TP53 amb CRISPRi",
+    "en": "Silencing TP53 with CRISPRi"
+   },
+   "tipo": "crispri",
+   "dataset": "k562",
+   "linea": "K562",
+   "perturbacion": "TP53",
+   "dosis": null,
+   "genes_catalogo": [
+    "TP53"
+   ],
+   "celulas": 1,
+   "suben": [
+    {
+     "gen": "SLC7A8",
+     "veces": 2,
+     "lfc": 0.223
+    },
+    {
+     "gen": "CPXM1",
+     "veces": 2,
+     "lfc": 0.245
+    },
+    {
+     "gen": "FAM210B",
+     "veces": 2,
+     "lfc": 0.082
+    },
+    {
+     "gen": "TUBA1A",
+     "veces": 2,
+     "lfc": 0.12
+    },
+    {
+     "gen": "CBX5",
+     "veces": 2,
+     "lfc": 0.169
+    },
+    {
+     "gen": "FAM83A",
+     "veces": 2,
+     "lfc": -0.108
+    },
+    {
+     "gen": "PSAP",
+     "veces": 2,
+     "lfc": 0.159
+    },
+    {
+     "gen": "FAM234A",
+     "veces": 2,
+     "lfc": 0.062
+    },
+    {
+     "gen": "H1-2",
+     "veces": 2,
+     "lfc": -0.164
+    },
+    {
+     "gen": "KCNH3",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "BEX2",
+     "veces": 1,
+     "lfc": 0.568
+    },
+    {
+     "gen": "CST3",
+     "veces": 1,
+     "lfc": 0.511
+    },
+    {
+     "gen": "R3HDM4",
+     "veces": 1,
+     "lfc": 0.492
+    },
+    {
+     "gen": "SH3BGRL3",
+     "veces": 1,
+     "lfc": 0.673
+    },
+    {
+     "gen": "MDK",
+     "veces": 1,
+     "lfc": 0.59
+    },
+    {
+     "gen": "ACSM3",
+     "veces": 1,
+     "lfc": 0.547
+    },
+    {
+     "gen": "POLR3GL",
+     "veces": 1,
+     "lfc": 0.492
+    },
+    {
+     "gen": "SELENOW",
+     "veces": 1,
+     "lfc": 0.373
+    },
+    {
+     "gen": "GYPB",
+     "veces": 1,
+     "lfc": 0.505
+    },
+    {
+     "gen": "SLC25A37",
+     "veces": 1,
+     "lfc": 0.468
+    },
+    {
+     "gen": "BLVRB",
+     "veces": 1,
+     "lfc": 0.438
+    },
+    {
+     "gen": "PPIC",
+     "veces": 1,
+     "lfc": 0.434
+    },
+    {
+     "gen": "TRAPPC6A",
+     "veces": 1,
+     "lfc": 0.445
+    },
+    {
+     "gen": "NENF",
+     "veces": 1,
+     "lfc": 0.345
+    },
+    {
+     "gen": "HBZ",
+     "veces": 1,
+     "lfc": 0.461
+    }
+   ],
+   "bajan": [
+    {
+     "gen": "NCL",
+     "veces": 2,
+     "lfc": -0.232
+    },
+    {
+     "gen": "TOMM40",
+     "veces": 2,
+     "lfc": -0.193
+    },
+    {
+     "gen": "PPA1",
+     "veces": 2,
+     "lfc": -0.181
+    },
+    {
+     "gen": "SET",
+     "veces": 2,
+     "lfc": -0.126
+    },
+    {
+     "gen": "HNRNPA2B1",
+     "veces": 2,
+     "lfc": -0.172
+    },
+    {
+     "gen": "ENO1",
+     "veces": 2,
+     "lfc": -0.184
+    },
+    {
+     "gen": "HNRNPU",
+     "veces": 2,
+     "lfc": -0.121
+    },
+    {
+     "gen": "RAN",
+     "veces": 2,
+     "lfc": -0.18
+    },
+    {
+     "gen": "BRIX1",
+     "veces": 2,
+     "lfc": 0.331
+    },
+    {
+     "gen": "NDUFAF4",
+     "veces": 2,
+     "lfc": 0.009
+    },
+    {
+     "gen": "MRPS34",
+     "veces": 2,
+     "lfc": -0.085
+    },
+    {
+     "gen": "RRP1B",
+     "veces": 1,
+     "lfc": -0.771
+    },
+    {
+     "gen": "BOP1",
+     "veces": 1,
+     "lfc": -0.763
+    },
+    {
+     "gen": "UTP18",
+     "veces": 1,
+     "lfc": -0.68
+    },
+    {
+     "gen": "HSPD1",
+     "veces": 1,
+     "lfc": -0.872
+    },
+    {
+     "gen": "MCM4",
+     "veces": 1,
+     "lfc": -0.787
+    },
+    {
+     "gen": "HSP90AB1",
+     "veces": 1,
+     "lfc": -0.723
+    },
+    {
+     "gen": "NPM1",
+     "veces": 1,
+     "lfc": -0.759
+    },
+    {
+     "gen": "SLBP",
+     "veces": 1,
+     "lfc": -0.709
+    },
+    {
+     "gen": "IPO5",
+     "veces": 1,
+     "lfc": -0.758
+    },
+    {
+     "gen": "DCTPP1",
+     "veces": 1,
+     "lfc": -0.687
+    },
+    {
+     "gen": "ODC1",
+     "veces": 1,
+     "lfc": -0.725
+    },
+    {
+     "gen": "PAICS",
+     "veces": 1,
+     "lfc": -0.687
+    },
+    {
+     "gen": "SYNCRIP",
+     "veces": 1,
+     "lfc": -0.65
+    },
+    {
+     "gen": "H1-5",
+     "veces": 1,
+     "lfc": -0.704
+    }
+   ]
+  },
+  {
+   "id": "brca1-crispri-k562",
+   "titulo": {
+    "es": "Apagar BRCA1 con CRISPRi",
+    "ca": "Apagar BRCA1 amb CRISPRi",
+    "en": "Silencing BRCA1 with CRISPRi"
+   },
+   "tipo": "crispri",
+   "dataset": "k562",
+   "linea": "K562",
+   "perturbacion": "BRCA1",
+   "dosis": null,
+   "genes_catalogo": [
+    "BRCA1",
+    "TP53"
+   ],
+   "celulas": 1,
+   "suben": [
+    {
+     "gen": "BLVRB",
+     "veces": 2,
+     "lfc": 0.12
+    },
+    {
+     "gen": "ALAS2",
+     "veces": 2,
+     "lfc": 0.2
+    },
+    {
+     "gen": "SLC7A8",
+     "veces": 2,
+     "lfc": 0.401
+    },
+    {
+     "gen": "TAC3",
+     "veces": 2,
+     "lfc": 0.005
+    },
+    {
+     "gen": "TENT5C",
+     "veces": 2,
+     "lfc": 0.066
+    },
+    {
+     "gen": "SLC4A1",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "AVP",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "RHCE",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "TUBA1A",
+     "veces": 2,
+     "lfc": 0.17
+    },
+    {
+     "gen": "AQP3",
+     "veces": 2,
+     "lfc": -0.135
+    },
+    {
+     "gen": "KRT15",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "ALOX12",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "IL18RAP",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "CLDN5",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "PLCZ1",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "OIT3",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "CHI3L2",
+     "veces": 1,
+     "lfc": 0.602
+    },
+    {
+     "gen": "CLCA1",
+     "veces": 1,
+     "lfc": 0.666
+    },
+    {
+     "gen": "FAM178B",
+     "veces": 1,
+     "lfc": 0.52
+    },
+    {
+     "gen": "GYPB",
+     "veces": 1,
+     "lfc": 0.645
+    },
+    {
+     "gen": "MDK",
+     "veces": 1,
+     "lfc": 0.666
+    },
+    {
+     "gen": "MT-CYB",
+     "veces": 1,
+     "lfc": 0.459
+    },
+    {
+     "gen": "FEZ1",
+     "veces": 1,
+     "lfc": 0.542
+    },
+    {
+     "gen": "SLC25A37",
+     "veces": 1,
+     "lfc": 0.571
+    },
+    {
+     "gen": "SELENOP",
+     "veces": 1,
+     "lfc": 0.555
+    }
+   ],
+   "bajan": [
+    {
+     "gen": "TOMM40",
+     "veces": 2,
+     "lfc": -0.237
+    },
+    {
+     "gen": "SET",
+     "veces": 2,
+     "lfc": 0.031
+    },
+    {
+     "gen": "HNRNPA2B1",
+     "veces": 2,
+     "lfc": -0.2
+    },
+    {
+     "gen": "SYNCRIP",
+     "veces": 2,
+     "lfc": 0.065
+    },
+    {
+     "gen": "CCT5",
+     "veces": 2,
+     "lfc": -0.03
+    },
+    {
+     "gen": "ENO1",
+     "veces": 2,
+     "lfc": -0.153
+    },
+    {
+     "gen": "SRSF3",
+     "veces": 2,
+     "lfc": -0.088
+    },
+    {
+     "gen": "NCL",
+     "veces": 2,
+     "lfc": -0.239
+    },
+    {
+     "gen": "MRPS34",
+     "veces": 2,
+     "lfc": 0.221
+    },
+    {
+     "gen": "SERBP1",
+     "veces": 2,
+     "lfc": -0.015
+    },
+    {
+     "gen": "HNRNPDL",
+     "veces": 2,
+     "lfc": 0.18
+    },
+    {
+     "gen": "H1-3",
+     "veces": 2,
+     "lfc": -0.015
+    },
+    {
+     "gen": "COCH",
+     "veces": 1,
+     "lfc": -0.814
+    },
+    {
+     "gen": "H1-5",
+     "veces": 1,
+     "lfc": -0.875
+    },
+    {
+     "gen": "BAG2",
+     "veces": 1,
+     "lfc": -0.718
+    },
+    {
+     "gen": "H1-4",
+     "veces": 1,
+     "lfc": -0.784
+    },
+    {
+     "gen": "HNRNPU",
+     "veces": 1,
+     "lfc": -0.734
+    },
+    {
+     "gen": "SRSF2",
+     "veces": 1,
+     "lfc": -0.721
+    },
+    {
+     "gen": "HSP90AB1",
+     "veces": 1,
+     "lfc": -0.652
+    },
+    {
+     "gen": "NET1",
+     "veces": 1,
+     "lfc": -0.533
+    },
+    {
+     "gen": "LRPPRC",
+     "veces": 1,
+     "lfc": -0.658
+    },
+    {
+     "gen": "RAN",
+     "veces": 1,
+     "lfc": -0.644
+    },
+    {
+     "gen": "HSPD1",
+     "veces": 1,
+     "lfc": -0.671
+    },
+    {
+     "gen": "ODC1",
+     "veces": 1,
+     "lfc": -0.636
+    },
+    {
+     "gen": "PTMA",
+     "veces": 1,
+     "lfc": -0.676
+    }
+   ]
+  },
+  {
+   "id": "ldlr-crispri-k562",
+   "titulo": {
+    "es": "Apagar LDLR, el receptor del colesterol",
+    "ca": "Apagar LDLR, el receptor del colesterol",
+    "en": "Silencing LDLR, the cholesterol receptor"
+   },
+   "tipo": "crispri",
+   "dataset": "k562",
+   "linea": "K562",
+   "perturbacion": "LDLR",
+   "dosis": null,
+   "genes_catalogo": [
+    "LDLR",
+    "APOE"
+   ],
+   "celulas": 1,
+   "suben": [
+    {
+     "gen": "SH3BGRL3",
+     "veces": 2,
+     "lfc": 0.494
+    },
+    {
+     "gen": "SLC7A8",
+     "veces": 2,
+     "lfc": 0.183
+    },
+    {
+     "gen": "TRAPPC6A",
+     "veces": 2,
+     "lfc": 0.21
+    },
+    {
+     "gen": "BPTF",
+     "veces": 2,
+     "lfc": 0.095
+    },
+    {
+     "gen": "ZNF285",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "PRSS54",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "OR6C2",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "GPR34",
+     "veces": 2,
+     "lfc": 0.0
+    },
+    {
+     "gen": "CHI3L2",
+     "veces": 1,
+     "lfc": 0.729
+    },
+    {
+     "gen": "CTSH",
+     "veces": 1,
+     "lfc": 0.67
+    },
+    {
+     "gen": "BTG1",
+     "veces": 1,
+     "lfc": 0.952
+    },
+    {
+     "gen": "ATP6V0B",
+     "veces": 1,
+     "lfc": 0.737
+    },
+    {
+     "gen": "SLC3A2",
+     "veces": 1,
+     "lfc": 0.81
+    },
+    {
+     "gen": "TMBIM6",
+     "veces": 1,
+     "lfc": 0.723
+    },
+    {
+     "gen": "COX7A2L",
+     "veces": 1,
+     "lfc": 0.616
+    },
+    {
+     "gen": "ANAPC16",
+     "veces": 1,
+     "lfc": 0.719
+    },
+    {
+     "gen": "CLCA1",
+     "veces": 1,
+     "lfc": 0.741
+    },
+    {
+     "gen": "CHMP2A",
+     "veces": 1,
+     "lfc": 0.654
+    },
+    {
+     "gen": "ALAS2",
+     "veces": 1,
+     "lfc": 0.777
+    },
+    {
+     "gen": "MDK",
+     "veces": 1,
+     "lfc": 0.745
+    },
+    {
+     "gen": "EIF1",
+     "veces": 1,
+     "lfc": 0.633
+    },
+    {
+     "gen": "PTTG1IP",
+     "veces": 1,
+     "lfc": 0.695
+    },
+    {
+     "gen": "NPC2",
+     "veces": 1,
+     "lfc": 0.645
+    },
+    {
+     "gen": "PDCD4",
+     "veces": 1,
+     "lfc": 0.636
+    },
+    {
+     "gen": "PRDX5",
+     "veces": 1,
+     "lfc": 0.62
+    }
+   ],
+   "bajan": [
+    {
+     "gen": "NOLC1",
+     "veces": 2,
+     "lfc": 0.066
+    },
+    {
+     "gen": "CCT6A",
+     "veces": 2,
+     "lfc": 0.311
+    },
+    {
+     "gen": "SYNCRIP",
+     "veces": 2,
+     "lfc": -0.115
+    },
+    {
+     "gen": "C1QBP",
+     "veces": 2,
+     "lfc": -0.466
+    },
+    {
+     "gen": "MIF",
+     "veces": 2,
+     "lfc": -0.263
+    },
+    {
+     "gen": "NCL",
+     "veces": 2,
+     "lfc": 0.236
+    },
+    {
+     "gen": "FAM136A",
+     "veces": 2,
+     "lfc": -0.049
+    },
+    {
+     "gen": "ENO1",
+     "veces": 2,
+     "lfc": -0.199
+    },
+    {
+     "gen": "RPS26",
+     "veces": 2,
+     "lfc": -0.135
+    },
+    {
+     "gen": "IPO5",
+     "veces": 2,
+     "lfc": -0.146
+    },
+    {
+     "gen": "ATP5MC3",
+     "veces": 2,
+     "lfc": -0.161
+    },
+    {
+     "gen": "CCT7",
+     "veces": 2,
+     "lfc": -0.103
+    },
+    {
+     "gen": "CCT5",
+     "veces": 2,
+     "lfc": -0.101
+    },
+    {
+     "gen": "TKT",
+     "veces": 2,
+     "lfc": -0.045
+    },
+    {
+     "gen": "SET",
+     "veces": 2,
+     "lfc": -0.023
+    },
+    {
+     "gen": "GAMT",
+     "veces": 2,
+     "lfc": -0.117
+    },
+    {
+     "gen": "CCT3",
+     "veces": 2,
+     "lfc": 0.096
+    },
+    {
+     "gen": "SRPK1",
+     "veces": 2,
+     "lfc": -0.157
+    },
+    {
+     "gen": "POLR3K",
+     "veces": 2,
+     "lfc": -0.115
+    },
+    {
+     "gen": "CACYBP",
+     "veces": 2,
+     "lfc": 0.021
+    },
+    {
+     "gen": "SRSF3",
+     "veces": 2,
+     "lfc": -0.085
+    },
+    {
+     "gen": "RRP1B",
+     "veces": 2,
+     "lfc": -0.084
+    },
+    {
+     "gen": "PUS7",
+     "veces": 2,
+     "lfc": -0.052
+    },
+    {
+     "gen": "PSMA3",
+     "veces": 2,
+     "lfc": -0.077
+    },
+    {
+     "gen": "COMTD1",
+     "veces": 2,
+     "lfc": -0.051
+    }
+   ]
+  },
+  {
+   "id": "imatinib-a549",
+   "titulo": {
+    "es": "Imatinib en células de pulmón (A549)",
+    "ca": "Imatinib en cèl·lules de pulmó (A549)",
+    "en": "Imatinib in lung cells (A549)"
+   },
+   "tipo": "farmaco",
+   "dataset": "tahoe",
+   "linea": "A549",
+   "perturbacion": "Imatinib",
+   "dosis": "1 uM",
+   "genes_catalogo": [
+    "ABL1"
+   ],
+   "celulas": 1,
+   "suben": [
+    {
+     "gen": "PLEC",
+     "veces": 2,
+     "lfc": 0.226
+    },
+    {
+     "gen": "PFKFB3",
+     "veces": 2,
+     "lfc": 0.038
+    },
+    {
+     "gen": "GPI",
+     "veces": 2,
+     "lfc": 0.075
+    },
+    {
+     "gen": "SET",
+     "veces": 2,
+     "lfc": 0.154
+    },
+    {
+     "gen": "TSPAN15",
+     "veces": 2,
+     "lfc": 0.011
+    },
+    {
+     "gen": "RPL7",
+     "veces": 2,
+     "lfc": 0.072
+    },
+    {
+     "gen": "EIF4EBP1",
+     "veces": 2,
+     "lfc": -0.01
+    },
+    {
+     "gen": "ITGA5",
+     "veces": 2,
+     "lfc": -0.026
+    },
+    {
+     "gen": "C12ORF75",
+     "veces": 2,
+     "lfc": -0.003
+    },
+    {
+     "gen": "TPM2",
+     "veces": 2,
+     "lfc": 0.07
+    },
+    {
+     "gen": "BICD2",
+     "veces": 2,
+     "lfc": 0.009
+    },
+    {
+     "gen": "NIPSNAP1",
+     "veces": 2,
+     "lfc": 0.006
+    },
+    {
+     "gen": "AHNAK",
+     "veces": 1,
+     "lfc": 0.251
+    },
+    {
+     "gen": "TPM3",
+     "veces": 1,
+     "lfc": 0.328
+    },
+    {
+     "gen": "KRT7",
+     "veces": 1,
+     "lfc": 0.228
+    },
+    {
+     "gen": "FLNA",
+     "veces": 1,
+     "lfc": 0.29
+    },
+    {
+     "gen": "RPS17",
+     "veces": 1,
+     "lfc": 0.295
+    },
+    {
+     "gen": "MYH9",
+     "veces": 1,
+     "lfc": 0.381
+    },
+    {
+     "gen": "ACTG1",
+     "veces": 1,
+     "lfc": 0.196
+    },
+    {
+     "gen": "RPL18",
+     "veces": 1,
+     "lfc": 0.261
+    },
+    {
+     "gen": "AHNAK2",
+     "veces": 1,
+     "lfc": 0.224
+    },
+    {
+     "gen": "RPS6",
+     "veces": 1,
+     "lfc": 0.275
+    },
+    {
+     "gen": "PGK1",
+     "veces": 1,
+     "lfc": 0.227
+    },
+    {
+     "gen": "KRT18",
+     "veces": 1,
+     "lfc": 0.22
+    },
+    {
+     "gen": "HSPD1",
+     "veces": 1,
+     "lfc": 0.252
+    }
+   ],
+   "bajan": [
+    {
+     "gen": "ETNK1",
+     "veces": 2,
+     "lfc": -0.129
+    },
+    {
+     "gen": "OSMR",
+     "veces": 2,
+     "lfc": -0.041
+    },
+    {
+     "gen": "NCOA7",
+     "veces": 2,
+     "lfc": -0.147
+    },
+    {
+     "gen": "PTGS2",
+     "veces": 2,
+     "lfc": -0.018
+    },
+    {
+     "gen": "FNDC3B",
+     "veces": 1,
+     "lfc": -0.377
+    },
+    {
+     "gen": "GOLGB1",
+     "veces": 1,
+     "lfc": -0.223
+    },
+    {
+     "gen": "BTG1",
+     "veces": 1,
+     "lfc": -0.231
+    },
+    {
+     "gen": "TVP23C",
+     "veces": 1,
+     "lfc": -0.188
+    },
+    {
+     "gen": "MT-CO3",
+     "veces": 1,
+     "lfc": -0.404
+    },
+    {
+     "gen": "KYNU",
+     "veces": 1,
+     "lfc": -0.228
+    },
+    {
+     "gen": "UBAP1",
+     "veces": 1,
+     "lfc": -0.18
+    },
+    {
+     "gen": "TDRD7",
+     "veces": 1,
+     "lfc": -0.191
+    },
+    {
+     "gen": "SLCO1B3-SLCO1B7",
+     "veces": 1,
+     "lfc": -0.17
+    },
+    {
+     "gen": "GCC2",
+     "veces": 1,
+     "lfc": -0.187
+    },
+    {
+     "gen": "TRIP12",
+     "veces": 1,
+     "lfc": -0.187
+    },
+    {
+     "gen": "STRN3",
+     "veces": 1,
+     "lfc": -0.21
+    },
+    {
+     "gen": "FBXW7",
+     "veces": 1,
+     "lfc": -0.147
+    },
+    {
+     "gen": "TMEM165",
+     "veces": 1,
+     "lfc": -0.202
+    },
+    {
+     "gen": "MT-ND5",
+     "veces": 1,
+     "lfc": -0.28
+    },
+    {
+     "gen": "TAS2R14",
+     "veces": 1,
+     "lfc": -0.196
+    },
+    {
+     "gen": "MT-ND1",
+     "veces": 1,
+     "lfc": -0.323
+    },
+    {
+     "gen": "TLE4",
+     "veces": 1,
+     "lfc": -0.099
+    },
+    {
+     "gen": "MT-CO1",
+     "veces": 1,
+     "lfc": -0.295
+    },
+    {
+     "gen": "WASL",
+     "veces": 1,
+     "lfc": -0.094
+    },
+    {
+     "gen": "ZBTB20",
+     "veces": 1,
+     "lfc": -0.195
+    }
+   ]
+  }
+ ]
+}

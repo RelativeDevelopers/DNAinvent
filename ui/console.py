@@ -7,11 +7,12 @@ a través de tr("clave"). Para añadir un idioma basta con crear otro JSON.
 import re
 import sys
 import textwrap
+from itertools import zip_longest
 
 from colorama import Fore, Style, init
 
-from dnainvent import (DNAinventError, alignment, anatomy, bits, cancer_cells, cell_chemistry, crispr,
-                       karyotype, sequences, tools)
+from dnainvent import (DNAinventError, alignment, anatomy, bits, cancer_cells, cell_chemistry,
+                       cell_perturbations, crispr, karyotype, sequences, tools)
 from dnainvent.anatomy import cards as body_cards
 from dnainvent.anatomy import cell_families
 from dnainvent.anatomy.systems import SYSTEMS
@@ -1758,6 +1759,7 @@ def anatomy_menu():
         "4": ("menu.anatomy.last", anatomy_last),
         "5": (lambda: tr("menu.anatomy.body", body=body_name()), choose_body),
         "6": ("menu.anatomy.families", anatomy_families),
+        "7": ("menu.anatomy.perturbations", anatomy_perturbations),
     }, back_key="menu.back")
 
 
@@ -1807,6 +1809,107 @@ def print_cell_family(family: dict):
     print(" " + "─" * CARD_WIDTH)
     print(Style.DIM + paragraph(tr("anatomy.families.disclaimer")) + "\n"
           + paragraph(tr("anatomy.families.source")) + Style.RESET_ALL)
+
+
+# ---------- Qué le pasa a una célula (#77) ----------
+GENE_COLUMN = 11               # ancho del símbolo del gen en la tabla de dos columnas
+
+
+def anatomy_perturbations():
+    """Los ejemplos precalculados con CellGemma: qué genes suben y cuáles bajan.
+
+    Cuántos ejemplos hay lo dice el JSON del núcleo (dnainvent/data/cellgemma.json): aquí no hay
+    ninguna lista escrita a mano, así que añadir o repetir un ejemplo no toca este archivo.
+    """
+    examples = cell_perturbations.examples()
+    while True:
+        print("\n        " + tr("cell_perturbations.title"))
+        print(paragraph(tr("cell_perturbations.lead")))
+        print(perturbation_notice())
+        if not examples:
+            print(paragraph(tr("cell_perturbations.empty")))
+            return
+        for number, item in enumerate(examples, start=1):
+            print(f"    {number:>2}] {cell_perturbations.title(item, tr.language)}")
+        chosen = pick(examples, "cell_perturbations.choose")
+        if chosen is None:
+            return
+        print_perturbation(chosen)
+        offer_perturbation_genes(chosen)
+
+
+def perturbation_notice() -> str:
+    """El aviso del precálculo, bien visible: es una simulación de un modelo de IA."""
+    return (Fore.YELLOW + paragraph(cell_perturbations.notice(tr.language), indent="  ! ")
+            + Style.RESET_ALL)
+
+
+def perturbation_what(item: dict) -> str:
+    """«Se apaga el gen TP53 con CRISPRi», o el fármaco con su dosis."""
+    text = tr(f"cell_perturbations.kinds.{item['tipo']}", name=item["perturbacion"])
+    if item.get("dosis"):
+        text += " " + tr("cell_perturbations.dose", dose=item["dosis"])
+    return text
+
+
+def print_perturbation(item: dict):
+    """La ficha de un ejemplo: la célula, qué se le hace y las dos columnas de genes."""
+    card_header(cell_perturbations.title(item, tr.language), tr("cell_perturbations.title"))
+    print(perturbation_notice())
+    print("\n  " + Style.BRIGHT + tr("cell_perturbations.cell_line") + ": "
+          + Style.RESET_ALL + item["linea"])
+    line_text = tr(f"cell_perturbations.lines.{item['linea']}")
+    if not line_text.startswith("cell_perturbations."):     # una línea nueva puede no tener texto
+        print(paragraph(line_text))
+    print("\n  " + Style.BRIGHT + tr("cell_perturbations.what") + Style.RESET_ALL)
+    print(paragraph(perturbation_what(item)))
+    print_perturbation_genes(item)
+    print(Style.DIM + paragraph(tr("cell_perturbations.change_help")) + Style.RESET_ALL)
+    print(" " + "─" * CARD_WIDTH)
+    print(Style.DIM + "  " + tr("cell_perturbations.model",
+                                model=cell_perturbations.model(),
+                                date=cell_perturbations.computed_on(),
+                                version=cell_perturbations.version())
+          + "\n  " + tr("cell_perturbations.credits") + "\n"
+          + "\n".join(f"   · {source}" for source in cell_perturbations.credits()) + Style.RESET_ALL)
+
+
+def print_perturbation_genes(item: dict):
+    """Los que suben y los que bajan, uno al lado del otro."""
+    up, down = item["suben"], item["bajan"]
+    print("\n  " + Style.BRIGHT + f"{tr('cell_perturbations.up'):<{GENE_COLUMN + 9}}"
+          + tr("cell_perturbations.down") + Style.RESET_ALL)
+    for first, second in zip_longest(up, down, fillvalue=None):
+        print("  " + gene_change(first) + "  " + gene_change(second))
+
+
+def gene_change(gene: dict | None) -> str:
+    """'TP53        +0,22', con el color de la dirección del cambio."""
+    if gene is None:
+        return " " * (GENE_COLUMN + 7)
+    value = gene["lfc"]
+    color = Fore.GREEN if value > 0 else (Fore.RED if value < 0 else Style.DIM)
+    sign = "+" if value > 0 else ""
+    return f"{gene['gen']:<{GENE_COLUMN}}{color}{sign + tr.decimal(value, 2):>7}{Style.RESET_ALL}"
+
+
+def offer_perturbation_genes(item: dict):
+    """Las fichas del catálogo de los genes que toca el ejemplo (ABL1, TP53, LDLR...)."""
+    symbols = cell_perturbations.catalog_genes(item)
+    conn = catalog()                              # sin catálogo se lee igual, pero sin fichas
+    if conn is None or not symbols:
+        return
+    series = {gene["symbol"]: gene for gene in queries.genes(conn)}
+    genes = [series[symbol] for symbol in symbols if symbol in series]
+    while genes:
+        print("\n  " + tr("cell_perturbations.genes") + ":")
+        for number, gene in enumerate(genes, start=1):
+            print(f"   {number}] {Fore.CYAN}{gene['symbol']:<6}{Style.RESET_ALL} "
+                  + gene_label(gene["symbol"], gene["name"]))
+        gene = pick(genes, "karyotype.choose_gene")
+        if gene is None:
+            return
+        show_gene_card(gene["id"])
 
 
 # ---------- Química de la célula (#69) ----------

@@ -61,7 +61,8 @@
       "viewer": "Obrir el cos en 3D",
       "last": "Fitxa de l'últim que vas triar al visor 3D",
       "body": "Triar el cos (ara: {body})",
-      "families": "Tipus de cèl·lules (11 fitxes)"
+      "families": "Tipus de cèl·lules (11 fitxes)",
+      "perturbations": "Què li passa a una cèl·lula (predicció d'IA)"
     }
   },
   "common": {
@@ -1597,8 +1598,31 @@
       }
     }
   },
+  "cell_perturbations": {
+    "title": "Què li passa a una cèl·lula",
+    "lead": "S'agafa una línia cel·lular de laboratori, se li apaga un gen amb CRISPRi o se li dona un fàrmac, i un model d'intel·ligència artificial prediu quins gens es llegeixen més i quins es llegeixen menys. Les prediccions estan calculades per endavant i desades: aquí no es calcula res.",
+    "choose": "Tria un exemple (Intro per tornar): ",
+    "empty": "Encara no hi ha cap exemple desat.",
+    "cell_line": "Línia cel·lular",
+    "what": "Què se li fa",
+    "kinds": {
+      "crispri": "S'apaga el gen {name} amb CRISPRi: el gen hi continua, però la cèl·lula gairebé deixa de llegir-lo.",
+      "farmaco": "Se li dona el fàrmac {name}."
+    },
+    "dose": "Dosi: {dose}",
+    "up": "Gens que pugen",
+    "down": "Gens que baixen",
+    "change_help": "El número de cada gen és el canvi que prediu el model (log2): per sobre de 0 es llegeix més que en una cèl·lula sense tocar, i per sota, menys.",
+    "genes": "Gens d'aquest exemple amb fitxa a DNAinvent",
+    "model": "Model {model} · predicció del {date} · dades versió {version}",
+    "credits": "Crèdits: model i conjunts de dades",
+    "lines": {
+      "K562": "K562 són cèl·lules d'una leucèmia humana que es cultiven als laboratoris des del 1975. Porten el cromosoma Filadèlfia, el que enganxa BCR amb ABL1.",
+      "A549": "A549 són cèl·lules d'un càncer de pulmó humà, de les més usades del món per provar fàrmacs."
+    }
+  },
   "anatomy": {
-    "missing": "«Cos humà» encara no està preparat en aquest ordinador ({path}). Es prepara una vegada amb tools/build_anatomy (vegeu el README).",
+    "missing":"«Cos humà» encara no està preparat en aquest ordinador ({path}). Es prepara una vegada amb tools/build_anatomy (vegeu el README).",
     "old": "«Cos humà» es va preparar amb una versió anterior. Torna a executar tools/build_anatomy.",
     "ask_search": "Part del cos (p. ex. cor, fèmur, bíceps; també en anglès): ",
     "no_results": "No hi ha cap part del cos que es digui «{text}». Prova amb una altra paraula (també en anglès).",
